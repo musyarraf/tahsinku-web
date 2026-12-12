@@ -265,8 +265,6 @@ mark{background:var(--gold-soft);color:inherit;border-radius:3px;padding:0 2px}
 footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);
   font-size:.82rem;line-height:1.7;text-align:center}
 </style>
-<link rel="icon" href="icon-192.png" />
-<link rel="apple-touch-icon" href="icon-192.png" />
 </head>
 <body>
 <aside class="sidebar" id="sidebar"></aside>
@@ -358,11 +356,33 @@ const THEMES={
  ilmu:{label:'Ilmu',note:'Bacalah, dengan nama Tuhanmu yang menciptakan.',ayat:[[96,1],[20,114],[58,11],[39,9],[2,269]]},
  cinta:{label:'Cinta & Kasih Sayang',note:'Allah menciptakan pasangan agar kamu tenteram.',ayat:[[30,21],[3,31],[5,54],[2,165]]},
  doa:{label:'Doa',note:'Berdoalah kepada-Ku, niscaya Aku kabulkan.',ayat:[[40,60],[2,186],[7,55],[25,77]]},
- ikhlas:{label:'Ikhlas',note:'Ibadah yang murni hanya untuk Allah.',ayat:[[98,5],[39,2],[6,162],[18,110]]}
+ ikhlas:{label:'Ikhlas',note:'Ibadah yang murni hanya untuk Allah.',ayat:[[98,5],[39,2],[6,162],[18,110]]},
+ orangtua:{label:'Orang Tua',note:'Berbakti kepada orang tua adalah perintah yang disebut tepat setelah perintah tauhid.',ayat:[[17,23],[31,14],[46,15],[4,36],[29,8],[2,83]]},
+ sedekah:{label:'Sedekah & Infak',note:'Sedekah tidak mengurangi harta; Allah melipatgandakannya berlipat-lipat.',ayat:[[2,261],[2,262],[2,274],[57,18],[63,10]]},
+ salat:{label:'Sholat',note:'Sholat yang dijaga mencegah dari perbuatan keji dan mungkar.',ayat:[[2,43],[4,103],[11,114],[29,45],[70,23]]},
+ puasa:{label:'Puasa',note:'Puasa diwajibkan atas orang beriman agar mereka bertakwa.',ayat:[[2,183],[2,184],[2,185],[2,187]]},
+ kematian:{label:'Kematian',note:'Setiap yang bernyawa pasti akan merasakan mati.',ayat:[[3,185],[29,57],[67,2],[2,28],[56,60]]},
+ keluarga:{label:'Keluarga',note:'Pasangan dan keturunan yang menjadi penyejuk mata dan ladang amal.',ayat:[[25,74],[66,6],[4,1],[30,21],[2,233]]},
+ ikhtiar:{label:'Kerja & Ikhtiar',note:'Manusia hanya memperoleh apa yang telah diusahakannya.',ayat:[[9,105],[53,39],[62,10],[94,7],[67,15]]},
+ sakit:{label:'Sakit & Kesembuhan',note:'Al-Quran adalah penawar (syifa) dan rahmat bagi orang-orang beriman.',ayat:[[26,80],[21,83],[10,57],[17,82],[41,44]]},
+ ukhuwah:{label:'Persaudaraan',note:'Sesungguhnya orang-orang mukmin itu bersaudara.',ayat:[[49,10],[49,13],[3,103],[59,9]]},
+ akhirat:{label:'Hari Akhir',note:'Hari yang pasti datang, tidak ada keraguan padanya.',ayat:[[22,7],[40,59],[56,1],[99,1],[101,1]]},
+ jujur:{label:'Kejujuran',note:'Bertakwalah dan hendaklah kamu bersama orang-orang yang benar (jujur).',ayat:[[9,119],[33,70],[33,35],[4,69]]}
 };
 const MAKNA_MAP=[
  [/gelisah|cemas|khawatir|takut|was.?was|panik/,'takut','Rasa cemas itu manusiawi. Ayat-ayat ini mengingatkan siapa yang menjaga kita.'],
  [/sedih|galau|nangis|menangis|kecewa|patah|putus asa|lelah|capek|berat|hampa|sendiri|kesepian/,'sedih','Kamu tidak sendiri. Dengar baik-baik janji Allah di ayat-ayat ini.'],
+ [/sakit|demam|penyakit|kurang sehat|masuk angin/,'sakit','Semoga lekas sembuh. Al-Quran adalah syifa — penawar bagi hati dan badan.'],
+ [/orang tua|ibu|ayah|mama|bapak|emak/,'orangtua','Ridha Allah ada pada ridha orang tua. Ayat-ayat ini pengingat untuk berbakti selagi mereka ada.'],
+ [/kantor|deadline|proyek|nganggur|pengangguran|cari kerja|kerjaan/,'ikhtiar','Ikhtiar dulu yang sungguh-sungguh, hasilnya serahkan kepada Allah.'],
+ [/meninggal|berduka|kehilangan|wafat/,'kematian','Turut berduka cita. Kita semua milik Allah dan akan kembali kepada-Nya.'],
+ [/keluarga|anak|istri|suami|rumah tangga/,'keluarga','Keluarga adalah amanah dan penyejuk mata. Ayat-ayat ini untuk menjaganya.'],
+ [/sedekah|berbagi|infak|dermawan/,'sedekah','Berbagi tidak membuat miskin. Justru Allah yang melipatgandakannya.'],
+ [/puasa|ramadan|ramadhan|sahur|berbuka/,'puasa','Puasa melatih takwa. Ayat-ayat ini menemani ibadahmu.'],
+ [/sholat|salat|shalat|ibadah|masjid/,'salat','Sholat adalah tiang agama dan penenang hati.'],
+ [/kiamat|akhirat|hari akhir|mahsyar/,'akhirat','Hari akhir itu pasti datang. Bekal terbaik untuk menghadapinya adalah takwa.'],
+ [/jujur|bohong|amanah/,'jujur','Kejujuran membawa ketenangan. Ayat-ayat ini meneguhkannya.'],
+ [/saudara|teman|sahabat|konflik|ribut/,'ukhuwah','Orang mukmin itu bersaudara. Jaga persaudaraan itu baik-baik.'],
  [/rezeki|uang|kerja|ekonomi|miskin|utang|hutang|bisnis|usaha|lancar/,'rezeki','Soal rezeki, Allah sudah menjamin. Tugas kita ikhtiar dan tawakal.'],
  [/dosa|taubat|menyesal|maksiat|khilaf|salah/,'taubat','Sebesar apa pun dosa, rahmat Allah lebih besar. Mulai lagi hari ini.'],
  [/belajar|ujian|kuliah|sekolah|ilmu|skripsi|tugas|hafal/,'ilmu','Semangat belajarnya. Minta tambahan ilmu seperti doa di ayat ini.'],
@@ -373,20 +393,58 @@ const MAKNA_MAP=[
  [/ikhlas|niat|riya|amal/,'ikhlas','Luruskan niat, biarlah Allah yang menilai.']
 ];
 const DOA=[
- {judul:'Bangun Tidur',arab:'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ',latin:'Alhamdu lillahilladzi ahyana ba\'da ma amatana wa ilaihin-nusyur.',arti:'Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami, dan kepada-Nya kami dibangkitkan.'},
- {judul:'Sebelum Makan',arab:'بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ',latin:'Bismillahi wa \'ala barakatillah.',arti:'Dengan nama Allah dan atas berkah Allah (kami makan).'},
- {judul:'Sesudah Makan',arab:'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ',latin:'Alhamdu lillahilladzi ath\'amana wa saqana wa ja\'alana muslimin.',arti:'Segala puji bagi Allah yang memberi kami makan dan minum serta menjadikan kami muslim.'},
- {judul:'Masuk Masjid',arab:'اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ',latin:'Allahummaftah li abwaba rahmatik.',arti:'Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu.'},
- {judul:'Keluar Masjid',arab:'اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ',latin:'Allahumma inni as-aluka min fadlik.',arti:'Ya Allah, aku memohon kepada-Mu sebagian dari karunia-Mu.'},
- {judul:'Sebelum Belajar',arab:'رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا',latin:'Rabbi zidni \'ilman warzuqni fahman.',arti:'Ya Tuhanku, tambahkanlah ilmu kepadaku dan berilah aku pemahaman.'},
- {judul:'Untuk Kedua Orang Tua',arab:'رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا',latin:'Rabbighfir li wa liwalidayya warhamhuma kama rabbayani shaghira.',arti:'Ya Tuhanku, ampunilah aku dan kedua orang tuaku, dan sayangilah mereka sebagaimana mereka menyayangiku di waktu kecil.'},
- {judul:'Kebaikan Dunia & Akhirat',arab:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',latin:'Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina \'adzaban-nar.',arti:'Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari azab neraka.'},
- {judul:'Ketika Hujan Turun',arab:'اللَّهُمَّ صَيِّبًا نَافِعًا',latin:'Allahumma shayyiban nafi\'an.',arti:'Ya Allah, jadikanlah hujan ini hujan yang bermanfaat.'},
- {judul:'Naik Kendaraan',arab:'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ',latin:'Subhanalladzi sakhkhara lana hadza wa ma kunna lahu muqrinin, wa inna ila rabbina lamunqalibun.',arti:'Mahasuci Allah yang menundukkan kendaraan ini untuk kami, padahal kami tidak mampu menguasainya. Dan sesungguhnya kami akan kembali kepada Tuhan kami.'},
- {judul:'Ketika Sakit / Menjenguk Orang Sakit',arab:'اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ اشْفِ أَنْتَ الشَّافِي لَا شِفَاءَ إِلَّا شِفَاؤُكَ شِفَاءً لَا يُغَادِرُ سَقَمًا',latin:'Allahumma rabban-nas, adzhibil-ba\'s, isyfi antasy-syafi, la syifa-a illa syifa-uk, syifa-an la yughadiru saqama.',arti:'Ya Allah, Tuhan manusia, hilangkanlah penyakit ini. Sembuhkanlah, Engkaulah Maha Penyembuh. Tidak ada kesembuhan kecuali kesembuhan dari-Mu, kesembuhan yang tidak meninggalkan penyakit.'},
- {judul:'Sebelum Tidur',arab:'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا',latin:'Bismika Allahumma amutu wa ahya.',arti:'Dengan nama-Mu ya Allah aku mati dan aku hidup.'},
- {judul:'Sayyidul Istighfar',arab:'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',latin:'Allahumma anta rabbi la ilaha illa anta, khalaqtani wa ana \'abduk, wa ana \'ala \'ahdika wa wa\'dika mastatha\'t. A\'udzu bika min syarri ma shana\'t. Abu-u laka bini\'matika \'alayya wa abu-u laka bidzanbi faghfir li, fa innahu la yaghfirudz-dzunuba illa anta.',arti:'Ya Allah, Engkau Tuhanku, tiada tuhan selain Engkau. Engkau menciptakanku dan aku hamba-Mu. Aku berada di atas janji-Mu semampuku. Aku berlindung kepada-Mu dari keburukan perbuatanku. Aku mengakui nikmat-Mu kepadaku dan mengakui dosaku, maka ampunilah aku. Sesungguhnya tiada yang mengampuni dosa selain Engkau.'},
- {judul:'Memohon Keteguhan Hati',arab:'يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ',latin:'Ya muqallibal-qulub, tsabbit qalbi \'ala dinik.',arti:'Wahai Dzat yang membolak-balikkan hati, teguhkanlah hatiku di atas agama-Mu.'}
+ {kat:'Setelah Sholat',judul:'Setelah Salam: Istighfar & Allahumma Antas-Salam',arab:'أَسْتَغْفِرُ اللَّهَ (٣×) — اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ',latin:'Astaghfirullah (3x). Allahumma antas-salam wa minkas-salam, tabarakta ya dzal-jalali wal-ikram.',arti:'Aku memohon ampun kepada Allah (3x). Ya Allah, Engkau Maha Sejahtera, dari-Mu kesejahteraan. Mahaberkah Engkau, wahai Pemilik kebesaran dan kemuliaan.'},
+ {kat:'Setelah Sholat',judul:'Doa Setelah Sholat: La Ilaha Illallah',arab:'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ وَلَا مُعْطِيَ لِمَا مَنَعْتَ وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ',latin:'La ilaha illallahu wahdahu la syarika lah, lahul-mulku wa lahul-hamdu wa huwa \'ala kulli syai-in qadir. Allahumma la mani\'a lima a\'thaita wa la mu\'thiya lima mana\'ta wa la yanfa\'u dzal-jaddi minkal-jadd.',arti:'Tiada tuhan selain Allah Yang Maha Esa, tiada sekutu bagi-Nya. Milik-Nya segala kerajaan dan pujian, dan Dia Mahakuasa atas segala sesuatu. Ya Allah, tidak ada yang dapat mencegah apa yang Engkau beri, dan tidak ada yang dapat memberi apa yang Engkau cegah. Kekayaan tidak bermanfaat bagi pemiliknya di hadapan-Mu.'},
+ {kat:'Setelah Sholat',judul:'Doa Setelah Sholat: Allahumma A\'inni',arab:'اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ',latin:'Allahumma a\'inni \'ala dzikrika wa syukrika wa husni \'ibadatik.',arti:'Ya Allah, tolonglah aku untuk selalu mengingat-Mu, bersyukur kepada-Mu, dan beribadah dengan sebaik-baiknya kepada-Mu. (Wasiat Rasulullah ﷺ kepada Mu\'adz bin Jabal agar tidak pernah meninggalkan doa ini setiap selesai sholat.)'},
+ {kat:'Pagi & Petang',judul:'Bangun Tidur',arab:'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ',latin:'Alhamdu lillahilladzi ahyana ba\'da ma amatana wa ilaihin-nusyur.',arti:'Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami, dan kepada-Nya kami dibangkitkan.'},
+ {kat:'Pagi & Petang',judul:'Doa Pagi Hari',arab:'اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ',latin:'Allahumma bika ashbahna wa bika amsaina wa bika nahya wa bika namutu wa ilaikan-nusyur.',arti:'Ya Allah, dengan pertolongan-Mu kami memasuki pagi, dengan-Mu kami memasuki sore, dengan-Mu kami hidup, dengan-Mu kami mati, dan kepada-Mu kami dibangkitkan.'},
+ {kat:'Pagi & Petang',judul:'Doa Sore Hari',arab:'اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ',latin:'Allahumma bika amsaina wa bika ashbahna wa bika nahya wa bika namutu wa ilaikal-mashir.',arti:'Ya Allah, dengan pertolongan-Mu kami memasuki sore, dengan-Mu kami memasuki pagi, dengan-Mu kami hidup, dengan-Mu kami mati, dan kepada-Mu tempat kembali.'},
+ {kat:'Pagi & Petang',judul:'Sayyidul Istighfar',arab:'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',latin:'Allahumma anta rabbi la ilaha illa anta, khalaqtani wa ana \'abduk, wa ana \'ala \'ahdika wa wa\'dika mastatha\'t. A\'udzu bika min syarri ma shana\'t. Abu-u laka bini\'matika \'alayya wa abu-u laka bidzanbi faghfir li, fa innahu la yaghfirudz-dzunuba illa anta.',arti:'Ya Allah, Engkau Tuhanku, tiada tuhan selain Engkau. Engkau menciptakanku dan aku hamba-Mu. Aku berada di atas janji-Mu semampuku. Aku berlindung kepada-Mu dari keburukan perbuatanku. Aku mengakui nikmat-Mu kepadaku dan mengakui dosaku, maka ampunilah aku. Sesungguhnya tiada yang mengampuni dosa selain Engkau.'},
+ {kat:'Pagi & Petang',judul:'Doa Berlindung Pagi & Petang (3x)',arab:'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',latin:'Bismillahilladzi la yadhurru ma\'asmihi syai-un fil-ardhi wa la fis-sama-i wa huwas-sami\'ul-\'alim.',arti:'Dengan nama Allah, yang bersama nama-Nya tidak ada sesuatu pun di bumi dan di langit yang dapat membahayakan. Dia Maha Mendengar lagi Maha Mengetahui. (Dibaca 3x pagi dan sore.)'},
+ {kat:'Pagi & Petang',judul:'Doa Memohon Kesehatan',arab:'اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ',latin:'Allahumma \'afini fi badani, Allahumma \'afini fi sam\'i, Allahumma \'afini fi bashari, la ilaha illa anta.',arti:'Ya Allah, sehatkanlah badanku. Ya Allah, sehatkanlah pendengaranku. Ya Allah, sehatkanlah penglihatanku. Tiada tuhan selain Engkau. (Dibaca 3x pagi dan sore.)'},
+ {kat:'Pagi & Petang',judul:'Sebelum Tidur',arab:'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا',latin:'Bismika Allahumma amutu wa ahya.',arti:'Dengan nama-Mu ya Allah aku mati dan aku hidup.'},
+ {kat:'Pagi & Petang',judul:'Doa Sebelum Tidur (Panjang)',arab:'اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ وَوَجَّهْتُ وَجْهِي إِلَيْكَ وَفَوَّضْتُ أَمْرِي إِلَيْكَ وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ',latin:'Allahumma aslamtu nafsi ilaika wa wajjahtu wajhi ilaika wa fawwadhtu amri ilaika wa alja\'tu zhahri ilaika raghbatan wa rahbatan ilaika, la malja-a wa la manja minka illa ilaika. Amantu bikitabikalladzi anzalta wa binabiyyikalladzi arsalta.',arti:'Ya Allah, aku serahkan diriku kepada-Mu, aku hadapkan wajahku kepada-Mu, aku pasrahkan urusanku kepada-Mu, aku sandarkan punggungku kepada-Mu, dengan penuh harap dan takut kepada-Mu. Tidak ada tempat berlindung dan menyelamatkan diri dari-Mu kecuali kepada-Mu. Aku beriman kepada Kitab yang Engkau turunkan dan kepada Nabi yang Engkau utus.'},
+ {kat:'Aktivitas Harian',judul:'Keluar Rumah',arab:'بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',latin:'Bismillahi tawakkaltu \'alallah, la haula wa la quwwata illa billah.',arti:'Dengan nama Allah, aku bertawakal kepada Allah. Tiada daya dan kekuatan kecuali dengan pertolongan Allah.'},
+ {kat:'Aktivitas Harian',judul:'Masuk Rumah',arab:'بِسْمِ اللَّهِ وَلَجْنَا وَبِسْمِ اللَّهِ خَرَجْنَا وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا',latin:'Bismillahi walajna wa bismillahi kharajna wa \'ala rabbina tawakkalna.',arti:'Dengan nama Allah kami masuk, dengan nama Allah kami keluar, dan kepada Allah Tuhan kami, kami bertawakal.'},
+ {kat:'Aktivitas Harian',judul:'Masuk WC',arab:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ',latin:'Allahumma inni a\'udzu bika minal-khubutsi wal-khaba-its.',arti:'Ya Allah, aku berlindung kepada-Mu dari setan laki-laki dan setan perempuan.'},
+ {kat:'Aktivitas Harian',judul:'Keluar WC',arab:'غُفْرَانَكَ',latin:'Ghufranaka.',arti:'Aku memohon ampunan-Mu.'},
+ {kat:'Aktivitas Harian',judul:'Selesai Wudhu',arab:'أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',latin:'Asyhadu alla ilaha illallahu wahdahu la syarika lah, wa asyhadu anna Muhammadan \'abduhu wa rasuluh.',arti:'Aku bersaksi tiada tuhan selain Allah Yang Maha Esa, tiada sekutu bagi-Nya, dan aku bersaksi bahwa Muhammad adalah hamba dan utusan-Nya.'},
+ {kat:'Aktivitas Harian',judul:'Setelah Adzan',arab:'اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ',latin:'Allahumma rabba hadzihid-da\'watit-tammah wash-shalatil-qa-imah, ati Muhammadanil-wasilata wal-fadhilah, wab\'atshu maqamam mahmudanilladzi wa\'adtah.',arti:'Ya Allah, Tuhan panggilan yang sempurna (adzan) dan sholat yang akan didirikan, berikanlah kepada Muhammad wasilah (kedudukan tertinggi di surga) dan keutamaan, dan bangkitkanlah beliau pada kedudukan terpuji yang telah Engkau janjikan.'},
+ {kat:'Aktivitas Harian',judul:'Masuk Masjid',arab:'اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ',latin:'Allahummaftah li abwaba rahmatik.',arti:'Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu.'},
+ {kat:'Aktivitas Harian',judul:'Keluar Masjid',arab:'اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ',latin:'Allahumma inni as-aluka min fadlik.',arti:'Ya Allah, aku memohon kepada-Mu sebagian dari karunia-Mu.'},
+ {kat:'Aktivitas Harian',judul:'Sebelum Makan',arab:'بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ',latin:'Bismillahi wa \'ala barakatillah.',arti:'Dengan nama Allah dan atas berkah Allah (kami makan).'},
+ {kat:'Aktivitas Harian',judul:'Sesudah Makan',arab:'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ',latin:'Alhamdu lillahilladzi ath\'amana wa saqana wa ja\'alana muslimin.',arti:'Segala puji bagi Allah yang memberi kami makan dan minum serta menjadikan kami muslim.'},
+ {kat:'Aktivitas Harian',judul:'Bercermin',arab:'اللَّهُمَّ كَمَا حَسَّنْتَ خَلْقِي فَحَسِّنْ خُلُقِي',latin:'Allahumma kama hassanta khalqi fa hassin khuluqi.',arti:'Ya Allah, sebagaimana Engkau memperindah rupaku, maka perindahlah akhlakku.'},
+ {kat:'Aktivitas Harian',judul:'Memakai Pakaian',arab:'الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ',latin:'Alhamdu lillahilladzi kasani hadza wa razaqanihi min ghairi haulin minni wa la quwwah.',arti:'Segala puji bagi Allah yang memakaikan pakaian ini kepadaku dan memberikannya sebagai rezeki, tanpa daya dan kekuatan dariku.'},
+ {kat:'Aktivitas Harian',judul:'Naik Kendaraan',arab:'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ',latin:'Subhanalladzi sakhkhara lana hadza wa ma kunna lahu muqrinin, wa inna ila rabbina lamunqalibun.',arti:'Mahasuci Allah yang menundukkan kendaraan ini untuk kami, padahal kami tidak mampu menguasainya. Dan sesungguhnya kami akan kembali kepada Tuhan kami.'},
+ {kat:'Aktivitas Harian',judul:'Sebelum Belajar',arab:'رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا',latin:'Rabbi zidni \'ilman warzuqni fahman.',arti:'Ya Tuhanku, tambahkanlah ilmu kepadaku dan berilah aku pemahaman.'},
+ {kat:'Aktivitas Harian',judul:'Berbuka Puasa',arab:'ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ',latin:'Dzahabazh-zhama-u wabtallatil-\'uruqu wa tsabatal-ajru insya Allah.',arti:'Telah hilang rasa haus, urat-urat telah basah, dan pahala telah tetap, insya Allah.'},
+ {kat:'Aktivitas Harian',judul:'Ketika Hujan Turun',arab:'اللَّهُمَّ صَيِّبًا نَافِعًا',latin:'Allahumma shayyiban nafi\'an.',arti:'Ya Allah, jadikanlah hujan ini hujan yang bermanfaat.'},
+ {kat:'Aktivitas Harian',judul:'Ketika Angin Kencang',arab:'اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَخَيْرَ مَا فِيهَا وَخَيْرَ مَا أُرْسِلَتْ بِهِ، وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَشَرِّ مَا فِيهَا وَشَرِّ مَا أُرْسِلَتْ بِهِ',latin:'Allahumma inni as-aluka khairaha wa khaira ma fiha wa khaira ma ursilat bih, wa a\'udzu bika min syarriha wa syarri ma fiha wa syarri ma ursilat bih.',arti:'Ya Allah, aku memohon kepada-Mu kebaikan angin ini, kebaikan yang ada di dalamnya, dan kebaikan tujuan ia dihembuskan. Dan aku berlindung kepada-Mu dari keburukannya, keburukan yang ada di dalamnya, dan keburukan tujuan ia dihembuskan.'},
+ {kat:'Aktivitas Harian',judul:'Mendengar Petir',arab:'سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ',latin:'Subhanalladzi yusabbihur-ra\'du bihamdihi wal-mala-ikatu min khifatih.',arti:'Mahasuci Allah yang petir bertasbih dengan memuji-Nya, dan para malaikat pun bertasbih karena takut kepada-Nya.'},
+ {kat:'Aktivitas Harian',judul:'Ketika Marah',arab:'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ',latin:'A\'udzu billahi minasy-syaithanir-rajim.',arti:'Aku berlindung kepada Allah dari setan yang terkutuk. (Rasulullah ﷺ bersabda, kalimat ini menghilangkan amarah.)'},
+ {kat:'Aktivitas Harian',judul:'Menjawab Orang yang Bersin',arab:'يَرْحَمُكُمُ اللَّهُ',latin:'Yarhamukumullah.',arti:'Semoga Allah merahmati kalian. (Dijawabkan kepada orang yang bersin setelah ia mengucapkan "Alhamdulillah".)'},
+ {kat:'Aktivitas Harian',judul:'Ketika Tertimpa Musibah',arab:'إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ، اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا',latin:'Inna lillahi wa inna ilaihi raji\'un. Allahummajurni fi mushibati wakhlif li khairan minha.',arti:'Sesungguhnya kami milik Allah dan kepada-Nya kami kembali. Ya Allah, berilah aku pahala dalam musibahku ini dan gantikanlah untukku dengan yang lebih baik darinya.'},
+ {kat:'Doa Para Nabi',judul:'Doa Nabi Adam — Taubat (QS. Al-A\'raf: 23)',arab:'رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ',latin:'Rabbana zhalamna anfusana wa illam taghfir lana wa tarhamna lanakunanna minal-khasirin.',arti:'Ya Tuhan kami, kami telah menzalimi diri kami sendiri. Jika Engkau tidak mengampuni dan merahmati kami, niscaya kami termasuk orang-orang yang rugi.'},
+ {kat:'Doa Para Nabi',judul:'Doa Nabi Yunus — Dalam Kesulitan (QS. Al-Anbiya\': 87)',arab:'لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ',latin:'La ilaha illa anta subhanaka inni kuntu minazh-zhalimin.',arti:'Tiada tuhan selain Engkau, Mahasuci Engkau. Sungguh, aku termasuk orang-orang yang zalim. (Dibaca Nabi Yunus dari dalam perut ikan; Rasulullah ﷺ bersabda doa ini tidaklah dibaca seorang muslim dalam kesulitan apa pun melainkan Allah kabulkan.)'},
+ {kat:'Doa Para Nabi',judul:'Doa Nabi Ayyub — Saat Sakit (QS. Al-Anbiya\': 83)',arab:'رَبِّ أَنِّي مَسَّنِيَ الضُّرُّ وَأَنْتَ أَرْحَمُ الرَّاحِمِينَ',latin:'Rabbi anni massaniyadh-dhurru wa anta arhamur-rahimin.',arti:'Ya Tuhanku, sungguh aku telah ditimpa penyakit, dan Engkau adalah Tuhan Yang Maha Penyayang di antara semua penyayang.'},
+ {kat:'Doa Para Nabi',judul:'Doa Nabi Musa — Memohon Kebaikan (QS. Al-Qashash: 24)',arab:'رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ',latin:'Rabbi inni lima anzalta ilayya min khairin faqir.',arti:'Ya Tuhanku, sungguh aku sangat membutuhkan setiap kebaikan yang Engkau turunkan kepadaku. (Dibaca Nabi Musa saat tiba di Madyan dalam keadaan lelah dan lapar.)'},
+ {kat:'Doa Para Nabi',judul:'Doa Nabi Zakaria — Memohon Keturunan (QS. Al-Anbiya\': 89)',arab:'رَبِّ لَا تَذَرْنِي فَرْدًا وَأَنْتَ خَيْرُ الْوَارِثِينَ',latin:'Rabbi la tadzarni fardan wa anta khairul-waritsin.',arti:'Ya Tuhanku, janganlah Engkau biarkan aku hidup seorang diri, dan Engkaulah sebaik-baik Pewaris.'},
+ {kat:'Doa Para Nabi',judul:'Doa Nabi Ibrahim — Keturunan Saleh (QS. Ash-Shaffat: 100)',arab:'رَبِّ هَبْ لِي مِنَ الصَّالِحِينَ',latin:'Rabbi hab li minash-shalihin.',arti:'Ya Tuhanku, anugerahkanlah kepadaku (keturunan) yang termasuk orang-orang saleh.'},
+ {kat:'Doa Para Nabi',judul:'Doa Nabi Sulaiman — Syukur Nikmat (QS. An-Naml: 19)',arab:'رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَى وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَدْخِلْنِي بِرَحْمَتِكَ فِي عِبَادِكَ الصَّالِحِينَ',latin:'Rabbi auzi\'ni an asykura ni\'matakallati an\'amta \'alayya wa \'ala walidayya wa an a\'mala shalihan tardhahu wa adkhilni birahmatika fi \'ibadikash-shalihin.',arti:'Ya Tuhanku, berilah aku ilham untuk tetap mensyukuri nikmat-Mu yang Engkau anugerahkan kepadaku dan kepada kedua orang tuaku, dan agar aku beramal saleh yang Engkau ridhai. Dan masukkanlah aku dengan rahmat-Mu ke dalam golongan hamba-hamba-Mu yang saleh.'},
+ {kat:'Doa Para Nabi',judul:'Doa Nabi Yusuf — Wafat dalam Islam (QS. Yusuf: 101)',arab:'رَبِّ قَدْ آتَيْتَنِي مِنَ الْمُلْكِ وَعَلَّمْتَنِي مِنْ تَأْوِيلِ الْأَحَادِيثِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ أَنْتَ وَلِيِّي فِي الدُّنْيَا وَالْآخِرَةِ، تَوَفَّنِي مُسْلِمًا وَأَلْحِقْنِي بِالصَّالِحِينَ',latin:'Rabbi qad ataitani minal-mulki wa \'allamtani min ta\'wilil-ahadits. Fathiras-samawati wal-ardhi anta waliyyi fid-dunya wal-akhirah, tawaffani musliman wa alhiqni bish-shalihin.',arti:'Ya Tuhanku, sungguh Engkau telah menganugerahkan kepadaku sebagian kekuasaan dan mengajarkanku sebagian takwil mimpi. Wahai Pencipta langit dan bumi, Engkaulah Pelindungku di dunia dan akhirat. Wafatkanlah aku dalam keadaan muslim dan gabungkanlah aku dengan orang-orang saleh.'},
+ {kat:'Permohonan Khusus',judul:'Untuk Kedua Orang Tua',arab:'رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا',latin:'Rabbighfir li wa liwalidayya warhamhuma kama rabbayani shaghira.',arti:'Ya Tuhanku, ampunilah aku dan kedua orang tuaku, dan sayangilah mereka sebagaimana mereka menyayangiku di waktu kecil.'},
+ {kat:'Permohonan Khusus',judul:'Kebaikan Dunia & Akhirat',arab:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',latin:'Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina \'adzaban-nar.',arti:'Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari azab neraka.'},
+ {kat:'Permohonan Khusus',judul:'Untuk Anak & Keluarga (QS. Al-Furqan: 74)',arab:'رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا',latin:'Rabbana hab lana min azwajina wa dzurriyyatina qurrata a\'yunin waj\'alna lil-muttaqina imama.',arti:'Ya Tuhan kami, anugerahkanlah kepada kami pasangan dan keturunan sebagai penyejuk mata kami, dan jadikanlah kami pemimpin bagi orang-orang yang bertakwa.'},
+ {kat:'Permohonan Khusus',judul:'Ketika Sakit / Menjenguk Orang Sakit',arab:'اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ اشْفِ أَنْتَ الشَّافِي لَا شِفَاءَ إِلَّا شِفَاؤُكَ شِفَاءً لَا يُغَادِرُ سَقَمًا',latin:'Allahumma rabban-nas, adzhibil-ba\'s, isyfi antasy-syafi, la syifa-a illa syifa-uk, syifa-an la yughadiru saqama.',arti:'Ya Allah, Tuhan manusia, hilangkanlah penyakit ini. Sembuhkanlah, Engkaulah Maha Penyembuh. Tidak ada kesembuhan kecuali kesembuhan dari-Mu, kesembuhan yang tidak meninggalkan penyakit.'},
+ {kat:'Permohonan Khusus',judul:'Memohon Keteguhan Hati',arab:'يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ',latin:'Ya muqallibal-qulub, tsabbit qalbi \'ala dinik.',arti:'Wahai Dzat yang membolak-balikkan hati, teguhkanlah hatiku di atas agama-Mu.'},
+ {kat:'Permohonan Khusus',judul:'Ketika Sedih & Gelisah',arab:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ وَالْعَجْزِ وَالْكَسَلِ وَالْبُخْلِ وَالْجُبْنِ وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ',latin:'Allahumma inni a\'udzu bika minal-hammi wal-hazan, wal-\'ajzi wal-kasal, wal-bukhli wal-jubn, wa dhala\'id-daini wa ghalabatir-rijal.',arti:'Ya Allah, aku berlindung kepada-Mu dari rasa gelisah dan sedih, dari kelemahan dan kemalasan, dari sifat kikir dan penakut, dari lilitan hutang, dan dari dikuasai orang lain.'},
+ {kat:'Permohonan Khusus',judul:'Agar Dimudahkan Melunasi Hutang',arab:'اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ',latin:'Allahummakfini bihalalika \'an haramika wa aghnini bifadhlika \'amman siwak.',arti:'Ya Allah, cukupkanlah aku dengan yang halal dari-Mu sehingga jauh dari yang haram, dan kayakanlah aku dengan karunia-Mu sehingga tidak butuh kepada selain Engkau.'},
+ {kat:'Permohonan Khusus',judul:'Agar Urusan Dimudahkan',arab:'اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا',latin:'Allahumma la sahla illa ma ja\'altahu sahla, wa anta taj\'alul-hazna idza syi\'ta sahla.',arti:'Ya Allah, tidak ada kemudahan kecuali yang Engkau jadikan mudah. Dan Engkau dapat menjadikan kesedihan (kesulitan), jika Engkau kehendaki, menjadi mudah.'},
+ {kat:'Permohonan Khusus',judul:'Memohon Ilmu, Rezeki & Amal yang Diterima',arab:'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا',latin:'Allahumma inni as-aluka \'ilman nafi\'an wa rizqan thayyiban wa \'amalan mutaqabbalan.',arti:'Ya Allah, aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang baik, dan amal yang diterima. (Dibaca pagi hari setelah sholat Subuh.)'},
+ {kat:'Permohonan Khusus',judul:'Doa Malam Lailatul Qadar',arab:'اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي',latin:'Allahumma innaka \'afuwwun tuhibbul-\'afwa fa\'fu \'anni.',arti:'Ya Allah, sungguh Engkau Maha Pemaaf dan mencintai pemaafan, maka maafkanlah aku. (Doa yang diajarkan Rasulullah ﷺ kepada Aisyah untuk malam Lailatul Qadar.)'},
+ {kat:'Permohonan Khusus',judul:'Berlindung dari Ilmu yang Tak Bermanfaat',arab:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ وَمِنْ قَلْبٍ لَا يَخْشَعُ وَمِنْ نَفْسٍ لَا تَشْبَعُ وَمِنْ دَعْوَةٍ لَا يُسْتَجَابُ لَهَا',latin:'Allahumma inni a\'udzu bika min \'ilmin la yanfa\', wa min qalbin la yakhsya\', wa min nafsin la tasyba\', wa min da\'watin la yustajabu laha.',arti:'Ya Allah, aku berlindung kepada-Mu dari ilmu yang tidak bermanfaat, dari hati yang tidak khusyuk, dari jiwa yang tidak pernah puas, dan dari doa yang tidak dikabulkan.'},
+ {kat:'Permohonan Khusus',judul:'Memohon Husnul Khatimah',arab:'اللَّهُمَّ إِنِّي أَسْأَلُكَ حُسْنَ الْخَاتِمَةِ',latin:'Allahumma inni as-aluka husnal-khatimah.',arti:'Ya Allah, aku memohon kepada-Mu akhir kehidupan yang baik (husnul khatimah).'}
 ];
 const ASMA=[
 ['الرحمن','Ar-Rahman','Maha Pengasih'],['الرحيم','Ar-Rahim','Maha Penyayang'],['الملك','Al-Malik','Maha Merajai'],
@@ -424,13 +482,116 @@ const ASMA=[
 ['الباقي','Al-Baqi','Maha Kekal'],['الوارث','Al-Warits','Maha Pewaris'],['الرشيد','Ar-Rasyid','Maha Pandai'],
 ['الصبور','Ash-Shabur','Maha Sabar']
 ];
+/* Kisah & dalil tiap nama — sejajar urutannya dengan ASMA */
+const KISAH=[
+'Disebut 57 kali dalam Al-Quran, termasuk pembuka Al-Fatihah, dan menjadi nama surah ke-55. Dulu kaum Quraisy bertanya-tanya, "Siapakah Ar-Rahman itu?" (QS. Al-Furqan: 60), karena mereka belum mengenal nama ini. Rahmat Ar-Rahman bersifat umum: seluruh makhluk di dunia — yang beriman maupun yang ingkar — tetap diberi kehidupan, rezeki, dan udara untuk bernapas.',
+'Pasangan Ar-Rahman dalam basmalah dan Al-Fatihah ayat 3. Jika Ar-Rahman adalah rahmat Allah bagi semua makhluk di dunia, Ar-Rahim adalah rahmat khusus-Nya untuk hamba-hamba yang beriman, terutama kelak di akhirat: "Dan Dia Maha Penyayang (Rahim) kepada orang-orang mukmin" (QS. Al-Ahzab: 43).',
+'Disebut dalam QS. Al-Hasyr: 23 dan QS. An-Nas: 2 ("Malikin-nas" — Raja manusia). Pada hari kiamat Allah berfirman: "Kepunyaan siapakah kerajaan pada hari ini?" Lalu Dia menjawab sendiri: "Kepunyaan Allah Yang Maha Esa lagi Maha Mengalahkan" (QS. Ghafir: 16). Semua raja dan penguasa dunia akan sirna; kerajaan sejati hanya milik-Nya.',
+'Disebut di QS. Al-Hasyr: 23 dan Al-Jumu\'ah: 1. Para malaikat pun menyucikan nama-Nya: "Mahasuci Engkau" (QS. Al-Baqarah: 30). Setiap ucapan tasbih kita — Subhanallah — adalah pengakuan bahwa Allah suci dan bersih dari segala kekurangan, kelemahan, dan sifat yang tidak layak bagi-Nya.',
+'Disebut di QS. Al-Hasyr: 23. Allah adalah sumber segala keselamatan, dan surga disebut Darussalam — negeri keselamatan (QS. Yunus: 25). Ucapan salam yang kita tebarkan kepada sesama muslim pun adalah doa keselamatan yang diambil dari nama ini.',
+'Disebut di QS. Al-Hasyr: 23. Allah memberi keamanan kepada hamba-Nya dari kezaliman dan rasa takut — sebagaimana Dia memberi rasa aman kepada penduduk Makkah: memberi mereka makan dari kelaparan dan rasa aman dari ketakutan (QS. Quraisy: 4).',
+'Disebut di QS. Al-Hasyr: 23 dan Al-Ma\'idah: 48, di mana Al-Quran disebut "muhaiminan \'alaihi" — penjaga dan saksi atas kitab-kitab sebelumnya. Allah Maha Memelihara: mengawasi, menjaga, dan menjadi saksi atas segala sesuatu; tidak ada yang luput dari pemeliharaan-Nya.',
+'Salah satu nama yang paling sering disebut, biasanya bergandengan dengan Al-Hakim atau Ar-Rahim. Kemuliaan dan keperkasaan hanya milik Allah: "Barang siapa menghendaki kemuliaan, maka kemuliaan itu semuanya milik Allah" (QS. Fathir: 10). Siapa mencari kemuliaan di sisi-Nya akan dimuliakan.',
+'Disebut di QS. Al-Hasyr: 23. Al-Jabbar berarti Yang Maha Perkasa, dan juga Yang Memperbaiki yang patah — seperti "jabirah", bidai yang menyambung tulang yang patah. Allah yang perkasa itu pula yang memperbaiki hati hamba-Nya yang hancur dan menambal kekurangan mereka.',
+'Disebut di QS. Al-Hasyr: 23. Kebesaran dan kesombongan adalah pakaian Allah semata. Dalam hadis qudsi Allah berfirman: "Kesombongan adalah selendang-Ku dan keagungan adalah kain-Ku; siapa yang merebut salah satunya dari-Ku, Aku akan mengazabnya" (HR. Muslim). Manusia yang sombong berarti merebut pakaian yang bukan miliknya.',
+'Disebut di QS. Al-Hasyr: 24. Allah menciptakan segala sesuatu dari ketiadaan dengan ukuran yang tepat: "Sesungguhnya Kami menciptakan segala sesuatu menurut ukuran" (QS. Al-Qamar: 49). Nama ini mengingatkan bahwa setiap makhluk — termasuk kita — adalah ciptaan yang bergantung penuh kepada Sang Pencipta.',
+'Disebut di QS. Al-Hasyr: 24, satu rangkaian indah dengan Al-Khaliq dan Al-Mushawwir: Allah yang merencanakan penciptaan (Al-Khaliq), mengadakannya dari tiada tanpa contoh (Al-Bari\'), lalu memberinya bentuk (Al-Mushawwir).',
+'Disebut di QS. Al-Hasyr: 24 dan Ali \'Imran: 6 — Allah membentuk kita dalam rahim ibu menurut kehendak-Nya. Miliaran wajah manusia yang tidak ada dua yang persis sama adalah tanda kekuasaan Sang Pembentuk Rupa.',
+'Disebut antara lain di QS. Thaha: 82 — "Sungguh, Aku Maha Pengampun (Ghaffar) bagi orang yang bertobat, beriman, dan beramal saleh." Nabi Nuh pun mengajak kaumnya: "Mohonlah ampun kepada Tuhanmu, sesungguhnya Dia adalah Al-Ghaffar" (QS. Nuh: 10), dan siapa bertobat akan diturunkan-Nya hujan serta rezeki.',
+'Bergandengan dengan Al-Wahid di QS. Yusuf: 39, Ar-Ra\'d: 16, dan Ibrahim: 48. Pada hari kiamat, seluruh kekuasaan dan kekuatan yang dulu dibanggakan manusia akan tunduk dan tak berdaya di hadapan Allah Yang Maha Esa lagi Maha Menundukkan segala sesuatu.',
+'Disebut di QS. Ali \'Imran: 8 — doa orang-orang yang mendalam ilmunya: "Ya Tuhan kami, janganlah Engkau condongkan hati kami setelah Engkau beri petunjuk, dan karuniakanlah kepada kami rahmat dari sisi-Mu; sungguh Engkau Al-Wahhab (Maha Pemberi Karunia)." Nabi Sulaiman juga memohon kerajaan yang besar dengan menyebut nama ini (QS. Shad: 35). Pemberian-Nya tanpa mengharap imbalan.',
+'Disebut di QS. Adz-Dzariyat: 58 bersama Al-Qawiyy dan Al-Matin. Allah menjamin rezeki setiap makhluk: "Tidak ada satu pun makhluk melata di bumi melainkan Allah-lah yang memberi rezekinya" (QS. Hud: 6) — dari janin dalam kandungan sampai ikan di dasar lautan.',
+'Disebut di QS. Saba\': 26 — "Katakanlah: Tuhan kita akan mengumpulkan kita semua, kemudian Dia memberi keputusan (yaftahu) di antara kita dengan benar. Dialah Al-Fattah (Maha Pemberi Keputusan) lagi Maha Mengetahui." Dia pula yang membuka pintu rahmat, rezeki, dan kemenangan bagi hamba-Nya.',
+'Salah satu nama yang paling sering menutup ayat. Para malaikat mengakuinya setelah Allah mengajarkan nama-nama segala benda kepada Nabi Adam: "Mahasuci Engkau, tidak ada yang kami ketahui selain yang telah Engkau ajarkan kepada kami; sungguh Engkaulah Al-\'Alim Al-Hakim" (QS. Al-Baqarah: 32). Ilmu manusia hanya setetes dari lautan ilmu-Nya.',
+'Bersama Al-Basith disebut dalam hadis: "Sesungguhnya Allah-lah yang menetapkan harga, yang menyempitkan (Al-Qabidh) dan yang melapangkan (Al-Basith)" (HR. Tirmidzi). Al-Quran menegaskan: "Allah menyempitkan dan melapangkan rezeki" (QS. Al-Baqarah: 245). Sempitnya rezeki adalah ujian dan ketetapan-Nya, bukan tanda dibenci.',
+'Pasangan Al-Qabidh: Yang Maha Melapangkan rezeki, dada, dan jalan keluar. "Allah melapangkan rezeki bagi siapa yang Dia kehendaki dan membatasinya" (QS. Ar-Ra\'d: 26). Kelapangan yang kita nikmati hari ini murni karunia-Nya, bukan semata hasil kehebatan kita.',
+'Nama ini dikenal dari hadis daftar 99 nama (HR. Tirmidzi). Gambaran sifatnya tampak pada gambaran hari kiamat di QS. Al-Waqi\'ah: 3 — hari itu "merendahkan (khafidhah) dan meninggikan (rafi\'ah)": orang yang sombong di dunia direndahkan, orang beriman yang hina di mata manusia justru diangkat.',
+'Allah mengangkat derajat orang-orang beriman dan orang-orang yang diberi ilmu (QS. Al-Mujadalah: 11), dan Dia mengangkat Nabi Idris ke tempat yang tinggi (QS. Maryam: 57). Kemuliaan sejati datang dari diangkat oleh Allah, bukan dari sanjungan manusia.',
+'Sepasang dengan Al-Mudzill dalam doa agung QS. Ali \'Imran: 26 — "Ya Allah, Pemilik segala kerajaan... Engkau muliakan siapa yang Engkau kehendaki dan Engkau hinakan siapa yang Engkau kehendaki. Di tangan-Mulah segala kebaikan." Para raja dan orang besar dimuliakan atau dijatuhkan semata atas izin-Nya.',
+'Disebut dalam QS. Ali \'Imran: 26, pasangan Al-Mu\'izz. Penguasa yang zalim dan orang yang membanggakan hartanya — seperti Qarun yang ditenggelamkan ke dalam bumi (QS. Al-Qashash: 81) — dihinakan Allah di dunia sebelum akhirat. Maka jangan cari kemuliaan dari makhluk.',
+'Sering menutup ayat-ayat doa. Nabi Ibrahim dan Ismail berdoa saat meninggikan fondasi Ka\'bah: "Ya Tuhan kami, terimalah dari kami (amal kami); sungguh Engkaulah As-Sami\' (Yang Maha Mendengar) lagi Maha Mengetahui" (QS. Al-Baqarah: 127). Tidak ada doa dan bisikan sekecil apa pun yang luput dari pendengaran-Nya.',
+'Disebut antara lain di QS. Ghafir: 20 dan Asy-Syura: 11. Allah melihat segala sesuatu: "Dia mengetahui pandangan mata yang khianat dan apa yang disembunyikan oleh hati" (QS. Ghafir: 19). Kesadaran bahwa Allah selalu melihat adalah benteng dari maksiat saat sendirian.',
+'Allah bertanya lewat Al-Quran: "Patutkah aku mencari hakim (hakam) selain Allah, padahal Dialah yang menurunkan Kitab kepadamu dengan penjelasan yang lengkap?" (QS. Al-An\'am: 114). Dan ditegaskan: "Bukankah Allah hakim yang paling adil?" (QS. At-Tin: 8). Di akhirat, tidak ada satu pun kezaliman yang tidak diadili-Nya.',
+'Nama ini dikenal dari hadis daftar 99 nama. Sifat keadilan-Nya ditegaskan berulang kali: "Allah tidak menzalimi seseorang walau sebesar zarrah pun" (QS. An-Nisa\': 40), dan pada hari kiamat ditegakkan timbangan keadilan, sehingga tidak ada jiwa yang dirugikan sedikit pun (QS. Al-Anbiya\': 47).',
+'Disebut di QS. Al-An\'am: 103 — "Dia tidak dapat dicapai oleh penglihatan mata, sedang Dia dapat melihat segala penglihatan; dan Dialah Al-Lathif (Yang Mahalembut) lagi Maha Mengetahui." Kelembutan-Nya terasa dalam pertolongan yang datang lewat cara yang tak terduga — seperti yang dialami Nabi Yusuf, yang berkata: "Sungguh, Tuhanku Mahalembut terhadap apa yang Dia kehendaki" (QS. Yusuf: 100).',
+'Sering bergandengan dengan Al-Lathif dan Al-Hakim. Allah mengetahui yang tampak dan yang tersembunyi: kunci-kunci semua yang gaib ada pada-Nya, dan "tidak ada sehelai daun pun yang gugur yang tidak diketahui-Nya" (QS. Al-An\'am: 59).',
+'Disebut antara lain di QS. Al-Baqarah: 225 dan Ali \'Imran: 155. Allah Maha Penyantun: Dia tidak segera menghukum hamba yang bermaksiat, melainkan menangguhkan dan memberi kesempatan bertobat — padahal Dia Mahakuasa mengazab saat itu juga.',
+'Menutup Ayat Kursi yang agung: "...dan Dia Al-\'Aliyy Al-\'Azhim (Mahatinggi lagi Mahaagung)" (QS. Al-Baqarah: 255). Setiap kali rukuk kita membaca "Subhana rabbiyal \'azhim" — mengakui keagungan-Nya sambil menundukkan diri di hadapan-Nya.',
+'Salah satu nama yang paling sering disebut dalam Al-Quran, puluhan kali, kerap bergandengan dengan Ar-Rahim. Puncaknya adalah janji ini: "Katakanlah: Wahai hamba-hamba-Ku yang melampaui batas terhadap diri mereka sendiri, janganlah kamu berputus asa dari rahmat Allah. Sesungguhnya Allah mengampuni dosa-dosa semuanya" (QS. Az-Zumar: 53).',
+'Disebut di QS. Fathir: 30, Asy-Syura: 23, dan At-Taghabun: 17. Allah Maha Pembalas Budi: Dia membalas amal yang sedikit dengan pahala berlipat ganda, dan bahkan niat baik yang belum sempat terlaksana pun dicatat sebagai satu kebaikan sempurna.',
+'Disebut dalam Ayat Kursi (QS. Al-Baqarah: 255) dan QS. Asy-Syura: 4. Ketinggian-Nya mutlak dan sempurna: tidak ada yang lebih tinggi dari-Nya, dan segala yang tampak tinggi selain-Nya hanyalah ciptaan yang akan fana.',
+'Disebut di QS. Ar-Ra\'d: 9 — "(Allah) yang mengetahui semua yang gaib dan yang nyata; Dialah Al-Kabir (Yang Mahabesar) lagi Mahatinggi." Segala yang besar di mata manusia menjadi kecil di hadapan kebesaran-Nya.',
+'Nabi Syu\'aib berkata kepada kaumnya: "Sesungguhnya Tuhanku adalah Penjaga (Hafizh) atas segala sesuatu" (QS. Hud: 57). Nabi Ya\'qub pun berpasrah: "Allah adalah sebaik-baik Penjaga, dan Dia Maha Penyayang" (QS. Yusuf: 64). Penjagaan-Nya meliputi langit, bumi, dan Al-Quran sendiri (QS. Al-Hijr: 9).',
+'Disebut sekali di QS. An-Nisa\': 85 — "Dan Allah adalah Al-Muqit atas segala sesuatu": Yang Mahakuasa, Yang memberi kecukupan, dan Yang menentukan kadar rezeki serta ajal setiap makhluk dengan tepat. Tidak ada makhluk yang rezekinya tertukar atau tertunda dari takaran-Nya.',
+'Disebut di QS. An-Nisa\': 6 dan 86 — "Cukuplah Allah sebagai Al-Hasib (Pembuat Perhitungan)." Setiap amal, sekecil biji zarrah, akan diperhitungkan dengan teliti: "Barang siapa mengerjakan kebaikan sebesar zarrah, niscaya dia akan melihat (balasan)nya" (QS. Az-Zalzalah: 7-8).',
+'Nama ini terambil dari sifat "Dzul Jalali wal Ikram" — Pemilik Kebesaran dan Kemuliaan (QS. Ar-Rahman: 27). Keluhuran-Nya membuat para malaikat pemikul Arsy dan seluruh makhluk menunduk mengagungkan-Nya; segala pengagungan hanya pantas ditujukan kepada-Nya.',
+'Disebut di QS. An-Naml: 40 dan Al-Infithar: 6 — "Wahai manusia, apakah yang telah memperdayakan kamu terhadap Tuhanmu Al-Karim (Yang Mahamulia/Pemurah)?" Kemurahan-Nya luar biasa: memberi sebelum diminta, memaafkan tanpa syarat, dan membalas amal sedikit dengan pahala yang banyak.',
+'Nabi Isa berkata tentang umatnya: "Engkaulah Ar-Raqib (Yang Mengawasi) atas mereka" (QS. Al-Ma\'idah: 117). Allah mengawasi setiap gerak-gerik dan niat. Kesadaran selalu diawasi Allah inilah yang disebut muraqabah — buahnya adalah kehati-hatian dalam setiap perbuatan.',
+'Nabi Hud berkata kepada kaumnya: "Sesungguhnya Tuhanku Maha Dekat lagi Al-Mujib (Maha Mengabulkan doa)" (QS. Hud: 61). Allah sendiri berjanji: "Berdoalah kepada-Ku, niscaya akan Aku kabulkan bagimu" (QS. Ghafir: 60). Tidak ada doa tulus yang sia-sia di sisi-Nya.',
+'Disebut di QS. Al-Baqarah: 115 dan 247 — keluasan rahmat, ilmu, dan rezeki-Nya tidak terbatas: "Rahmat-Ku meliputi segala sesuatu" (QS. Al-A\'raf: 156). Di hadapan keluasan-Nya, masalah sebesar apa pun menjadi kecil.',
+'Sering menutup ayat bersama Al-\'Alim atau Al-Aziz. Setiap ketetapan-Nya penuh hikmah, termasuk yang belum kita pahami. Kisah Nabi Musa dan Khidir (QS. Al-Kahfi) mengajarkan bahwa di balik peristiwa yang tampak buruk bisa tersimpan hikmah besar yang hanya Allah yang tahu sejak awal.',
+'Disebut di QS. Hud: 90 — Nabi Syu\'aib berkata: "Mohonlah ampun kepada Tuhanmu lalu bertobatlah kepada-Nya. Sesungguhnya Tuhanku Maha Penyayang lagi Al-Wadud (Maha Mencintai)." Disebut pula di QS. Al-Buruj: 14. Allah mencintai hamba-hamba-Nya yang bertobat dan mendekat kepada-Nya.',
+'Disebut di QS. Hud: 73 — para malaikat berkata kepada keluarga Nabi Ibrahim yang heran akan kelahiran Ishaq: "(Apakah kamu merasa heran) tentang ketetapan Allah? Rahmat Allah dan berkah-Nya dicurahkan atas kamu, wahai ahlul bait! Sesungguhnya Allah Maha Terpuji lagi Al-Majid (Maha Mulia)." Kemuliaan-Nya juga tampak pada Arsy-Nya (QS. Al-Buruj: 15).',
+'Allah adalah Yang Membangkitkan: Dia membangkitkan manusia dari kuburnya pada hari kebangkitan — "Dan sesungguhnya hari kiamat itu pasti datang... dan Allah akan membangkitkan semua yang ada di dalam kubur" (QS. Al-Hajj: 7) — dan Dia pula yang mengutus (ba\'atsa) para rasul sebagai pemberi kabar gembira dan peringatan. Nama ini dikenal dari hadis daftar 99 nama.',
+'Disebut sifatnya di banyak ayat: "Dan cukuplah Allah menjadi saksi (syahidan) antara kami dan kamu" (QS. Yunus: 29). Tidak ada satu peristiwa pun yang luput dari kesaksian-Nya; kelak bahkan kulit dan anggota tubuh manusia ikut bersaksi atas perbuatan mereka (QS. Fussilat: 20-21).',
+'Disebut di QS. Al-Hajj: 62 dan An-Nur: 25 — "Pada hari itu Allah akan memberi mereka balasan yang setimpal menurut semestinya, dan mereka akan mengetahui bahwa Allah-lah Al-Haqq (Yang Mahabenar) yang nyata." Segala yang selain Allah akan sirna; kebenaran mutlak hanya milik-Nya.',
+'Disebut di QS. Ali \'Imran: 173 — ucapan para sahabat ketika diancam pasukan musuh, iman mereka justru bertambah dan mereka berkata: "Hasbunallah wa ni\'mal Wakil — Cukuplah Allah menjadi penolong kami dan Dialah sebaik-baik Pelindung (Al-Wakil)." Bertawakal berarti berusaha sungguh-sungguh lalu menyerahkan hasilnya kepada-Nya.',
+'Disebut di QS. Hud: 66 dan Adz-Dzariyat: 58. Kekuatan Allah tidak pernah berkurang dan tidak membutuhkan bantuan siapa pun. Kaum \'Ad yang menyombongkan kekuatan mereka — "Siapakah yang lebih kuat dari kami?" — dibinasakan dengan angin yang sangat dingin (QS. Fussilat: 15-16).',
+'Hanya disebut sekali dalam Al-Quran, di QS. Adz-Dzariyat: 58, satu rangkaian dengan Ar-Razzaq dan Al-Qawiyy: "Sesungguhnya Allah, Dialah Ar-Razzaq (Maha Pemberi Rezeki) yang mempunyai kekuatan lagi Al-Matin (Sangat Kokoh)." Kekuasaan-Nya kokoh sempurna, tidak goyah oleh apa pun.',
+'Disebut di QS. Al-Baqarah: 257 — "Allah adalah Wali (Pelindung) orang-orang yang beriman; Dia mengeluarkan mereka dari kegelapan kepada cahaya." Juga doa Nabi Yusuf: "Engkaulah Waliku di dunia dan di akhirat" (QS. Yusuf: 101). Siapa yang menjadikan Allah sebagai pelindungnya tidak akan dibiarkan-Nya tersesat.',
+'Disebut antara lain di QS. Ibrahim: 8 dan Fathir: 15. Allah Maha Terpuji pada zat-Nya sendiri — dipuji atau tidak dipuji oleh makhluk, kemuliaan-Nya tidak berkurang sedikit pun. Seluruh pujian yang terucap di alam semesta pada hakikatnya kembali kepada-Nya.',
+'Sifatnya disebut di QS. Maryam: 94 — "Sungguh, Dia (Allah) telah menghitung mereka (ahshahum) dan membilang mereka dengan hitungan yang teliti." Tidak ada satu makhluk, satu amal, bahkan satu helaan napas pun yang luput dari catatan dan perhitungan-Nya.',
+'Sifatnya disebut berulang kali: "Dialah yang memulai (yabda\') penciptaan, kemudian mengulanginya kembali" (QS. Yunus: 4 dan 34; Ar-Rum: 27). Segala yang ada di alam ini bermula dari-Nya; Dialah sumber segala permulaan.',
+'Pasangan Al-Mubdi\': Yang Mengembalikan kehidupan. Al-Quran membantah orang yang meragukan hari kebangkitan: "Katakanlah: Allah yang memulai penciptaan makhluk, kemudian mengulanginya kembali; maka bagaimana kamu dapat dipalingkan (dari kebenaran)?" (QS. Yunus: 34). Yang mampu menciptakan pertama kali, tentu mampu menghidupkan kembali.',
+'Sifatnya tampak pada bumi yang mati lalu hidup kembali oleh hujan: "Dan di antara tanda-tanda-Nya, kamu melihat bumi itu kering tandus, maka apabila Kami turunkan air di atasnya, niscaya ia bergerak dan subur" (QS. Fussilat: 39). Nabi Ibrahim pun diperlihatkan cara Allah menghidupkan burung yang telah mati (QS. Al-Baqarah: 260).',
+'Selalu berpasangan dengan Al-Muhyi: "Dialah yang menghidupkan dan mematikan (yuhyi wa yumit)" (QS. Ali \'Imran: 156). Kematian bukan kehancuran akhir, melainkan pintu perpindahan menuju kehidupan yang kekal — dan waktunya telah ditetapkan untuk setiap jiwa (QS. Ali \'Imran: 145).',
+'Pembuka Ayat Kursi bersama Al-Qayyum (QS. Al-Baqarah: 255), disebut juga di QS. Thaha: 111 dan Al-Furqan: 58. Hidup Allah sempurna dan kekal: tidak didahului ketiadaan dan tidak diakhiri kematian — berbeda total dengan hidup makhluk yang fana.',
+'Bergandengan dengan Al-Hayy di Ayat Kursi dan di awal surah Ali \'Imran. Allah berdiri sendiri dan mengurus seluruh makhluk-Nya tanpa lelah: "Allah, tidak ada tuhan selain Dia. Yang Mahahidup, yang terus-menerus mengurus (makhluk-Nya), tidak mengantuk dan tidak tidur" (QS. Al-Baqarah: 255).',
+'Nama ini dikenal dari hadis daftar 99 nama. Allah Maha Kaya dan mendapatkan apa pun yang Dia kehendaki tanpa kesulitan sedikit pun. Gambaran sifat-Nya tampak dalam firman-Nya kepada Nabi Muhammad ﷺ: "Dan Dia mendapatimu sebagai seorang yang kekurangan, lalu Dia memberikan kecukupan" (QS. Adh-Dhuha: 8).',
+'Kemuliaan Allah sempurna dan meliputi segala sesuatu. Dalam QS. Al-Buruj: 15, Arsy-Nya disebut: "Dzul \'Arsyil Majid — Pemilik Arsy yang Maha Mulia." Siapa yang memuliakan agama-Nya dan merendahkan diri di hadapan-Nya, akan dimuliakan-Nya di dunia dan akhirat.',
+'Disebut di QS. Yusuf: 39 — dakwah Nabi Yusuf di dalam penjara: "Manakah yang baik, tuhan-tuhan yang bermacam-macam itu ataukah Allah Al-Wahid (Yang Maha Esa) lagi Mahaperkasa?" Ketauhidan — mengesakan Allah — adalah inti dakwah seluruh nabi dari Adam sampai Muhammad ﷺ.',
+'Nama pembuka surah Al-Ikhlas: "Qul huwallahu Ahad — Katakanlah: Dialah Allah, Yang Maha Esa." Menurut riwayat, surah ini turun ketika kaum musyrik meminta Rasulullah ﷺ menyebutkan sifat dan nasab Tuhannya; Al-Ikhlas turun sebagai jawabannya, dan nilainya setara sepertiga Al-Quran (HR. Bukhari dan Muslim).',
+'Disebut di QS. Al-Ikhlas: 2. Ash-Shamad adalah Tuhan yang menjadi tempat bergantungnya seluruh makhluk untuk semua kebutuhan mereka, sedangkan Dia sendiri tidak membutuhkan apa pun — tidak makan, tidak minum, dan tidak beranak serta tidak diperanakkan.',
+'Disebut antara lain di QS. Al-An\'am: 65 dan Al-Isra\': 99. Kekuasaan-Nya mutlak atas segala sesuatu: "Katakanlah: Dialah yang berkuasa (qadir) untuk mengirimkan azab kepadamu..." Bahkan menghidupkan tulang-belulang yang telah hancur pun mudah bagi-Nya (QS. Yasin: 79).',
+'Disebut di QS. Al-Kahfi: 45, Al-Qamar: 42 dan 55 — tentang Fir\'aun dan kaumnya yang dibinasakan karena mendustakan ayat-ayat Allah, dan tentang orang bertakwa yang berada "di tempat yang disenangi di sisi Tuhan Al-Muqtadir (Yang Mahaberkuasa)."',
+'Bersama pasangannya Al-Mu\'akhkhir disebut dalam doa Rasulullah ﷺ: "Antal Muqaddim wa Antal Mu\'akhkhir — Engkaulah Yang Mendahulukan dan Engkaulah Yang Mengakhirkan" (HR. Bukhari dan Muslim). Allah mendahulukan siapa dan apa yang Dia kehendaki dalam takdir-Nya: rezeki, ajal, dan segala urusan.',
+'Pasangan Al-Muqaddim dalam doa Nabi ﷺ. Diakhirkan-Nya suatu urusan bukan berarti ditolak: sering kali Allah menunda karena ada waktu terbaik yang hanya Dia yang mengetahuinya — sebagaimana doa Nabi Zakaria baru terkabul di usia senja dengan cara yang menakjubkan.',
+'Rangkaian empat nama agung di QS. Al-Hadid: 3 — "Dialah Al-Awwal (Yang Awal) dan Al-Akhir, Azh-Zhahir dan Al-Bathin, dan Dia Maha Mengetahui segala sesuatu." Allah telah ada sebelum segala sesuatu ada; ketika belum ada apa pun, Dia sudah ada, dan keberadaan-Nya tidak bermula.',
+'Disebut di QS. Al-Hadid: 3. Semua yang berawal pasti akan berakhir, kecuali Allah: "Semua yang ada di bumi itu akan binasa. Dan tetap kekal Wajah Tuhanmu yang mempunyai kebesaran dan kemuliaan" (QS. Ar-Rahman: 26-27). Karena itu, sandarkan harapan hanya kepada Yang Kekal.',
+'Disebut di QS. Al-Hadid: 3. Wujud Allah sangat nyata melalui tanda-tanda kekuasaan-Nya: "Kami akan memperlihatkan kepada mereka tanda-tanda (kekuasaan) Kami di segenap ufuk dan pada diri mereka sendiri, sehingga jelaslah bagi mereka bahwa Al-Quran itu benar" (QS. Fussilat: 53).',
+'Disebut di QS. Al-Hadid: 3. Allah tersembunyi dari penglihatan mata di dunia — Nabi Musa pun tidak sanggup melihat-Nya dan gunung yang ditampakkan cahaya-Nya hancur luluh (QS. Al-A\'raf: 143) — namun Dia lebih dekat kepada manusia daripada urat lehernya sendiri (QS. Qaf: 16).',
+'Sifatnya disebut di QS. Ar-Ra\'d: 11 — "...dan tidak ada bagi mereka seorang pelindung (wal) pun selain Dia." Allah-lah yang mengatur, memerintah, dan menguasai seluruh alam; tidak ada satu urusan pun yang berjalan di luar pemerintahan-Nya.',
+'Disebut di QS. Ar-Ra\'d: 9 bersama Al-Kabir: "Yang mengetahui semua yang gaib dan yang nyata; Dialah Al-Kabir Al-Muta\'al (Yang Mahabesar lagi Mahatinggi)." Mahatinggi Allah dari segala sifat buruk dan sekutu yang disangkakan orang-orang musyrik (QS. An-Nahl: 1).',
+'Hanya disebut sekali, di QS. Ath-Thur: 28 — pengakuan para penghuni surga: "Sesungguhnya kami dahulu (di dunia) menyembah-Nya. Sesungguhnya Dialah Al-Barr (Yang Maha Berbuat Baik) lagi Maha Penyayang." Kebaikan-Nya telah mereka rasakan di dunia dan puncaknya mereka nikmati di surga.',
+'Disebut di QS. Al-Baqarah: 37 — Nabi Adam menerima beberapa kalimat (doa tobat) dari Tuhannya, lalu Allah menerima tobatnya: "Sesungguhnya Dialah At-Tawwab (Yang Maha Penerima Tobat) lagi Maha Penyayang." Surah At-Taubah sendiri mengabadikan kisah diterimanya tobat tiga sahabat yang tertinggal dari perang Tabuk.',
+'Sifatnya disebut di QS. As-Sajdah: 22 dan Az-Zukhruf: 41 — Allah menuntut balas (muntaqim) atas kezaliman dan penolakan terhadap ayat-ayat-Nya, sebagaimana yang menimpa Fir\'aun dan kaum-kaum terdahulu yang mendustakan rasul-rasul mereka. Balasan-Nya tidak pernah meleset dan tidak pernah zalim.',
+'Disebut di QS. An-Nisa\': 43, 99, dan 149. Dalam doa malam Lailatul Qadar, Rasulullah ﷺ mengajarkan kepada Aisyah untuk membaca: "Allahumma innaka \'afuwwun tuhibbul \'afwa fa\'fu \'anna — Ya Allah, sesungguhnya Engkau Al-\'Afuww (Maha Pemaaf) yang mencintai pemaafan, maka maafkanlah kami" (HR. Tirmidzi). Al-\'Afuww menghapus dosa sampai ke akarnya, seolah tidak pernah terjadi.',
+'Disebut di QS. Al-Baqarah: 143 dan At-Taubah: 117. Tentang Rasulullah ﷺ pun dipakai kata yang sama: "Sungguh telah datang kepadamu seorang Rasul dari kaummu sendiri... terhadap orang-orang mukmin ia ra\'uf (amat belas kasihan) lagi penyayang" (QS. At-Taubah: 128). Dalam hadis, kasih sayang Allah kepada hamba-Nya melebihi kasih sayang seorang ibu kepada anaknya.',
+'Disebut di QS. Ali \'Imran: 26 — "Katakanlah (Muhammad): Ya Allah, Malikul Mulk (Pemilik segala kerajaan), Engkau berikan kerajaan kepada siapa yang Engkau kehendaki, dan Engkau cabut kerajaan dari siapa yang Engkau kehendaki." Kekuasaan yang dipegang manusia hanyalah titipan yang sewaktu-waktu bisa dicabut.',
+'Menutup dua ayat surah Ar-Rahman (ayat 27 dan 78): "Mahasuci nama Tuhanmu, Dzul Jalali wal Ikram (Pemilik Kebesaran dan Kemuliaan)." Rasulullah ﷺ sangat menganjurkan memperbanyak ucapan "Ya Dzal Jalali wal Ikram" dalam doa (HR. Tirmidzi), karena nama ini mengandung pengagungan yang sempurna.',
+'Nama ini dikenal dari hadis daftar 99 nama. Keadilan-Nya tergambar pada timbangan yang ditegakkan di hari kiamat — "Kami akan memasang timbangan yang tepat pada hari kiamat, maka tidaklah dirugikan seseorang barang sedikit pun" (QS. Al-Anbiya\': 47) — dan perintah-Nya agar manusia menjadi penegak keadilan (QS. An-Nisa\': 135).',
+'Disebut di QS. Ali \'Imran: 9 — doa orang berilmu: "Ya Tuhan kami, sesungguhnya Engkau Al-Jami\' (Yang Mengumpulkan) manusia pada hari yang tidak ada keraguan padanya." Seluruh manusia dari zaman Nabi Adam sampai manusia terakhir akan dikumpulkan di padang mahsyar untuk menerima keputusan-Nya.',
+'Disebut di QS. Ali \'Imran: 97 dan Fathir: 15 — "Wahai manusia! Kamulah yang memerlukan Allah (fakir); dan Allah, Dialah Al-Ghaniyy (Yang Mahakaya) lagi Maha Terpuji." Ibadah dan sedekah kita tidak menambah kekayaan-Nya sedikit pun; kitalah yang selalu membutuhkan-Nya.',
+'Sifatnya disebut di QS. At-Taubah: 28 — "Maka Allah nanti akan memberikan kekayaan (yughnikum) kepada kamu dari karunia-Nya, jika Dia menghendaki," dan dalam kisah Nabi Muhammad ﷺ yang diberi kecukupan setelah sebelumnya kekurangan (QS. Adh-Dhuha: 8). Kekayaan sejati adalah pemberian-Nya.',
+'Dikenal dari doa setelah sholat yang diajarkan Rasulullah ﷺ: "La mani\'a lima a\'thaita wa la mu\'thiya lima mana\'ta — Tidak ada yang dapat mencegah (mani\') apa yang Engkau berikan, dan tidak ada yang dapat memberikan apa yang Engkau cegah" (HR. Bukhari dan Muslim). Jika Allah sudah mencegah, tidak ada kekuatan yang bisa memaksakan.',
+'Nama ini dikenal dari hadis daftar 99 nama; sifatnya dipahami dari QS. Yunus: 107 — "Jika Allah menimpakan suatu kemudaratan (dhurr) kepadamu, maka tidak ada yang dapat menghilangkannya kecuali Dia." Ujian dan mudarat yang menimpa seorang mukmin pun berada dalam izin-Nya dan selalu mengandung hikmah serta penghapus dosa.',
+'Pasangan Adh-Dharr, dari QS. Yunus: 107 — "Dan jika Allah menghendaki kebaikan bagi kamu, maka tidak ada yang dapat menolak karunia-Nya." Segala manfaat dan kebaikan sejati hanya datang dari Allah; makhluk hanyalah perantara yang Dia gerakkan.',
+'Disebut dalam Ayat Nur yang sangat masyhur: "Allahu nurus-samawati wal-ardh — Allah adalah Cahaya (Pemberi cahaya) langit dan bumi" (QS. An-Nur: 35). Dengan cahaya petunjuk-Nya, hati yang gelap oleh keraguan menjadi terang, dan jalan hidup menjadi jelas arahnya.',
+'Sifatnya disebut di QS. Al-Hajj: 54 dan Al-Furqan: 31 — "Dan cukuplah Tuhanmu menjadi Al-Hadi (Pemberi Petunjuk) dan Penolong." Hidayah sepenuhnya milik Allah; karena itu setiap rakaat sholat kita memohon: "Ihdinash-shirathal mustaqim — Tunjukilah kami jalan yang lurus."',
+'Disebut di QS. Al-Baqarah: 117 dan Al-An\'am: 101 — "Badi\'us-samawati wal-ardh: Dialah Pencipta langit dan bumi" dengan rancangan yang belum pernah ada contohnya sebelumnya. Seluruh keindahan dan keteraturan alam adalah karya orisinal Sang Maha Pencipta.',
+'Sifatnya disebut di QS. Ar-Rahman: 27 — "Dan tetap kekal (yabqa) Wajah Tuhanmu yang mempunyai kebesaran dan kemuliaan." Semua yang kita cintai di dunia ini akan pergi atau rusak; hanya Allah yang kekal. Hati yang bergantung kepada Yang Kekal tidak akan mudah hancur oleh kehilangan.',
+'Sifatnya disebut di QS. Al-Hijr: 23 dan Maryam: 40 — "Sesungguhnya Kamilah yang mewarisi bumi dan semua yang ada di atasnya, dan hanya kepada Kami mereka dikembalikan." Harta yang kita kumpulkan pasti berpindah tangan; warisan yang sesungguhnya adalah amal saleh yang pahalanya terus mengalir.',
+'Nama ini dikenal dari hadis daftar 99 nama. Petunjuk Allah selalu benar dan lurus; Nabi Musa berdoa memohon petunjuk yang lurus (rusyd) dalam urusannya (QS. Al-Kahfi: 10 dan 24), dan Allah menjawab doa hamba yang meminta ditunjukkan jalan yang benar.',
+'Nama ini dikenal dari hadis daftar 99 nama. Dalam hadis sahih Rasulullah ﷺ bersabda: "Tidak ada seorang pun yang lebih sabar terhadap gangguan yang didengarnya daripada Allah. Mereka menisbatkan anak kepada-Nya, namun Dia tetap memberi mereka kesehatan dan rezeki" (HR. Bukhari dan Muslim). Kesabaran-Nya menangguhkan hukuman adalah kesempatan emas bagi kita untuk bertobat.'
+];
 const TAJWID=[
- {judul:'Nun Mati & Tanwin',isi:'Nun mati (نْ) atau tanwin (ـً ـٍ ـٌ) bertemu huruf hijaiyah terbagi 4 hukum: <b>Idzhar</b> (dibaca jelas) bertemu ء ه ع ح غ خ; <b>Idgham bighunnah</b> (dengung) bertemu ي ن م و; <b>Idgham bilaghunnah</b> (tanpa dengung) bertemu ل ر; <b>Iqlab</b> (berubah jadi mim) bertemu ب; dan <b>Ikhfa</b> (samar) bertemu 15 huruf sisanya.',contoh:'مِنْ خَوْفٍ — nun mati bertemu خا: idzhar, dibaca jelas "min khauf".'},
- {judul:'Mim Mati',isi:'Mim mati (مْ) bertemu huruf lain ada 3 hukum: <b>Ikhfa syafawi</b> bertemu ب (samar di bibir); <b>Idgham mitslain</b> bertemu م (dimasukkan dengan dengung); <b>Idzhar syafawi</b> bertemu huruf selain ب dan م (dibaca jelas).',contoh:'تَرْمِيهِمْ بِحِجَارَةٍ — mim mati bertemu ba: ikhfa syafawi.'},
- {judul:'Mad (Bacaan Panjang)',isi:'Mad thabi\'i: alif setelah fathah, wau mati setelah dhammah, ya mati setelah kasrah — dipanjangkan 2 harakat. <b>Mad wajib muttashil</b>: mad bertemu hamzah dalam satu kata, 4–5 harakat. <b>Mad jaiz munfashil</b>: mad di akhir kata bertemu hamzah di awal kata berikutnya, 2–5 harakat. <b>Mad \'aridh lissukun</b>: mad sebelum huruf yang diwaqafkan, 2/4/6 harakat.',contoh:'قَالُوا — qa dipanjangkan 2 harakat (mad thabi\'i).'},
- {judul:'Qalqalah',isi:'Huruf qalqalah ada 5: ق ط ب ج د (قُطْبُ جَدٍ). Dibaca memantul bila hurufnya mati/sukun. <b>Qalqalah sughra</b> di tengah kata, pantulannya ringan. <b>Qalqalah kubra</b> di akhir ayat saat waqaf, pantulannya lebih kuat.',contoh:'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ — qaf di akhir ayat: qalqalah kubra.'},
- {judul:'Ghunnah (Dengung)',isi:'Nun dan mim bertasydid (نّ مّ) wajib dibaca dengung selama 2 harakat. Dengung keluar dari pangkal hidung (khaisyum), bukan dari mulut. Ghunnah juga muncul pada idgham bighunnah, ikhfa, dan iqlab.',contoh:'إِنَّ — nun bertasydid dibaca dengung "inna" selama 2 harakat.'},
- {judul:'Alif Lam (ال)',isi:'<b>Alif lam qamariyah</b>: lam dibaca jelas bila bertemu huruf قمرية (ا ب غ ح ج ك و خ ف ع ق ي م هـ). <b>Alif lam syamsiyah</b>: lam melebur ke huruf berikutnya yang bertasydid bila bertemu huruf syamsiyah (ت ث د ذ ر ز س ش ص ض ط ظ ل ن).',contoh:'الْقَمَرُ (qamariyah, lam jelas) — الشَّمْسُ (syamsiyah, lam lebur).'}
+ {judul:'Hukum Nun Sukun (نْ) dan Tanwin (ـً ـٍ ـٌ)',isi:'Berlaku ketika huruf Nun Mati atau Tanwin bertemu huruf hijaiyah tertentu:<br>• <b>Izhar Halqi</b> — dibaca jelas dan tidak berdengung, bertemu أ، هـ، ع، ح، غ، خ.<br>• <b>Idgham Bighunnah</b> — dilebur dan berdengung 2 harakat, bertemu ي، ن، م، و.<br>• <b>Idgham Bilaghunnah</b> — dilebur tanpa dengung, bertemu ل، ر.<br>• <b>Iqlab</b> — bunyi nun berubah menjadi mim yang berdengung, bertemu ب.<br>• <b>Ikhfa Haqiqi</b> — dibaca samar-samar dan berdengung, bertemu 15 huruf sisanya.',contoh:'مِنْ خَوْفٍ — nun mati bertemu kha: izhar, dibaca jelas "min khauf". مِنْ بَعْدِ — nun mati bertemu ba: iqlab, dibaca "mim ba\'di" dengan dengung.'},
+ {judul:'Hukum Mim Sukun (مْ)',isi:'Berlaku ketika huruf Mim Mati bertemu huruf hijaiyah:<br>• <b>Ikhfa Syafawi</b> — dibaca samar di bibir dan berdengung, bertemu ب.<br>• <b>Idgham Mimi (Mutamatsilain)</b> — dilebur dan berdengung, bertemu م.<br>• <b>Izhar Syafawi</b> — dibaca jelas di bibir tanpa dengung, bertemu huruf selain م dan ب.',contoh:'تَرْمِيهِمْ بِحِجَارَةٍ — mim mati bertemu ba: ikhfa syafawi. لَكُمْ مَا — mim mati bertemu mim: idgham mimi.'},
+ {judul:'Hukum Mim dan Nun Bertasydid (مّ / نّ)',isi:'<b>Ghunnah Musyaddadah</b> — setiap huruf Mim atau Nun yang memiliki tanda tasydid (ـّ) wajib dibaca berdengung dan ditahan selama 2 harakat. Dengung (ghunnah) keluar dari pangkal hidung (khaisyum), bukan dari mulut. Ghunnah juga muncul pada idgham bighunnah, ikhfa, dan iqlab.',contoh:'إِنَّ — nun bertasydid dibaca dengung "inna" selama 2 harakat. Begitu pula ثُمَّ pada mim bertasydid.'},
+ {judul:'Hukum Qalqalah (Pantulan)',isi:'Berlaku jika huruf ب، ج، د، ط، ق (disingkat "Baju Di Toko") berharakat sukun (mati), dibaca memantul:<br>• <b>Qalqalah Sughra</b> — pantulan kecil karena huruf sukun berada di tengah kata.<br>• <b>Qalqalah Kubra</b> — pantulan besar/jelas karena huruf berada di akhir ayat (diwaqafkan).',contoh:'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ — qaf di akhir ayat: qalqalah kubra. يَجْعَلُ — jim sukun di tengah kata: qalqalah sughra.'},
+ {judul:'Hukum Alif Lam (ال)',isi:'• <b>Alif Lam Qamariyah</b> — huruf lam dibaca jelas, bertemu 14 huruf qamariyah (ا ب غ ح ج ك و خ ف ع ق ي م هـ).<br>• <b>Alif Lam Syamsiyah</b> — huruf lam melebur ke huruf berikutnya yang bertasydid, bertemu 14 huruf syamsiyah (ت ث د ذ ر ز س ش ص ض ط ظ ل ن).',contoh:'الْحَمْدُ (qamariyah, lam dibaca jelas "Al-Hamdu") — الرَّحْمَنُ (syamsiyah, lam melebur: "Ar-Rahman").'},
+ {judul:'Hukum Huruf Ra (ر)',isi:'• <b>Tafkhim (Tebal)</b> — jika huruf Ra berharakat fathah, dhammah, atau sukun yang didahului fathah/dhammah.<br>• <b>Tarqiq (Tipis)</b> — jika huruf Ra berharakat kasrah, atau sukun yang didahului kasrah.',contoh:'رَبِّ — ra berfathah: tafkhim, dibaca tebal. فِرْعَوْنَ — ra sukun didahului kasrah: tarqiq, dibaca tipis.'},
+ {judul:'Hukum Mad (Bacaan Panjang)',isi:'Terbagi menjadi dua jenis utama:<br>• <b>Mad Thabi\'i (Mad Asli)</b> — bacaan panjang dasar 2 harakat, karena bertemu Alif setelah fathah, Ya sukun setelah kasrah, atau Wawu sukun setelah dhammah.<br>• <b>Mad Far\'i (Mad Cabang)</b> — bacaan panjang lebih dari 2 harakat (4 hingga 6 harakat) karena bertemu huruf Hamzah, Sukun, atau Tasydid. Contoh populernya: <b>Mad Wajib Muttashil</b> (mad bertemu hamzah dalam satu kata, 4–5 harakat), <b>Mad Jaiz Munfashil</b> (mad di akhir kata bertemu hamzah di awal kata berikutnya, 2–5 harakat), <b>Mad Aridh Lissukun</b> (mad sebelum huruf yang diwaqafkan, 2/4/6 harakat), dan <b>Mad Lazim</b> (mad bertemu sukun asli atau tasydid, 6 harakat).',contoh:'قَالُوا — "qa" dipanjangkan 2 harakat (mad thabi\'i). السَّمَاءِ — mad bertemu hamzah dalam satu kata: mad wajib muttashil, 4–5 harakat.'}
 ];
 </script>
 <script>
@@ -1020,7 +1181,7 @@ function viewJelajah(){
 function jelajahCari(){
  $('jelajahBody').innerHTML=
  '<input class="input" id="cariInput" type="search" placeholder="Ketik kata kunci… misalnya: sabar, rezeki, orang tua" aria-label="Kata kunci pencarian">'+
- '<div class="chips" style="margin:12px 0">'+['sabar','syukur','rezeki','ampunan','orang tua','surga','ilmu','tawakal']
+ '<div class="chips" style="margin:12px 0">'+['sabar','syukur','rezeki','ampunan','orang tua','anak','surga','neraka','ilmu','tawakal','salat','sedekah','puasa','doa','ikhlas','taubat','pasangan','kematian','hati','malaikat','dunia','akhirat','hujan','gunung']
    .map(function(k){return '<button class="chip" data-kw="'+k+'">'+k+'</button>';}).join('')+'</div>'+
  '<div id="cariHasil"><p class="muted" style="text-align:center;padding:24px;line-height:1.65">Pencarian menelusuri terjemahan 6.236 ayat.<br>Ketik minimal 3 huruf.</p></div>';
  function search(q){
@@ -1097,18 +1258,25 @@ function jelajahMakna(){
 <script>
 /* ================= DOA & ASMA ================= */
 function viewDoa(){
- $('view').innerHTML=
- '<h1 style="font-size:1.4rem">Doa Harian</h1>'+
- '<p class="muted" style="margin:6px 0 18px;line-height:1.65">'+DOA.length+' doa sehari-hari lengkap dengan Arab, latin, dan artinya. Hafalkan satu per satu, amalkan setiap hari.</p>'+
- '<div class="grid c2">'+DOA.map(function(d){
+ const kats=['Setelah Sholat','Pagi & Petang','Aktivitas Harian','Doa Para Nabi','Permohonan Khusus'];
+ function doaCard(d){
    return '<article class="card doa"><h2 style="font-size:1.02rem;color:var(--emerald)">'+esc(d.judul)+'</h2>'+
    '<p class="arab">'+esc(d.arab)+'</p><p class="latin">'+esc(d.latin)+'</p><p class="arti">'+esc(d.arti)+'</p></article>';
- }).join('')+'</div>'+footerHtml();
+ }
+ $('view').innerHTML=
+ '<h1 style="font-size:1.4rem">Doa Harian</h1>'+
+ '<p class="muted" style="margin:6px 0 4px;line-height:1.65">'+DOA.length+' doa lengkap dengan Arab, latin, dan artinya — dari doa setelah sholat, doa pagi-petang, aktivitas sehari-hari, sampai doa para nabi dalam Al-Quran. Hafalkan satu per satu, amalkan setiap hari.</p>'+
+ kats.map(function(k){
+   const list=DOA.filter(function(d){return d.kat===k;});
+   if(!list.length)return '';
+   return '<div class="sec-head"><h2>'+k+'</h2><span class="small muted">'+list.length+' doa</span></div>'+
+   '<div class="grid c2">'+list.map(doaCard).join('')+'</div>';
+ }).join('')+footerHtml();
 }
 function viewAsma(){
  $('view').innerHTML=
  '<h1 style="font-size:1.4rem">Asmaul Husna</h1>'+
- '<p class="muted" style="margin:6px 0 16px;line-height:1.65">99 nama Allah yang indah. “Allah mempunyai Asmaul Husna, maka berdoalah kepada-Nya dengan menyebutnya.” (QS. Al-A\'raf: 180)</p>'+
+ '<p class="muted" style="margin:6px 0 16px;line-height:1.65">99 nama Allah yang indah. “Allah mempunyai Asmaul Husna, maka berdoalah kepada-Nya dengan menyebutnya.” (QS. Al-A\'raf: 180) <b>Ketuk salah satu nama</b> untuk membaca kisah dan dalilnya — dari ayat mana nama itu dikenal dan cerita di baliknya.</p>'+
  '<input class="input" id="asmaSearch" type="search" placeholder="Cari nama atau arti… misalnya: pengasih, rezeki" aria-label="Cari Asmaul Husna" style="margin-bottom:16px">'+
  '<div class="asma-grid" id="asmaGrid"></div>'+footerHtml();
  function render(q){
@@ -1117,20 +1285,41 @@ function viewAsma(){
      return !q||x.a[1].toLowerCase().indexOf(q)>=0||x.a[2].toLowerCase().indexOf(q)>=0;
    });
    $('asmaGrid').innerHTML=list.length?list.map(function(x){
-     return '<div class="card asma"><div class="no">'+(x.i+1)+'</div>'+
+     return '<button class="card asma" data-asma="'+x.i+'" aria-label="Baca kisah '+esc(x.a[1])+'"><div class="no">'+(x.i+1)+'</div>'+
      '<p class="arab">'+esc(x.a[0])+'</p><div class="latin">'+esc(x.a[1])+'</div>'+
-     '<div class="arti">'+esc(x.a[2])+'</div></div>';
+     '<div class="arti">'+esc(x.a[2])+'</div></button>';
    }).join(''):'<p class="muted" style="grid-column:1/-1;text-align:center;padding:26px">Tidak ditemukan.</p>';
+   document.querySelectorAll('[data-asma]').forEach(function(b){
+     b.addEventListener('click',function(){openAsma(+b.dataset.asma);});
+   });
  }
  render('');
  $('asmaSearch').addEventListener('input',function(){render(this.value);});
+}
+function openAsma(i){
+ const a=ASMA[i];
+ openModal(
+ '<div style="text-align:center">'+
+ '<div style="font-size:.72rem;font-weight:800;letter-spacing:1px;color:var(--gold)">ASMAUL HUSNA KE-'+(i+1)+' DARI 99</div>'+
+ '<p class="arab" style="font-size:2.6rem;color:var(--emerald);margin:10px 0 2px">'+esc(a[0])+'</p>'+
+ '<h2 style="font-size:1.3rem">'+esc(a[1])+'</h2>'+
+ '<p class="muted" style="margin-top:4px">'+esc(a[2])+'</p></div>'+
+ '<h3 style="margin:22px 0 6px;font-size:1rem;color:var(--emerald)">Kisah &amp; Dalil Nama Ini</h3>'+
+ '<p style="line-height:1.8">'+esc(KISAH[i])+'</p>'+
+ '<p class="small muted" style="line-height:1.65;margin-top:16px;border-top:1px solid var(--line);padding-top:12px">Ke-99 nama ini bersumber dari Al-Quran dan hadis Rasulullah ﷺ — daftar lengkapnya diriwayatkan oleh Imam at-Tirmidzi. Sebagian nama disebut langsung sebagai nama Allah dalam ayat, sebagian dikenal dari sifat-Nya yang disebutkan Al-Quran dan hadis.</p>'+
+ '<div style="display:flex;gap:10px;margin-top:16px">'+
+ (i>0?'<button class="btn ghost" id="asmaPrev" style="flex:1">'+icon('chevL')+esc(ASMA[i-1][1])+'</button>':'')+
+ (i<ASMA.length-1?'<button class="btn" id="asmaNext" style="flex:1">'+esc(ASMA[i+1][1])+icon('chevR')+'</button>':'')+
+ '</div>');
+ const pv=$('asmaPrev'); if(pv)pv.addEventListener('click',function(){openAsma(i-1);});
+ const nx=$('asmaNext'); if(nx)nx.addEventListener('click',function(){openAsma(i+1);});
 }
 
 /* ================= TAJWID ================= */
 function viewTajwid(){
  $('view').innerHTML=
  '<h1 style="font-size:1.4rem">Belajar Tajwid</h1>'+
- '<p class="muted" style="margin:6px 0 18px;line-height:1.65">Enam materi dasar yang paling sering dipakai. Pelajari satu, lalu praktikkan di menu Latihan dengan mendengar contoh qari.</p>'+
+ '<p class="muted" style="margin:6px 0 18px;line-height:1.65">Dalam ilmu membaca Al-Quran, hukum tajwid dasar terbagi menjadi 7 kelompok besar yang wajib dipahami agar bacaan menjadi benar. Pelajari satu per satu, lalu praktikkan di menu Latihan dengan mendengar contoh qari.</p>'+
  '<div class="grid">'+TAJWID.map(function(t,i){
    return '<section class="card" style="padding:18px"><h2 style="font-size:1.08rem;color:var(--emerald)">'+(i+1)+'. '+esc(t.judul)+'</h2>'+
    '<p style="line-height:1.75;margin-top:8px">'+t.isi+'</p>'+
@@ -1140,6 +1329,50 @@ function viewTajwid(){
  footerHtml();
  $('tajwidLatihan').addEventListener('click',function(){go('latihan');});
 }
+
+/* ================= BANK SOAL KUIS (40 soal — diacak tiap sesi) ================= */
+const QUIZ_BANK=[
+ {q:'Huruf-huruf Izhar Halqi berjumlah…',opts:['4 huruf','5 huruf','6 huruf','7 huruf'],a:2},
+ {q:'Nun sukun atau tanwin bertemu huruf ب (ba), hukum bacaannya adalah…',opts:['Izhar Halqi','Iqlab','Ikhfa Haqiqi','Idgham Bilaghunnah'],a:1},
+ {q:'Berikut ini yang termasuk huruf Qalqalah adalah…',opts:['ب ج د ط ق','ت ث د ذ ر','ي ن م و','ا ب ت ث'],a:0},
+ {q:'Mad Thabi\'i dibaca panjang sebanyak…',opts:['1 harakat','2 harakat','4 harakat','6 harakat'],a:1},
+ {q:'Mim sukun bertemu huruf mim (مْ + م), hukumnya adalah…',opts:['Izhar Syafawi','Ikhfa Syafawi','Idgham Mimi','Iqlab'],a:2},
+ {q:'Huruf-huruf Idgham Bighunnah adalah…',opts:['ل dan ر','ي ن م و','ب saja','15 huruf hijaiyah'],a:1},
+ {q:'Pada kata الشَّمْسُ, alif lam-nya dibaca…',opts:['Jelas (Qamariyah)','Melebur (Syamsiyah)','Samar-samar','Dibuang'],a:1},
+ {q:'Nun dan mim yang bertasydid wajib dibaca…',opts:['Jelas tanpa dengung','Berdengung 2 harakat','Memantul','Panjang 6 harakat'],a:1},
+ {q:'Jumlah huruf Ikhfa Haqiqi adalah…',opts:['5 huruf','6 huruf','10 huruf','15 huruf'],a:3},
+ {q:'Mad Wajib Muttashil dibaca panjang sebanyak…',opts:['2 harakat','2–3 harakat','4–5 harakat','6 harakat'],a:2},
+ {q:'Jumlah Asmaul Husna yang masyhur adalah…',opts:['40 nama','99 nama','100 nama','313 nama'],a:1},
+ {q:'Ar-Razzaq artinya…',opts:['Maha Melihat','Maha Pemberi Rezeki','Maha Mendengar','Maha Adil'],a:1},
+ {q:'Nama Allah yang berarti Maha Mendengar adalah…',opts:['Al-Bashir','Al-Hakam','As-Sami\'','Al-Khabir'],a:2},
+ {q:'Perintah berdoa dengan menyebut Asmaul Husna terdapat dalam…',opts:['QS. Al-Fatihah: 1','QS. Al-A\'raf: 180','QS. Al-Baqarah: 2','QS. An-Nas: 1'],a:1},
+ {q:'Al-Ghaffar dan Al-Ghafur menunjukkan bahwa Allah Maha…',opts:['Perkasa','Pengampun','Bijaksana','Kaya'],a:1},
+ {q:'Nama pertama dalam urutan Asmaul Husna adalah…',opts:['Al-Malik','Ar-Rahman','Al-Quddus','As-Salam'],a:1},
+ {q:'An-Nur artinya…',opts:['Maha Bercahaya','Maha Pemberi Petunjuk','Maha Kekal','Maha Tinggi'],a:0},
+ {q:'Pasangan nama Ar-Rahman dalam basmalah adalah…',opts:['Al-Malik','Al-Quddus','Ar-Rahim','Al-Aziz'],a:2},
+ {q:'Jumlah surah dalam Al-Quran adalah…',opts:['110 surah','114 surah','116 surah','120 surah'],a:1},
+ {q:'Surah terpanjang dalam Al-Quran adalah…',opts:['Ali \'Imran','An-Nisa\'','Al-Baqarah','Al-Ma\'idah'],a:2},
+ {q:'Surah terpendek dalam Al-Quran adalah…',opts:['Al-Ikhlas','An-Nashr','Al-Kautsar','Al-\'Ashr'],a:2},
+ {q:'Surah yang awalnya tidak diawali basmalah adalah…',opts:['At-Taubah','Hud','Yusuf','Al-Kahfi'],a:0},
+ {q:'Ayat Kursi terdapat dalam…',opts:['Al-Baqarah ayat 255','Ali \'Imran ayat 2','An-Nisa\' ayat 1','Al-Ikhlas ayat 1'],a:0},
+ {q:'Wahyu pertama yang turun adalah awal surah…',opts:['Al-Fatihah','Al-Muddatstsir','Al-\'Alaq','Al-Qalam'],a:2},
+ {q:'Surah yang disebut sebagai jantung Al-Quran adalah…',opts:['Al-Mulk','Yasin','Ar-Rahman','Al-Kahfi'],a:1},
+ {q:'Jumlah juz dalam Al-Quran adalah…',opts:['20 juz','25 juz','30 juz','40 juz'],a:2},
+ {q:'Surah Al-Kahfi dianjurkan dibaca pada hari…',opts:['Senin','Rabu','Jumat','Ahad'],a:2},
+ {q:'Surah yang di dalamnya terdapat dua basmalah adalah…',opts:['An-Naml','Al-Fatihah','Hud','Thaha'],a:0},
+ {q:'Salah satu nama lain surah Al-Fatihah adalah…',opts:['Ummul Kitab','Qalbul Quran','Sayyidul Quran','Khatimul Quran'],a:0},
+ {q:'Jumlah ayat Al-Quran menurut hitungan yang dipakai Kementerian Agama RI adalah…',opts:['6.000 ayat','6.236 ayat','6.666 ayat','7.000 ayat'],a:1},
+ {q:'Rukun Islam berjumlah…',opts:['4','5','6','7'],a:1},
+ {q:'Jumlah rakaat sholat wajib dalam sehari semalam adalah…',opts:['15 rakaat','16 rakaat','17 rakaat','20 rakaat'],a:2},
+ {q:'Puasa wajib dilaksanakan pada bulan…',opts:['Syawal','Rajab','Ramadan','Dzulhijjah'],a:2},
+ {q:'Wahyu pertama diterima Rasulullah ﷺ di…',opts:['Gua Tsur','Gua Hira','Masjid Nabawi','Bukit Shafa'],a:1},
+ {q:'Kitab yang diturunkan kepada Nabi Musa a.s. adalah…',opts:['Injil','Zabur','Taurat','Suhuf Ibrahim'],a:2},
+ {q:'Lailatul Qadar terdapat pada…',opts:['Awal bulan Ramadan','10 malam terakhir Ramadan','Malam Nisfu Sya\'ban','Malam 1 Muharram'],a:1},
+ {q:'Kiblat sholat umat Islam adalah…',opts:['Masjidil Aqsha','Ka\'bah di Makkah','Masjid Nabawi','Baitul Maqdis'],a:1},
+ {q:'Nabi yang membangun bahtera (kapal) besar atas perintah Allah adalah…',opts:['Nabi Ibrahim a.s.','Nabi Nuh a.s.','Nabi Musa a.s.','Nabi Saleh a.s.'],a:1},
+ {q:'Malaikat yang bertugas menyampaikan wahyu adalah…',opts:['Mikail','Israfil','Jibril','Izrail'],a:2},
+ {q:'Surah Ar-Rahman dikenal dengan pengulangan ayat…',opts:['"Maka nikmat Tuhanmu yang manakah yang kamu dustakan"','"Sesungguhnya Allah bersama orang-orang yang sabar"','"Janganlah kamu berputus asa dari rahmat Allah"','"Cukuplah Allah menjadi penolong kami"'],a:0}
+];
 
 /* ================= KUIS ================= */
 function randAyat(minLen){
@@ -1170,18 +1403,93 @@ function newQuizQuestion(){
  renderQuiz();
 }
 function viewKuis(){
- if(!S.quiz)S.quiz={mode:'surah',score:0,total:0,streak:0};
+ if(!S.quiz)S.quiz={mode:'bank',score:0,total:0,streak:0};
  $('view').innerHTML=
  '<h1 style="font-size:1.4rem">Kuis Al-Quran</h1>'+
- '<p class="muted" style="margin:6px 0 16px;line-height:1.65">Uji ingatanmu sambil bermain. Setiap jawaban benar menambah skor dan rentetan (streak).</p>'+
+ '<p class="muted" style="margin:6px 0 16px;line-height:1.65">Tiga mode kuis. Mode <b>Soal Pengetahuan</b> punya bank <b>'+QUIZ_BANK.length+' soal</b> — setiap sesi diambil 15 soal secara acak dan urutan pilihan jawabannya ikut diacak, jadi setiap orang yang membuka kuis ini mendapat urutan soal yang berbeda-beda. Mode Tebak Surah dan Sambung Ayat mengambil ayat acak dari seluruh Al-Quran.</p>'+
  '<div class="chips" style="margin-bottom:16px">'+
+ '<button class="chip'+(S.quiz.mode==='bank'?' on':'')+'" data-qmode="bank">Soal Pengetahuan ('+QUIZ_BANK.length+' Soal)</button>'+
  '<button class="chip'+(S.quiz.mode==='surah'?' on':'')+'" data-qmode="surah">Tebak Nama Surah</button>'+
  '<button class="chip'+(S.quiz.mode==='sambung'?' on':'')+'" data-qmode="sambung">Sambung Ayat</button></div>'+
  '<div id="quizBody"></div>'+footerHtml();
  document.querySelectorAll('[data-qmode]').forEach(function(b){
    b.addEventListener('click',function(){S.quiz.mode=b.dataset.qmode;viewKuis();});
  });
- newQuizQuestion();
+ if(S.quiz.mode==='bank'){startBank();renderBank();}
+ else newQuizQuestion();
+}
+/* ----- mode bank soal: 15 soal acak dari QUIZ_BANK, opsi ikut diacak ----- */
+function startBank(){
+ const q=S.quiz;
+ q.score=0;q.total=0;q.streak=0;
+ q.bankList=shuffle(QUIZ_BANK.map(function(_,i){return i;})).slice(0,15);
+ q.bankIdx=0;
+ prepBank();
+}
+function prepBank(){
+ const q=S.quiz,item=QUIZ_BANK[q.bankList[q.bankIdx]];
+ q.bankOpts=shuffle(item.opts.map(function(t,i){return{t:t,ok:i===item.a};}));
+ q.answered=false;
+}
+function renderBank(){
+ const q=S.quiz,item=QUIZ_BANK[q.bankList[q.bankIdx]];
+ $('quizBody').innerHTML=
+ '<div class="stat-row" style="margin-bottom:16px">'+
+ '<div class="stat"><b>'+q.score+'</b><span>SKOR</span></div>'+
+ '<div class="stat"><b>'+(q.bankIdx+1)+' / '+q.bankList.length+'</b><span>SOAL</span></div>'+
+ '<div class="stat"><b>'+q.streak+'</b><span>STREAK</span></div></div>'+
+ '<section class="card" style="padding:20px">'+
+ '<p class="small muted" style="font-weight:700">SOAL PENGETAHUAN · DIAKAK DARI BANK '+QUIZ_BANK.length+' SOAL</p>'+
+ '<p style="line-height:1.75;font-size:1.05rem;margin:12px 0 18px;font-weight:600">'+esc(item.q)+'</p>'+
+ q.bankOpts.map(function(o,i){
+   return '<button class="opt" data-bopt="'+i+'">'+esc(o.t)+'</button>';
+ }).join('')+
+ '<div id="quizFeedback"></div></section>';
+ document.querySelectorAll('[data-bopt]').forEach(function(b){
+   b.addEventListener('click',function(){
+     if(q.answered)return; q.answered=true; q.total++;
+     const picked=q.bankOpts[+b.dataset.bopt];
+     const correct=picked.ok;
+     if(correct){q.score+=10;q.streak++;}else q.streak=0;
+     document.querySelectorAll('[data-bopt]').forEach(function(o){
+       if(q.bankOpts[+o.dataset.bopt].ok)o.classList.add('right');
+       else if(o===b)o.classList.add('wrong');
+       o.disabled=true;
+     });
+     const rightText=item.opts[item.a];
+     const last=q.bankIdx>=q.bankList.length-1;
+     $('quizFeedback').innerHTML=
+     '<p style="font-weight:800;margin:6px 0;color:'+(correct?'var(--ok)':'var(--danger)')+'">'+
+     (correct?'Benar! Masya Allah.':'Belum tepat. Jawaban yang benar: '+esc(rightText))+'</p>'+
+     '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">'+
+     '<button class="btn" id="bankNext">'+(last?'Lihat Hasil Akhir':'Soal Berikutnya')+'</button></div>';
+     $('bankNext').addEventListener('click',function(){
+       q.bankIdx++;
+       if(q.bankIdx>=q.bankList.length)renderBankFinal();
+       else{prepBank();renderBank();}
+     });
+     const stats=document.querySelectorAll('.stat b');
+     if(stats.length===3){stats[0].textContent=q.score;stats[2].textContent=q.streak;}
+   });
+ });
+}
+function renderBankFinal(){
+ const q=S.quiz,benar=q.score/10,total=q.bankList.length;
+ const pesan=benar===total?'Sempurna! Masya Allah, pengetahuanmu tentang Al-Quran dan Islam luas sekali.':
+   benar>=Math.ceil(total*0.7)?'Bagus sekali! Sedikit lagi menuju sempurna.':
+   benar>=Math.ceil(total*0.4)?'Lumayan! Terus tambah ilmumu lewat menu Baca, Tajwid, dan Asmaul Husna.':
+   'Tidak apa-apa, ini awal yang baik. Belajar lagi lalu coba lagi — soalnya akan diacak ulang.';
+ $('quizBody').innerHTML=
+ '<section class="card" style="padding:26px;text-align:center">'+
+ '<h2 style="font-size:1.3rem">Kuis Selesai!</h2>'+
+ '<p class="muted" style="margin:8px 0 18px;line-height:1.65">Kamu menjawab benar '+benar+' dari '+total+' soal.</p>'+
+ '<div class="stat-row" style="margin-bottom:20px">'+
+ '<div class="stat"><b>'+q.score+'</b><span>SKOR AKHIR</span></div>'+
+ '<div class="stat"><b>'+benar+'</b><span>BENAR</span></div>'+
+ '<div class="stat"><b>'+(total-benar)+'</b><span>SALAH</span></div></div>'+
+ '<p style="line-height:1.7;margin-bottom:20px">'+pesan+'</p>'+
+ '<button class="btn gold" id="bankRestart">'+icon('refresh')+'Main Lagi — Soal Diacak Ulang</button></section>';
+ $('bankRestart').addEventListener('click',function(){startBank();renderBank();});
 }
 function renderQuiz(){
  const q=S.quiz, ref=ayatRef(q.ref[0],q.ref[1]);
