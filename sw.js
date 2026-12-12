@@ -1,5 +1,5 @@
 // TahsinKu service worker — caches the app shell for installable PWA use.
-const CACHE = "tahsinku-v2";
+const CACHE = "tahsinku-v3";
 const ASSETS = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (event) => {

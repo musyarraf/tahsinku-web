@@ -125,7 +125,11 @@ label.flabel{display:block;font-size:.8rem;font-weight:700;color:var(--muted);ma
 /* ---------- prayer ---------- */
 .prayer{padding:18px}
 .prayer .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.prayer select{width:auto}
+.prayer .top>div:first-child{flex:1 1 200px;min-width:0}
+.prayer .loc-row{flex:1 1 300px;display:flex;flex-wrap:wrap;gap:8px}
+.prayer select{flex:1 1 170px;width:auto;min-width:0}
+.prayer .loc-btn{flex:0 1 auto;white-space:nowrap}
+.prayer .loc-hint{margin-top:8px}
 .next-prayer{display:flex;align-items:center;gap:16px;margin:16px 0 4px}
 .next-prayer .np-name{font-size:1.5rem;font-weight:800}
 .next-prayer .np-time{font-size:1.5rem;font-weight:800;color:var(--emerald)}
@@ -313,7 +317,8 @@ const ICONS={
  chevL:'<polyline points="15 18 9 12 15 6"/>',
  chevR:'<polyline points="9 18 15 12 9 6"/>',
  volume:'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>',
- flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>'
+ flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+ pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>'
 };
 function icon(n,cls){return '<svg class="ic '+(cls||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[n]+'</svg>';}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -335,12 +340,48 @@ const QARI=[
  {folder:'Ibrahim-Al-Dossari',name:'Ibrahim Al-Dossari',asal:'Arab Saudi'},
  {folder:'Yasser-Al-Dosari',name:'Yasser Al-Dosari',asal:'Imam Masjidil Haram'}
 ];
+/* [nama, lintang, bujur, zona waktu (UTC+), wilayah] */
 const CITIES=[
- ['Banda Aceh',5.5483,95.3238,7],['Lhokseumawe',5.1801,97.1507,7],['Medan',3.5952,98.6722,7],
- ['Padang',-0.9471,100.4172,7],['Palembang',-2.9761,104.7754,7],['Jakarta',-6.2088,106.8456,7],
- ['Bandung',-6.9175,107.6191,7],['Semarang',-6.9667,110.4167,7],['Yogyakarta',-7.7956,110.3695,7],
- ['Surabaya',-7.2575,112.7521,7],['Denpasar',-8.6705,115.2126,8],['Makassar',-5.1477,119.4327,8],
- ['Manado',1.4748,124.8421,8],['Jayapura',-2.5489,140.7017,9]
+ ['Banda Aceh',5.5483,95.3238,7,'Aceh'],['Sabang',5.8833,95.3167,7,'Aceh'],
+ ['Jantho (Aceh Besar)',5.3000,95.6500,7,'Aceh'],['Sigli (Pidie)',5.3833,95.9667,7,'Aceh'],
+ ['Meureudu (Pidie Jaya)',5.2333,96.2333,7,'Aceh'],['Bireuen',5.2000,96.7000,7,'Aceh'],
+ ['Lhoksukon (Aceh Utara)',5.0333,97.3167,7,'Aceh'],['Lhokseumawe',5.1801,97.1507,7,'Aceh'],
+ ['Idi Rayeuk (Aceh Timur)',4.9500,97.7667,7,'Aceh'],['Langsa',4.4683,97.9667,7,'Aceh'],
+ ['Kuala Simpang (Aceh Tamiang)',4.2833,98.0667,7,'Aceh'],['Takengon (Aceh Tengah)',4.6333,96.8333,7,'Aceh'],
+ ['Redelong (Bener Meriah)',4.7333,96.8667,7,'Aceh'],['Blangkejeren (Gayo Lues)',3.9833,97.3333,7,'Aceh'],
+ ['Kutacane (Aceh Tenggara)',3.4833,97.8000,7,'Aceh'],['Subulussalam',2.6500,98.0000,7,'Aceh'],
+ ['Singkil (Aceh Singkil)',2.2667,97.7833,7,'Aceh'],['Tapaktuan (Aceh Selatan)',3.2667,97.1833,7,'Aceh'],
+ ['Blang Pidie (Aceh Barat Daya)',3.7000,96.8333,7,'Aceh'],['Suka Makmue (Nagan Raya)',4.1500,96.3500,7,'Aceh'],
+ ['Meulaboh (Aceh Barat)',4.1333,96.1167,7,'Aceh'],['Calang (Aceh Jaya)',4.6333,95.5833,7,'Aceh'],
+ ['Sinabang (Simeulue)',2.4833,96.3833,7,'Aceh'],
+ ['Medan',3.5952,98.6722,7,'Sumatera'],['Pematangsiantar',2.9667,99.0667,7,'Sumatera'],
+ ['Sibolga',1.7333,98.7833,7,'Sumatera'],['Padang Sidempuan',1.3833,99.2667,7,'Sumatera'],
+ ['Bukittinggi',-0.3167,100.3667,7,'Sumatera'],['Padang',-0.9471,100.4172,7,'Sumatera'],
+ ['Pekanbaru',0.5333,101.4500,7,'Sumatera'],['Dumai',1.6667,101.4500,7,'Sumatera'],
+ ['Batam',1.1333,104.0333,7,'Sumatera'],['Tanjung Pinang',0.9167,104.4500,7,'Sumatera'],
+ ['Jambi',-1.6000,103.6167,7,'Sumatera'],['Bengkulu',-3.8000,102.2667,7,'Sumatera'],
+ ['Palembang',-2.9761,104.7754,7,'Sumatera'],['Pangkal Pinang',-2.1333,106.1167,7,'Sumatera'],
+ ['Bandar Lampung',-5.4167,105.2667,7,'Sumatera'],
+ ['Serang',-6.1167,106.1500,7,'Jawa'],['Tangerang',-6.1833,106.6333,7,'Jawa'],
+ ['Jakarta',-6.2088,106.8456,7,'Jawa'],['Bogor',-6.6000,106.8000,7,'Jawa'],
+ ['Depok',-6.4000,106.8167,7,'Jawa'],['Bekasi',-6.2333,106.9833,7,'Jawa'],
+ ['Bandung',-6.9175,107.6191,7,'Jawa'],['Cirebon',-6.7167,108.5667,7,'Jawa'],
+ ['Semarang',-6.9667,110.4167,7,'Jawa'],['Solo (Surakarta)',-7.5667,110.8167,7,'Jawa'],
+ ['Yogyakarta',-7.7956,110.3695,7,'Jawa'],['Kediri',-7.8167,112.0167,7,'Jawa'],
+ ['Malang',-7.9667,112.6333,7,'Jawa'],['Surabaya',-7.2575,112.7521,7,'Jawa'],
+ ['Jember',-8.1667,113.7000,7,'Jawa'],['Banyuwangi',-8.2167,114.3667,7,'Jawa'],
+ ['Denpasar',-8.6705,115.2126,8,'Bali & Nusa Tenggara'],['Mataram',-8.5833,116.1167,8,'Bali & Nusa Tenggara'],
+ ['Kupang',-10.1667,123.5833,8,'Bali & Nusa Tenggara'],
+ ['Pontianak',-0.0333,109.3333,7,'Kalimantan'],['Palangka Raya',-2.2167,113.9167,7,'Kalimantan'],
+ ['Banjarmasin',-3.3167,114.5833,8,'Kalimantan'],['Balikpapan',-1.2667,116.8333,8,'Kalimantan'],
+ ['Samarinda',-0.5000,117.1500,8,'Kalimantan'],['Tarakan',3.3167,117.5833,8,'Kalimantan'],
+ ['Makassar',-5.1477,119.4327,8,'Sulawesi'],['Parepare',-4.0167,119.6333,8,'Sulawesi'],
+ ['Mamuju',-2.6833,118.8833,8,'Sulawesi'],['Palu',-0.9000,119.8667,8,'Sulawesi'],
+ ['Kendari',-3.9667,122.5167,8,'Sulawesi'],['Gorontalo',0.5333,123.0500,8,'Sulawesi'],
+ ['Manado',1.4748,124.8421,8,'Sulawesi'],
+ ['Ternate',0.7833,127.3833,9,'Maluku & Papua'],['Ambon',-3.6833,128.1833,9,'Maluku & Papua'],
+ ['Sorong',-0.8667,131.2500,9,'Maluku & Papua'],['Manokwari',-0.8667,134.0667,9,'Maluku & Papua'],
+ ['Jayapura',-2.5489,140.7017,9,'Maluku & Papua'],['Merauke',-8.4833,140.4000,9,'Maluku & Papua']
 ];
 const DAILY=[[2,152],[94,6],[13,28],[40,60],[14,7],[65,3],[2,286],[3,139],[94,5],[29,69],
  [39,53],[2,45],[3,160],[55,13],[8,46],[2,153],[16,127],[41,30],[65,2],[3,200],
@@ -597,7 +638,7 @@ const TAJWID=[
 <script>
 /* ================= state ================= */
 const S={
- data:null, view:'beranda', qari:0, city:0,
+ data:null, view:'beranda', qari:0, city:0, customCity:null,
  reader:{surah:1,showLatin:true,showArti:true,font:1.9,autoNext:true},
  latihan:{surah:1,ayat:1},
  bookmarks:new Set(), lastRead:null, khatam:{surah:1,ayat:1,target:30},
@@ -639,32 +680,84 @@ function prayerTimes(date,city){
    return{name:p[0],mins:mins,label:pad(Math.floor(mins/60))+':'+pad(mins%60)};});
 }
 function cityNow(city){const n=new Date();return new Date(n.getTime()+(city[3]*60+n.getTimezoneOffset())*60000);}
-let prayerTimer=null;
+function currentCity(){return S.customCity||CITIES[S.city];}
+function tzLabel(tz){return tz===7?'WIB':tz===8?'WITA':tz===9?'WIT':'UTC'+(tz>=0?'+':'')+tz;}
+function cityOptionsHtml(){
+ let html=S.customCity?'<option value="-1" selected>Lokasi Saya (GPS)</option>':'';
+ let group=null;
+ CITIES.forEach(function(c,i){
+  if(c[4]!==group){if(group!==null)html+='</optgroup>';group=c[4];html+='<optgroup label="'+group+'">';}
+  html+='<option value="'+i+'"'+(!S.customCity&&i===S.city?' selected':'')+'>'+c[0]+'</option>';
+ });
+ if(group!==null)html+='</optgroup>';
+ return html;
+}
+let prayerTimer=null, prayerState=null;
 function renderPrayerCard(){
  const el=$('prayerCard'); if(!el)return;
- const city=CITIES[S.city], now=cityNow(city);
+ const city=currentCity(), now=cityNow(city);
  const times=prayerTimes(now,city);
  const nowMins=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
  let next=null;
  for(const t of times){if(t.name==='Terbit')continue; if(t.mins>nowMins){next=t;break;}}
  let besok=false;
  if(!next){const tmr=new Date(now.getTime()+86400000);next=prayerTimes(tmr,city)[1];besok=true;}
+ prayerState={nextMins:next.mins,besok:besok,
+  dateKey:now.getFullYear()+'-'+now.getMonth()+'-'+now.getDate()};
  let diff=(next.mins-nowMins)*60; if(besok)diff+=86400;
  const hh=Math.floor(diff/3600),mm2=Math.floor(diff%3600/60),ss=Math.floor(diff%60);
  el.innerHTML=
-  '<div class="top"><div><h2 style="font-size:1.05rem">Hari Ini · '+city[0]+'</h2>'+
-  '<p class="small muted">Metode Kementerian Agama RI · ihtiyath 2 menit</p></div>'+
-  '<select class="input" id="citySel" aria-label="Pilih kota">'+
-  CITIES.map(function(c,i){return '<option value="'+i+'"'+(i===S.city?' selected':'')+'>'+c[0]+'</option>';}).join('')+
-  '</select></div>'+
+  '<div class="top"><div><h2 style="font-size:1.05rem">Hari Ini · '+esc(city[0])+'</h2>'+
+  '<p class="small muted">Metode Kementerian Agama RI · ihtiyath 2 menit · '+tzLabel(city[3])+'</p></div>'+
+  '<div class="loc-row"><select class="input" id="citySel" aria-label="Pilih kota untuk jadwal sholat">'+
+  cityOptionsHtml()+
+  '</select><button type="button" class="btn ghost loc-btn" id="locBtn">'+icon('pin')+'Lokasi saya</button></div></div>'+
+  '<p class="small muted loc-hint">Pilih kota terdekat dari daftar, atau ketuk <b>Lokasi saya</b> agar jadwal mengikuti posisi GPS-mu.</p>'+
   '<div class="next-prayer"><div><div class="small muted" style="font-weight:700">BERIKUTNYA'+(besok?' (BESOK)':'')+'</div>'+
   '<div class="np-name">'+next.name+' <span class="np-time">'+next.label+'</span></div></div>'+
-  '<div class="countdown"><b>'+pad(hh)+':'+pad(mm2)+':'+pad(ss)+'</b><span>LAGI</span></div></div>'+
+  '<div class="countdown"><b id="pCountdown">'+pad(hh)+':'+pad(mm2)+':'+pad(ss)+'</b><span>LAGI</span></div></div>'+
   '<div class="ptimes">'+times.map(function(t){
     return '<div class="ptime'+(t===next&&!besok?' on':'')+'"><span>'+t.name+'</span><b>'+t.label+'</b></div>';}).join('')+'</div>';
- $('citySel').addEventListener('change',function(){S.city=+this.value;renderPrayerCard();});
+ $('citySel').addEventListener('change',function(){
+  if(this.value==='-1')return;
+  S.city=+this.value; S.customCity=null; renderPrayerCard();
+  toast('Jadwal sholat: '+CITIES[S.city][0]);
+ });
+ $('locBtn').addEventListener('click',useMyLocation);
  clearInterval(prayerTimer);
- prayerTimer=setInterval(function(){if($('prayerCard'))renderPrayerCard();else clearInterval(prayerTimer);},1000);
+ prayerTimer=setInterval(tickPrayer,1000);
+}
+/* Hitung mundur diperbarui tanpa menggambar ulang kartu, supaya daftar kota
+   yang sedang dibuka tidak tertutup sebelum sempat dipilih. */
+function tickPrayer(){
+ if(!$('prayerCard')){clearInterval(prayerTimer);return;}
+ if(!prayerState)return;
+ const city=currentCity(), now=cityNow(city);
+ const nowMins=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
+ const dateKey=now.getFullYear()+'-'+now.getMonth()+'-'+now.getDate();
+ const passed=!prayerState.besok&&nowMins>=prayerState.nextMins;
+ if(passed||dateKey!==prayerState.dateKey){
+  const sel=$('citySel');
+  if(sel&&document.activeElement===sel)return; /* jangan ganggu saat memilih kota */
+  renderPrayerCard(); return;
+ }
+ const cd=$('pCountdown'); if(!cd)return;
+ let diff=(prayerState.nextMins-nowMins)*60; if(prayerState.besok)diff+=86400;
+ if(diff<0)diff=0;
+ cd.textContent=pad(Math.floor(diff/3600))+':'+pad(Math.floor(diff%3600/60))+':'+pad(Math.floor(diff%60));
+}
+function useMyLocation(){
+ if(!navigator.geolocation){toast('Browser ini tidak mendukung GPS. Pilih kota manual dari daftar.');return;}
+ const btn=$('locBtn');
+ if(btn){btn.disabled=true;btn.innerHTML=icon('pin')+'Mencari lokasi…';}
+ navigator.geolocation.getCurrentPosition(function(pos){
+  S.customCity=['Lokasi Saya',pos.coords.latitude,pos.coords.longitude,-new Date().getTimezoneOffset()/60];
+  renderPrayerCard();
+  toast('Jadwal sholat disesuaikan dengan lokasimu.');
+ },function(err){
+  if(btn){btn.disabled=false;btn.innerHTML=icon('pin')+'Lokasi saya';}
+  toast(err&&err.code===1?'Izin lokasi ditolak. Pilih kota manual dari daftar.':'Lokasi tidak ditemukan. Pilih kota manual dari daftar.');
+ },{timeout:10000,maximumAge:600000});
 }
 
 /* ================= pemutar audio ================= */
