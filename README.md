@@ -11,16 +11,18 @@ A free, installable web app (PWA) for **reading, listening to, and practicing Qu
 
 ## Features
 
-- 📖 **Read the full Qur'an** — 114 surahs, 6,236 verses with Kemenag Indonesian translation and transliteration
-- 🎧 **Murottal audio** — per-verse and full-surah recitation from 6 reciters, including **Mishary Rashid Alafasy** and **Abdurrahman as-Sudais**
+- 📖 **Read the full Qur'an** — 114 surahs, 6,236 verses with Kemenag Indonesian translation and transliteration, readable offline after the first load
+- 🎧 **Murottal audio** — per-verse and full-surah recitation from 6 reciters, including **Mishary Rashid Alafasy** and **Abdurrahman as-Sudais**; playback continues automatically to the next surah without a gap (audio streaming needs an internet connection)
 - 🌅 **Ayat harian** — verse of the day
-- 🕌 **Jadwal sholat** — prayer times with the Kemenag calculation method and next-prayer countdown
-- 🎤 **Latihan bacaan (tahsin)** — listen to the reciter, record your own reading in the browser, and get automatic word-by-word assessment
+- 🕌 **Jadwal sholat** — prayer times for 76 Indonesian cities (including all 23 regencies/cities in Aceh) plus GPS location, calculated locally in the browser with the Kemenag method (Fajr 20°, Isha 18°) and a next-prayer countdown
+- 🎤 **Latihan bacaan (tahsin)** — listen to the reciter, read aloud, and get automatic word-by-word assessment from the browser's speech recognition (best in Chrome)
 - 🔍 **Jelajah ayat** — keyword search, verses by theme, and meaning-based search ("aku lagi gelisah")
-- 🤲 **14 doa harian** and **99 Asmaul Husna**
-- 🎓 **6 tajwid lessons** and a **Qur'an quiz**
-- 📈 **Khatam & hafalan tracker** — reading and memorization progress
-- 📲 **Installable PWA** — add to home screen on Android/iPhone, free, no app store
+- 🤲 **63 doa & dzikir** in 5 categories, including a complete ordered 14-step dhikr sequence after prayer with repetition counts (istighfar 3x, tasbih/tahmid/takbir 33x, Ayat Kursi, Al-Ikhlas/Al-Falaq/An-Nas), each with its hadith/Qur'an source reference
+- ✨ **99 Asmaul Husna** — tap any name for its meaning, story, and supporting verse (Kisah & Dalil)
+- 🎓 **Tajwid** — 7 major rule groups (nun sukun/tanwin, mim sukun, ghunnah, qalqalah, alif lam, hukum ra, mad) and a **Qur'an quiz** with a 40-question bank, 15 drawn at random each session
+- 📈 **Khatam & hafalan tracker** — reading and memorization progress, bookmarks, reciter and city preferences, and theme choice are saved on your device (localStorage), no account needed
+- 🌗 **Light/dark theme** — follows your system by default, with a manual toggle
+- 📲 **Installable PWA** — add to home screen on Android/iPhone, free, no app store, no ads, no analytics
 
 ## How to Install (like an APK)
 
@@ -40,14 +42,16 @@ python -m http.server 8000
 # then visit http://localhost:8000
 ```
 
+Note: the first load downloads the full Qur'an text embedded in `index.html` (≈4.8 MB, ≈1.6 MB compressed). After that, the service worker caches the app so reading works offline; murottal audio still streams online.
+
 ## Data Sources
 
 - [equran.id](https://equran.id) — Qur'an text, Kemenag translation, murottal audio
-- [Aladhan](https://aladhan.com/prayer-times-api) — prayer times (Kemenag method)
+- Prayer times are calculated locally in the browser using the Kemenag method (Fajr 20°, Isha 18°) — no external prayer-times API
 
 ## Related
 
-- [TahsinKu Telegram Bot](https://github.com/musyarraf/tahsinku) — the companion bot with AI recitation correction
+- [TahsinKu Telegram Bot](https://github.com/musyarraf/tahsinku) — the companion bot with recitation correction
 
 ## Author
 
@@ -55,4 +59,4 @@ python -m http.server 8000
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) for the application code. The Qur'an text and Kemenag translation, and the murottal audio from equran.id, remain the property of their respective sources.
