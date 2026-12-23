@@ -2009,48 +2009,563 @@ function viewTajwid(){
  $('tajwidLatihan').addEventListener('click',function(){go('latihan');});
 }
 
-/* ================= BANK SOAL KUIS (40 soal — diacak tiap sesi) ================= */
+/* ================= BANK SOAL KUIS (466 soal — diacak tiap sesi) =================
+   Kategori: arti & urutan & jumlah ayat surah (dari data mushaf tertanam),
+   surah & ayat, juz & mushaf, sejarah & ilmu Al-Qur'an, kisah nabi,
+   asbabun nuzul, doa, hewan/tempat/angka, tajwid, Asmaul Husna, adab. */
 const QUIZ_BANK=[
- {q:'Huruf-huruf Izhar Halqi berjumlah…',opts:['4 huruf','5 huruf','6 huruf','7 huruf'],a:2},
- {q:'Nun sukun atau tanwin bertemu huruf ب (ba), hukum bacaannya adalah…',opts:['Izhar Halqi','Iqlab','Ikhfa Haqiqi','Idgham Bilaghunnah'],a:1},
- {q:'Berikut ini yang termasuk huruf Qalqalah adalah…',opts:['ب ج د ط ق','ت ث د ذ ر','ي ن م و','ا ب ت ث'],a:0},
- {q:'Mad Thabi\'i dibaca panjang sebanyak…',opts:['1 harakat','2 harakat','4 harakat','6 harakat'],a:1},
- {q:'Mim sukun bertemu huruf mim (مْ + م), hukumnya adalah…',opts:['Izhar Syafawi','Ikhfa Syafawi','Idgham Mimi','Iqlab'],a:2},
- {q:'Huruf-huruf Idgham Bighunnah adalah…',opts:['ل dan ر','ي ن م و','ب saja','15 huruf hijaiyah'],a:1},
- {q:'Pada kata الشَّمْسُ, alif lam-nya dibaca…',opts:['Jelas (Qamariyah)','Melebur (Syamsiyah)','Samar-samar','Dibuang'],a:1},
- {q:'Nun dan mim yang bertasydid wajib dibaca…',opts:['Jelas tanpa dengung','Berdengung 2 harakat','Memantul','Panjang 6 harakat'],a:1},
- {q:'Jumlah huruf Ikhfa Haqiqi adalah…',opts:['5 huruf','6 huruf','10 huruf','15 huruf'],a:3},
- {q:'Mad Wajib Muttashil dibaca panjang sebanyak…',opts:['2 harakat','2–3 harakat','4–5 harakat','6 harakat'],a:2},
- {q:'Jumlah Asmaul Husna yang masyhur adalah…',opts:['40 nama','99 nama','100 nama','313 nama'],a:1},
- {q:'Ar-Razzaq artinya…',opts:['Maha Melihat','Maha Pemberi Rezeki','Maha Mendengar','Maha Adil'],a:1},
- {q:'Nama Allah yang berarti Maha Mendengar adalah…',opts:['Al-Bashir','Al-Hakam','As-Sami\'','Al-Khabir'],a:2},
- {q:'Perintah berdoa dengan menyebut Asmaul Husna terdapat dalam…',opts:['QS. Al-Fatihah: 1','QS. Al-A\'raf: 180','QS. Al-Baqarah: 2','QS. An-Nas: 1'],a:1},
- {q:'Al-Ghaffar dan Al-Ghafur menunjukkan bahwa Allah Maha…',opts:['Perkasa','Pengampun','Bijaksana','Kaya'],a:1},
- {q:'Nama pertama dalam urutan Asmaul Husna adalah…',opts:['Al-Malik','Ar-Rahman','Al-Quddus','As-Salam'],a:1},
- {q:'An-Nur artinya…',opts:['Maha Bercahaya','Maha Pemberi Petunjuk','Maha Kekal','Maha Tinggi'],a:0},
- {q:'Pasangan nama Ar-Rahman dalam basmalah adalah…',opts:['Al-Malik','Al-Quddus','Ar-Rahim','Al-Aziz'],a:2},
- {q:'Jumlah surah dalam Al-Quran adalah…',opts:['110 surah','114 surah','116 surah','120 surah'],a:1},
- {q:'Surah terpanjang dalam Al-Quran adalah…',opts:['Ali \'Imran','An-Nisa\'','Al-Baqarah','Al-Ma\'idah'],a:2},
- {q:'Surah terpendek dalam Al-Quran adalah…',opts:['Al-Ikhlas','An-Nashr','Al-Kautsar','Al-\'Ashr'],a:2},
- {q:'Surah yang awalnya tidak diawali basmalah adalah…',opts:['At-Taubah','Hud','Yusuf','Al-Kahfi'],a:0},
- {q:'Ayat Kursi terdapat dalam…',opts:['Al-Baqarah ayat 255','Ali \'Imran ayat 2','An-Nisa\' ayat 1','Al-Ikhlas ayat 1'],a:0},
- {q:'Wahyu pertama yang turun adalah awal surah…',opts:['Al-Fatihah','Al-Muddatstsir','Al-\'Alaq','Al-Qalam'],a:2},
- {q:'Surah yang disebut sebagai jantung Al-Quran adalah…',opts:['Al-Mulk','Yasin','Ar-Rahman','Al-Kahfi'],a:1},
- {q:'Jumlah juz dalam Al-Quran adalah…',opts:['20 juz','25 juz','30 juz','40 juz'],a:2},
- {q:'Surah Al-Kahfi dianjurkan dibaca pada hari…',opts:['Senin','Rabu','Jumat','Ahad'],a:2},
- {q:'Surah yang di dalamnya terdapat dua basmalah adalah…',opts:['An-Naml','Al-Fatihah','Hud','Thaha'],a:0},
- {q:'Salah satu nama lain surah Al-Fatihah adalah…',opts:['Ummul Kitab','Qalbul Quran','Sayyidul Quran','Khatimul Quran'],a:0},
- {q:'Jumlah ayat Al-Quran menurut hitungan yang dipakai Kementerian Agama RI adalah…',opts:['6.000 ayat','6.236 ayat','6.666 ayat','7.000 ayat'],a:1},
- {q:'Rukun Islam berjumlah…',opts:['4','5','6','7'],a:1},
- {q:'Jumlah rakaat sholat wajib dalam sehari semalam adalah…',opts:['15 rakaat','16 rakaat','17 rakaat','20 rakaat'],a:2},
- {q:'Puasa wajib dilaksanakan pada bulan…',opts:['Syawal','Rajab','Ramadan','Dzulhijjah'],a:2},
- {q:'Wahyu pertama diterima Rasulullah ﷺ di…',opts:['Gua Tsur','Gua Hira','Masjid Nabawi','Bukit Shafa'],a:1},
- {q:'Kitab yang diturunkan kepada Nabi Musa a.s. adalah…',opts:['Injil','Zabur','Taurat','Suhuf Ibrahim'],a:2},
- {q:'Lailatul Qadar terdapat pada…',opts:['Awal bulan Ramadan','10 malam terakhir Ramadan','Malam Nisfu Sya\'ban','Malam 1 Muharram'],a:1},
- {q:'Kiblat sholat umat Islam adalah…',opts:['Masjidil Aqsha','Ka\'bah di Makkah','Masjid Nabawi','Baitul Maqdis'],a:1},
- {q:'Nabi yang membangun bahtera (kapal) besar atas perintah Allah adalah…',opts:['Nabi Ibrahim a.s.','Nabi Nuh a.s.','Nabi Musa a.s.','Nabi Saleh a.s.'],a:1},
- {q:'Malaikat yang bertugas menyampaikan wahyu adalah…',opts:['Mikail','Israfil','Jibril','Izrail'],a:2},
- {q:'Surah Ar-Rahman dikenal dengan pengulangan ayat…',opts:['"Maka nikmat Tuhanmu yang manakah yang kamu dustakan"','"Sesungguhnya Allah bersama orang-orang yang sabar"','"Janganlah kamu berputus asa dari rahmat Allah"','"Cukuplah Allah menjadi penolong kami"'],a:0}
+ /* --- Tajwid --- */
+ {"q": "Huruf-huruf Izhar Halqi berjumlah…", "opts": ["4 huruf", "5 huruf", "6 huruf", "7 huruf"], "a": 2, "cat": "Tajwid"},
+ {"q": "Nun sukun atau tanwin bertemu huruf ب (ba), hukum bacaannya adalah…", "opts": ["Izhar Halqi", "Iqlab", "Ikhfa Haqiqi", "Idgham Bilaghunnah"], "a": 1, "cat": "Tajwid"},
+ {"q": "Berikut ini yang termasuk huruf Qalqalah adalah…", "opts": ["ب ج د ط ق", "ت ث د ذ ر", "ي ن م و", "ا ب ت ث"], "a": 0, "cat": "Tajwid"},
+ {"q": "Mad Thabi'i dibaca panjang sebanyak…", "opts": ["1 harakat", "2 harakat", "4 harakat", "6 harakat"], "a": 1, "cat": "Tajwid"},
+ {"q": "Mim sukun bertemu huruf mim (مْ + م), hukumnya adalah…", "opts": ["Izhar Syafawi", "Ikhfa Syafawi", "Idgham Mimi", "Iqlab"], "a": 2, "cat": "Tajwid"},
+ {"q": "Huruf-huruf Idgham Bighunnah adalah…", "opts": ["ل dan ر", "ي ن م و", "ب saja", "15 huruf hijaiyah"], "a": 1, "cat": "Tajwid"},
+ {"q": "Pada kata الشَّمْسُ, alif lam-nya dibaca…", "opts": ["Jelas (Qamariyah)", "Melebur (Syamsiyah)", "Samar-samar", "Dibuang"], "a": 1, "cat": "Tajwid"},
+ {"q": "Nun dan mim yang bertasydid wajib dibaca…", "opts": ["Jelas tanpa dengung", "Berdengung 2 harakat", "Memantul", "Panjang 6 harakat"], "a": 1, "cat": "Tajwid"},
+ {"q": "Jumlah huruf Ikhfa Haqiqi adalah…", "opts": ["5 huruf", "6 huruf", "10 huruf", "15 huruf"], "a": 3, "cat": "Tajwid"},
+ {"q": "Mad Wajib Muttashil dibaca panjang sebanyak…", "opts": ["2 harakat", "2–3 harakat", "4–5 harakat", "6 harakat"], "a": 2, "cat": "Tajwid"},
+ /* --- Asmaul Husna --- */
+ {"q": "Jumlah Asmaul Husna yang masyhur adalah…", "opts": ["40 nama", "99 nama", "100 nama", "313 nama"], "a": 1, "cat": "Asmaul Husna"},
+ {"q": "Ar-Razzaq artinya…", "opts": ["Maha Melihat", "Maha Pemberi Rezeki", "Maha Mendengar", "Maha Adil"], "a": 1, "cat": "Asmaul Husna"},
+ {"q": "Nama Allah yang berarti Maha Mendengar adalah…", "opts": ["Al-Bashir", "Al-Hakam", "As-Sami'", "Al-Khabir"], "a": 2, "cat": "Asmaul Husna"},
+ {"q": "Perintah berdoa dengan menyebut Asmaul Husna terdapat dalam…", "opts": ["QS. Al-Fatihah: 1", "QS. Al-A'raf: 180", "QS. Al-Baqarah: 2", "QS. An-Nas: 1"], "a": 1, "cat": "Asmaul Husna"},
+ {"q": "Al-Ghaffar dan Al-Ghafur menunjukkan bahwa Allah Maha…", "opts": ["Perkasa", "Pengampun", "Bijaksana", "Kaya"], "a": 1, "cat": "Asmaul Husna"},
+ {"q": "Nama pertama dalam urutan Asmaul Husna adalah…", "opts": ["Al-Malik", "Ar-Rahman", "Al-Quddus", "As-Salam"], "a": 1, "cat": "Asmaul Husna"},
+ {"q": "An-Nur artinya…", "opts": ["Maha Bercahaya", "Maha Pemberi Petunjuk", "Maha Kekal", "Maha Tinggi"], "a": 0, "cat": "Asmaul Husna"},
+ {"q": "Pasangan nama Ar-Rahman dalam basmalah adalah…", "opts": ["Al-Malik", "Al-Quddus", "Ar-Rahim", "Al-Aziz"], "a": 2, "cat": "Asmaul Husna"},
+ /* --- Surah & Ayat --- */
+ {"q": "Jumlah surah dalam Al-Quran adalah…", "opts": ["110 surah", "114 surah", "116 surah", "120 surah"], "a": 1, "cat": "Surah & Ayat"},
+ {"q": "Surah terpanjang dalam Al-Quran adalah…", "opts": ["Ali 'Imran", "An-Nisa'", "Al-Baqarah", "Al-Ma'idah"], "a": 2, "cat": "Surah & Ayat"},
+ {"q": "Surah terpendek dalam Al-Quran adalah…", "opts": ["Al-Ikhlas", "An-Nashr", "Al-Kautsar", "Al-'Ashr"], "a": 2, "cat": "Surah & Ayat"},
+ {"q": "Surah yang awalnya tidak diawali basmalah adalah…", "opts": ["At-Taubah", "Hud", "Yusuf", "Al-Kahfi"], "a": 0, "cat": "Surah & Ayat"},
+ {"q": "Ayat Kursi terdapat dalam…", "opts": ["Al-Baqarah ayat 255", "Ali 'Imran ayat 2", "An-Nisa' ayat 1", "Al-Ikhlas ayat 1"], "a": 0, "cat": "Surah & Ayat"},
+ {"q": "Wahyu pertama yang turun adalah awal surah…", "opts": ["Al-Fatihah", "Al-Muddatstsir", "Al-'Alaq", "Al-Qalam"], "a": 2, "cat": "Surah & Ayat"},
+ {"q": "Surah yang disebut sebagai jantung Al-Quran adalah…", "opts": ["Al-Mulk", "Yasin", "Ar-Rahman", "Al-Kahfi"], "a": 1, "cat": "Surah & Ayat"},
+ {"q": "Jumlah juz dalam Al-Quran adalah…", "opts": ["20 juz", "25 juz", "30 juz", "40 juz"], "a": 2, "cat": "Surah & Ayat"},
+ {"q": "Surah Al-Kahfi dianjurkan dibaca pada hari…", "opts": ["Senin", "Rabu", "Jumat", "Ahad"], "a": 2, "cat": "Surah & Ayat"},
+ {"q": "Surah yang di dalamnya terdapat dua basmalah adalah…", "opts": ["An-Naml", "Al-Fatihah", "Hud", "Thaha"], "a": 0, "cat": "Surah & Ayat"},
+ {"q": "Salah satu nama lain surah Al-Fatihah adalah…", "opts": ["Ummul Kitab", "Qalbul Quran", "Sayyidul Quran", "Khatimul Quran"], "a": 0, "cat": "Surah & Ayat"},
+ {"q": "Jumlah ayat Al-Quran menurut hitungan yang dipakai Kementerian Agama RI adalah…", "opts": ["6.000 ayat", "6.236 ayat", "6.666 ayat", "7.000 ayat"], "a": 1, "cat": "Surah & Ayat"},
+ /* --- Pengetahuan Islam --- */
+ {"q": "Rukun Islam berjumlah…", "opts": ["4", "5", "6", "7"], "a": 1, "cat": "Pengetahuan Islam"},
+ {"q": "Jumlah rakaat sholat wajib dalam sehari semalam adalah…", "opts": ["15 rakaat", "16 rakaat", "17 rakaat", "20 rakaat"], "a": 2, "cat": "Pengetahuan Islam"},
+ {"q": "Puasa wajib dilaksanakan pada bulan…", "opts": ["Syawal", "Rajab", "Ramadan", "Dzulhijjah"], "a": 2, "cat": "Pengetahuan Islam"},
+ {"q": "Wahyu pertama diterima Rasulullah ﷺ di…", "opts": ["Gua Tsur", "Gua Hira", "Masjid Nabawi", "Bukit Shafa"], "a": 1, "cat": "Pengetahuan Islam"},
+ {"q": "Kitab yang diturunkan kepada Nabi Musa a.s. adalah…", "opts": ["Injil", "Zabur", "Taurat", "Suhuf Ibrahim"], "a": 2, "cat": "Pengetahuan Islam"},
+ {"q": "Lailatul Qadar terdapat pada…", "opts": ["Awal bulan Ramadan", "10 malam terakhir Ramadan", "Malam Nisfu Sya'ban", "Malam 1 Muharram"], "a": 1, "cat": "Pengetahuan Islam"},
+ {"q": "Kiblat sholat umat Islam adalah…", "opts": ["Masjidil Aqsha", "Ka'bah di Makkah", "Masjid Nabawi", "Baitul Maqdis"], "a": 1, "cat": "Pengetahuan Islam"},
+ {"q": "Nabi yang membangun bahtera (kapal) besar atas perintah Allah adalah…", "opts": ["Nabi Ibrahim a.s.", "Nabi Nuh a.s.", "Nabi Musa a.s.", "Nabi Saleh a.s."], "a": 1, "cat": "Pengetahuan Islam"},
+ {"q": "Malaikat yang bertugas menyampaikan wahyu adalah…", "opts": ["Mikail", "Israfil", "Jibril", "Izrail"], "a": 2, "cat": "Pengetahuan Islam"},
+ /* --- Surah & Ayat --- */
+ {"q": "Surah Ar-Rahman dikenal dengan pengulangan ayat…", "opts": ["\"Maka nikmat Tuhanmu yang manakah yang kamu dustakan\"", "\"Sesungguhnya Allah bersama orang-orang yang sabar\"", "\"Janganlah kamu berputus asa dari rahmat Allah\"", "\"Cukuplah Allah menjadi penolong kami\""], "a": 0, "cat": "Surah & Ayat"},
+ {"q": "Apa arti nama surah Al-Fatihah?", "opts": ["Penutup", "Pujian", "Pembuka", "Petunjuk"], "a": 2, "cat": "Surah & Ayat"},
+ {"q": "Surah Al-Fatihah juga disebut As-Sab'ul Matsani, yang artinya...", "opts": ["Tujuh surah pembuka", "Ayat yang paling panjang", "Tujuh ayat yang diulang-ulang", "Induk segala surah"], "a": 2, "cat": "Surah & Ayat"},
+ {"q": "Berapa jumlah ayat surah Al-Fatihah?", "opts": ["5 ayat", "6 ayat", "7 ayat", "8 ayat"], "a": 2, "cat": "Surah & Ayat"},
+ {"q": "Apa arti nama surah Al-Baqarah?", "opts": ["Unta betina", "Sapi betina", "Kambing betina", "Domba betina"], "a": 1, "cat": "Surah & Ayat"},
+ {"q": "Berapa jumlah ayat surah Al-Baqarah?", "opts": ["286 ayat", "256 ayat", "276 ayat", "296 ayat"], "a": 0, "cat": "Surah & Ayat"},
+ {"q": "Surah At-Taubah juga dikenal dengan nama...", "opts": ["Al-Qital", "Al-Mu'min", "Ad-Dahr", "Bara'ah"], "a": 3, "cat": "Surah & Ayat"},
+ {"q": "Ayat terpanjang dalam Al-Qur'an, yaitu Al-Baqarah ayat 282, membahas tentang...", "opts": ["Pembagian warisan", "Hukum puasa", "Utang-piutang", "Kisah Nabi Musa"], "a": 2, "cat": "Surah & Ayat"},
+ {"q": "Dua surah yang disebut Al-Mu'awwidzatain adalah...", "opts": ["Al-Falaq dan An-Nas", "Al-Ikhlas dan Al-Kafirun", "Al-Fil dan Quraisy", "Ad-Duha dan Asy-Syarh"], "a": 0, "cat": "Surah & Ayat"},
+ {"q": "Berapa jumlah ayat surah Al-Mulk?", "opts": ["30 ayat", "28 ayat", "32 ayat", "40 ayat"], "a": 0, "cat": "Surah & Ayat"},
+ {"q": "Surah Al-Mulk juga dikenal dengan nama...", "opts": ["Al-Haqqah", "Tabarak", "Al-Waqi'ah", "As-Sajdah"], "a": 1, "cat": "Surah & Ayat"},
+ {"q": "Ayat yang diulang-ulang dalam surah Ar-Rahman berbunyi...", "opts": ["Inna ma'al 'usri yusra", "Hasbunallah wa ni'mal wakil", "La haula wa la quwwata illa billah", "Fabiayyi ala'i rabbikuma tukadziban"], "a": 3, "cat": "Surah & Ayat"},
+ {"q": "Apa arti nama surah Al-Waqi'ah?", "opts": ["Kehancuran gunung", "Guncangan bumi", "Tiupan sangkakala", "Peristiwa besar (hari kiamat)"], "a": 3, "cat": "Surah & Ayat"},
+ {"q": "Satu-satunya surah yang namanya diambil dari nama seorang perempuan adalah...", "opts": ["An-Nisa", "Al-Mujadilah", "Al-Mumtahanah", "Maryam"], "a": 3, "cat": "Surah & Ayat"},
+ {"q": "Surah yang namanya berarti lebah adalah...", "opts": ["An-Naml", "Al-Ankabut", "Al-Fil", "An-Nahl"], "a": 3, "cat": "Surah & Ayat"},
+ {"q": "Apa arti nama surah Al-Ankabut?", "opts": ["Semut", "Lebah", "Belalang", "Laba-laba"], "a": 3, "cat": "Surah & Ayat"},
+ {"q": "Kisah pasukan bergajah yang hendak menghancurkan Ka'bah terdapat dalam surah...", "opts": ["Quraisy", "Al-Humazah", "Al-Fil", "Al-'Adiyat"], "a": 2, "cat": "Surah & Ayat"},
+ {"q": "Apa arti nama surah An-Nisa?", "opts": ["Keluarga", "Rumah tangga", "Wanita", "Anak yatim"], "a": 2, "cat": "Surah & Ayat"},
+ {"q": "Apa arti nama surah Al-Ma'idah?", "opts": ["Perjamuan raja", "Roti dari langit", "Meja makan", "Hidangan"], "a": 3, "cat": "Surah & Ayat"},
+ {"q": "Berapa jumlah ayat surah Yasin?", "opts": ["83 ayat", "73 ayat", "93 ayat", "110 ayat"], "a": 0, "cat": "Surah & Ayat"},
+ {"q": "Berapa jumlah ayat surah Al-Kahfi?", "opts": ["100 ayat", "110 ayat", "111 ayat", "120 ayat"], "a": 1, "cat": "Surah & Ayat"},
+ {"q": "Surah Al-Isra juga dikenal dengan nama...", "opts": ["Al-Mi'raj", "Bani Israil", "Al-Aqsa", "Al-Furqan"], "a": 1, "cat": "Surah & Ayat"},
+ {"q": "Surah Al-Baqarah tergolong surah...", "opts": ["Makkiyah", "Diturunkan di Makkah", "Diturunkan di Thaif", "Madaniyah"], "a": 3, "cat": "Surah & Ayat"},
+ {"q": "Surah Maryam tergolong surah...", "opts": ["Madaniyah", "Diturunkan setelah hijrah", "Diturunkan di Habasyah", "Makkiyah"], "a": 3, "cat": "Surah & Ayat"},
+ {"q": "Ayat 'Fa innama'al 'usri yusra' (sesungguhnya bersama kesulitan ada kemudahan) terdapat dalam surah...", "opts": ["Ad-Duha", "Asy-Syarh", "Al-'Asr", "Al-Lail"], "a": 1, "cat": "Surah & Ayat"},
+ {"q": "Ayat perintah puasa yang diawali 'Kutiba 'alaikumus siyam' terdapat dalam surah...", "opts": ["Al-Baqarah", "Al-Ma'idah", "Al-An'am", "At-Taubah"], "a": 0, "cat": "Surah & Ayat"},
+ /* --- Juz & Mushaf --- */
+ {"q": "Juz ke-30 dalam Al-Qur'an dikenal dengan sebutan...", "opts": ["Juz Tabarak", "Juz 'Amma", "Juz Qad Sami'a", "Juz Alif Lam Mim"], "a": 1, "cat": "Juz & Mushaf"},
+ {"q": "Juz ke-30 diawali dengan surah...", "opts": ["An-Nazi'at", "'Abasa", "Al-Mulk", "An-Naba"], "a": 3, "cat": "Juz & Mushaf"},
+ {"q": "Juz pertama Al-Qur'an diawali dengan surah...", "opts": ["Al-Baqarah", "Yasin", "Al-Fatihah", "Al-Ikhlas"], "a": 2, "cat": "Juz & Mushaf"},
+ {"q": "Juz ke-29 diawali dengan surah...", "opts": ["Al-Qalam", "Al-Haqqah", "An-Naba", "Al-Mulk"], "a": 3, "cat": "Juz & Mushaf"},
+ {"q": "Juz ke-28 diawali dengan surah...", "opts": ["Al-Hasyr", "Al-Mujadilah", "Al-Mumtahanah", "As-Saff"], "a": 1, "cat": "Juz & Mushaf"},
+ {"q": "Juz ke-15 diawali dengan surah...", "opts": ["Al-Kahfi", "Al-Isra", "Maryam", "Thaha"], "a": 1, "cat": "Juz & Mushaf"},
+ {"q": "Juz ke-18 diawali dengan surah...", "opts": ["An-Nur", "Al-Furqan", "Asy-Syu'ara", "Al-Mu'minun"], "a": 3, "cat": "Juz & Mushaf"},
+ {"q": "Juz ke-17 diawali dengan surah...", "opts": ["Al-Anbiya", "Al-Hajj", "Al-Mu'minun", "Al-Kahfi"], "a": 0, "cat": "Juz & Mushaf"},
+ {"q": "Juz ke-14 diawali dengan surah...", "opts": ["An-Nahl", "Al-Isra", "Al-Hijr", "Ibrahim"], "a": 2, "cat": "Juz & Mushaf"},
+ {"q": "Juz ke-2 diawali pada surah Al-Baqarah ayat...", "opts": ["141", "142", "143", "152"], "a": 1, "cat": "Juz & Mushaf"},
+ {"q": "Satu juz Al-Qur'an terbagi menjadi berapa hizb?", "opts": ["2 hizb", "3 hizb", "4 hizb", "5 hizb"], "a": 0, "cat": "Juz & Mushaf"},
+ {"q": "Seluruh Al-Qur'an terbagi menjadi berapa hizb?", "opts": ["60 hizb", "30 hizb", "40 hizb", "120 hizb"], "a": 0, "cat": "Juz & Mushaf"},
+ {"q": "Pembagian Al-Qur'an menjadi 7 bagian untuk khatam dalam sepekan disebut...", "opts": ["Hizb", "Ruku'", "Rub'u", "Manzil"], "a": 3, "cat": "Juz & Mushaf"},
+ {"q": "Surah terakhir dalam juz ke-30 adalah...", "opts": ["Al-Falaq", "Al-Ikhlas", "An-Nas", "Al-Kafirun"], "a": 2, "cat": "Juz & Mushaf"},
+ {"q": "Surah terakhir dalam juz ke-29 adalah...", "opts": ["Al-Insan", "Al-Mursalat", "Al-Qiyamah", "Al-Muddatsir"], "a": 1, "cat": "Juz & Mushaf"},
+ {"q": "Tanda waqaf berupa huruf mim kecil (م) di atas ayat menunjukkan waqaf...", "opts": ["Lazim, harus berhenti", "Jaiz, boleh berhenti atau lanjut", "Tidak boleh berhenti", "Lebih utama lanjut"], "a": 0, "cat": "Juz & Mushaf"},
+ {"q": "Tanda waqaf tiga titik berpasangan (mu'anaqah) berarti pembaca...", "opts": ["Berhenti di salah satu dari dua tempat bertanda", "Harus berhenti di kedua tempat", "Tidak boleh berhenti sama sekali", "Mengulang ayat dari awal"], "a": 0, "cat": "Juz & Mushaf"},
+ {"q": "Mushaf Madinah yang tersebar luas di dunia umumnya menggunakan riwayat bacaan...", "opts": ["Warsy dari Imam Nafi'", "Qalun dari Imam Nafi'", "Ad-Duri dari Imam Abu 'Amr", "Hafs dari Imam 'Ashim"], "a": 3, "cat": "Juz & Mushaf"},
+ {"q": "Kata 'mushaf' secara bahasa merujuk pada...", "opts": ["Bacaan yang dihafal di luar kepala", "Tempat menyimpan kitab", "Lembaran-lembaran yang dikumpulkan menjadi satu kitab", "Tulisan di atas batu"], "a": 2, "cat": "Juz & Mushaf"},
+ {"q": "Juz ke-23 diawali pada pertengahan surah...", "opts": ["Ash-Shaffat", "Yasin", "Shad", "Az-Zumar"], "a": 1, "cat": "Juz & Mushaf"},
+ /* --- Sejarah Al-Qur'an --- */
+ {"q": "Al-Qur'an diturunkan secara berangsur-angsur selama kurang lebih...", "opts": ["13 tahun", "10 tahun", "23 tahun", "40 tahun"], "a": 2, "cat": "Sejarah Al-Qur'an"},
+ {"q": "Periode penurunan wahyu di Makkah sebelum hijrah berlangsung kurang lebih...", "opts": ["10 tahun", "23 tahun", "13 tahun", "3 tahun"], "a": 2, "cat": "Sejarah Al-Qur'an"},
+ {"q": "Periode penurunan wahyu di Madinah setelah hijrah berlangsung kurang lebih...", "opts": ["13 tahun", "23 tahun", "10 tahun", "7 tahun"], "a": 2, "cat": "Sejarah Al-Qur'an"},
+ {"q": "Khalifah yang pertama kali memerintahkan pengumpulan Al-Qur'an menjadi satu mushaf adalah...", "opts": ["Umar bin Khattab", "Utsman bin Affan", "Abu Bakar ash-Shiddiq", "Ali bin Abi Thalib"], "a": 2, "cat": "Sejarah Al-Qur'an"},
+ {"q": "Sahabat yang mengusulkan pengumpulan Al-Qur'an kepada Khalifah Abu Bakar adalah...", "opts": ["Umar bin Khattab", "Zaid bin Tsabit", "Ubay bin Ka'b", "Abdullah bin Mas'ud"], "a": 0, "cat": "Sejarah Al-Qur'an"},
+ {"q": "Pengumpulan Al-Qur'an pada masa Abu Bakar dipicu oleh gugurnya banyak penghafal Al-Qur'an dalam perang...", "opts": ["Badar", "Yamamah", "Uhud", "Khandaq"], "a": 1, "cat": "Sejarah Al-Qur'an"},
+ {"q": "Sahabat yang ditunjuk memimpin pengumpulan Al-Qur'an pada masa Abu Bakar dan penyalinan pada masa Utsman adalah...", "opts": ["Mu'adz bin Jabal", "Salim maula Abi Hudzaifah", "Zaid bin Tsabit", "Abu Musa al-Asy'ari"], "a": 2, "cat": "Sejarah Al-Qur'an"},
+ {"q": "Setelah Umar bin Khattab wafat, mushaf hasil pengumpulan masa Abu Bakar disimpan oleh...", "opts": ["Hafsah binti Umar", "Aisyah binti Abu Bakar", "Fatimah binti Muhammad", "Ummu Salamah"], "a": 0, "cat": "Sejarah Al-Qur'an"},
+ {"q": "Khalifah yang menyeragamkan penulisan mushaf (mushaf Utsmani) adalah...", "opts": ["Utsman bin Affan", "Abu Bakar ash-Shiddiq", "Umar bin Khattab", "Ali bin Abi Thalib"], "a": 0, "cat": "Sejarah Al-Qur'an"},
+ {"q": "Penyeragaman mushaf pada masa Utsman dilakukan karena...", "opts": ["Belum ada sahabat yang menghafal Al-Qur'an", "Al-Qur'an belum pernah ditulis sama sekali", "Terjadinya perbedaan bacaan Al-Qur'an di berbagai daerah", "Permintaan raja Romawi"], "a": 2, "cat": "Sejarah Al-Qur'an"},
+ {"q": "Selain Zaid bin Tsabit, salah satu anggota panitia penyalinan mushaf Utsmani adalah...", "opts": ["Abu Hurairah", "Abdullah bin az-Zubair", "Khalid bin Walid", "Bilal bin Rabah"], "a": 1, "cat": "Sejarah Al-Qur'an"},
+ {"q": "Ayat tentang kesempurnaan agama (Al-Ma'idah ayat 3) turun saat...", "opts": ["Perang Badar", "Fathu Makkah", "Perjanjian Hudaibiyah", "Haji Wada di Arafah"], "a": 3, "cat": "Sejarah Al-Qur'an"},
+ {"q": "Menurut salah satu pendapat yang masyhur, ayat terakhir yang diturunkan adalah...", "opts": ["Al-Baqarah ayat 282", "Al-Baqarah ayat 281", "Ali Imran ayat 19", "An-Nisa ayat 58"], "a": 1, "cat": "Sejarah Al-Qur'an"},
+ {"q": "Tokoh yang dikenal meletakkan tanda titik untuk membedakan harakat (i'rab) pada tulisan Al-Qur'an adalah...", "opts": ["Al-Khalil bin Ahmad", "Ibnu Mujahid", "Abu al-Aswad ad-Du'ali", "Imam Syafi'i"], "a": 2, "cat": "Sejarah Al-Qur'an"},
+ {"q": "Tanda harakat fathah, dhammah, dan kasrah dalam bentuknya yang dikenal sekarang disempurnakan oleh...", "opts": ["Al-Khalil bin Ahmad al-Farahidi", "Abu al-Aswad ad-Du'ali", "Zaid bin Tsabit", "Ibnu Katsir"], "a": 0, "cat": "Sejarah Al-Qur'an"},
+ {"q": "Ulama yang menghimpun qiraat tujuh dalam kitabnya As-Sab'ah adalah...", "opts": ["Ibnu Mujahid", "Imam Bukhari", "Imam Muslim", "Ibnu Khaldun"], "a": 0, "cat": "Sejarah Al-Qur'an"},
+ {"q": "Riwayat bacaan Hafs yang paling tersebar luas di dunia berasal dari imam qiraat...", "opts": ["'Ashim", "Nafi'", "Hamzah", "Al-Kisa'i"], "a": 0, "cat": "Sejarah Al-Qur'an"},
+ {"q": "Imam qiraat Nafi' berasal dari kota...", "opts": ["Makkah", "Kufah", "Madinah", "Basrah"], "a": 2, "cat": "Sejarah Al-Qur'an"},
+ {"q": "Imam qiraat Ibnu Katsir berasal dari kota...", "opts": ["Madinah", "Makkah", "Syam", "Kufah"], "a": 1, "cat": "Sejarah Al-Qur'an"},
+ {"q": "Pada masa Nabi saw., wahyu ditulis para sahabat di antaranya pada...", "opts": ["Pelepah kurma", "Kertas HVS", "Buku cetak", "Papan tulis kapur"], "a": 0, "cat": "Sejarah Al-Qur'an"},
+ /* --- Ilmu Al-Qur'an --- */
+ {"q": "Menurut pendapat yang masyhur, surah Makkiyah adalah surah yang diturunkan...", "opts": ["Pada tahun pertama kenabian", "Sebelum hijrah Nabi saw. ke Madinah", "Pada malam hari", "Di awal kenabian saja"], "a": 1, "cat": "Ilmu Al-Qur'an"},
+ {"q": "Menurut pendapat yang masyhur, surah Madaniyah adalah surah yang diturunkan...", "opts": ["Pada tahun terakhir kenabian", "Pada siang hari", "Setelah hijrah Nabi saw. ke Madinah", "Di akhir kenabian saja"], "a": 2, "cat": "Ilmu Al-Qur'an"},
+ {"q": "Ilmu yang mempelajari sebab-sebab turunnya suatu ayat disebut...", "opts": ["Nasikh-mansukh", "Asbabun nuzul", "Munasabah", "Gharibul Qur'an"], "a": 1, "cat": "Ilmu Al-Qur'an"},
+ {"q": "Ayat yang menghapus hukum ayat sebelumnya disebut...", "opts": ["Nasikh", "Mansukh", "Muhkam", "Mutasyabih"], "a": 0, "cat": "Ilmu Al-Qur'an"},
+ {"q": "Ayat yang hukumnya dihapus oleh ayat lain disebut...", "opts": ["Mansukh", "Nasikh", "Muhkam", "Mutasyabih"], "a": 0, "cat": "Ilmu Al-Qur'an"},
+ {"q": "Ayat yang maknanya jelas dan tegas disebut ayat...", "opts": ["Mutasyabih", "Muhkam", "Mansukh", "Makkiyah"], "a": 1, "cat": "Ilmu Al-Qur'an"},
+ {"q": "Ayat yang maknanya samar dan memerlukan penafsiran lebih lanjut disebut ayat...", "opts": ["Muhkam", "Nasikh", "Madaniyah", "Mutasyabih"], "a": 3, "cat": "Ilmu Al-Qur'an"},
+ {"q": "Ilmu yang mempelajari cara membaca Al-Qur'an dengan benar sesuai makhraj dan sifat huruf disebut...", "opts": ["Tajwid", "Tafsir", "Balaghah", "Rasm"], "a": 0, "cat": "Ilmu Al-Qur'an"},
+ {"q": "Membaca Al-Qur'an dengan perlahan, jelas, dan memperhatikan hukum bacaan disebut...", "opts": ["Hadr", "Tadwir", "Tadarus", "Tartil"], "a": 3, "cat": "Ilmu Al-Qur'an"},
+ {"q": "Membaca Al-Qur'an dengan mengikuti bacaan dan mengamalkannya disebut...", "opts": ["Tilawah", "Hifz", "Kitabah", "Sima'i"], "a": 0, "cat": "Ilmu Al-Qur'an"},
+ {"q": "Orang yang menghafal Al-Qur'an disebut...", "opts": ["Mujawwid", "Mufasir", "Hafiz", "Katib"], "a": 2, "cat": "Ilmu Al-Qur'an"},
+ {"q": "Menyelesaikan bacaan Al-Qur'an dari awal hingga akhir disebut...", "opts": ["Tadarus", "Muraja'ah", "Sima'an", "Khatam"], "a": 3, "cat": "Ilmu Al-Qur'an"},
+ {"q": "Cara penulisan kata-kata dalam mushaf Al-Qur'an disebut...", "opts": ["Tajwid", "Makhraj", "Waqaf", "Rasm"], "a": 3, "cat": "Ilmu Al-Qur'an"},
+ {"q": "Cara bacaan Al-Qur'an yang diriwayatkan dengan sanad dari Nabi saw. disebut...", "opts": ["Tafsir", "Qiraat", "Ta'wil", "I'rab"], "a": 1, "cat": "Ilmu Al-Qur'an"},
+ {"q": "Tempat keluarnya bunyi huruf hijaiyah disebut...", "opts": ["Sifat huruf", "Makhraj", "Mad", "Ghunnah"], "a": 1, "cat": "Ilmu Al-Qur'an"},
+ {"q": "Memasukkan atau meleburkan bunyi huruf ke huruf berikutnya dalam bacaan disebut...", "opts": ["Izhar", "Idgham", "Ikhfa", "Iqlab"], "a": 1, "cat": "Ilmu Al-Qur'an"},
+ {"q": "Menyamarkan bunyi nun mati atau tanwin disertai dengung disebut...", "opts": ["Ikhfa", "Izhar", "Idgham", "Iqlab"], "a": 0, "cat": "Ilmu Al-Qur'an"},
+ {"q": "Menampakkan bunyi nun mati atau tanwin dengan jelas disebut...", "opts": ["Ikhfa", "Idgham", "Iqlab", "Izhar"], "a": 3, "cat": "Ilmu Al-Qur'an"},
+ {"q": "Mengubah bunyi nun mati atau tanwin menjadi mim samar ketika bertemu huruf ba disebut...", "opts": ["Izhar", "Ikhfa", "Idgham", "Iqlab"], "a": 3, "cat": "Ilmu Al-Qur'an"},
+ {"q": "Huruf-huruf qalqalah terkumpul dalam lafal...", "opts": ["Yanmu (ya, nun, mim, waw)", "Lam dan ra", "Huruf-huruf halqi", "Quthbu jadin (qaf, tha, ba, jim, dal)"], "a": 3, "cat": "Ilmu Al-Qur'an"},
+ {"q": "Huruf-huruf pembuka surah seperti Alif Lam Mim disebut...", "opts": ["Huruf hijaiyah biasa", "Fawatihus suwar", "Ayat mutasyabih", "Huruf qalqalah"], "a": 1, "cat": "Ilmu Al-Qur'an"},
+ /* --- Asbabun Nuzul --- */
+ {"q": "Janji apa yang disampaikan Allah dalam Surah Ad-Duha kepada Nabi Muhammad?", "opts": ["Kemenangan atas Romawi dan Persia", "Akhirat lebih baik bagimu daripada dunia, dan Allah akan memberimu hingga engkau ridha", "Kekayaan yang melimpah di dunia", "Umur yang sangat panjang"], "a": 1, "cat": "Asbabun Nuzul"},
+ {"q": "Surah Ad-Duha turun menghibur Nabi Muhammad ketika apa?", "opts": ["Wahyu sempat terhenti beberapa waktu sehingga beliau bersedih", "Kaum Quraisy memboikot Bani Hasyim", "Beliau kalah dalam Perang Uhud", "Beliau hijrah dari Makkah ke Madinah"], "a": 0, "cat": "Asbabun Nuzul"},
+ /* --- Hewan, Tempat & Angka --- */
+ {"q": "Dari 12 bulan dalam setahun, berapa bulan yang dinyatakan sebagai bulan haram atau bulan suci dalam Surah At-Taubah ayat 36?", "opts": ["1 bulan", "3 bulan", "6 bulan", "4 bulan"], "a": 3, "cat": "Hewan, Tempat & Angka"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Apa yang dibawa ke hadapan Nabi Sulaiman sebelum Ratu Bilqis dari negeri Saba' tiba di istananya?", "opts": ["Pasukan jin dari negeri Saba'", "Surat balasan dari Bilqis", "Harta upeti dari negeri Saba'", "Singgasana Bilqis yang dipindahkan dengan cepat"], "a": 3, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Asbabun Nuzul --- */
+ {"q": "Surah Al-Lahab turun berkaitan dengan penentangan siapa terhadap dakwah Nabi Muhammad?", "opts": ["Abu Lahab, paman Nabi sendiri", "Abu Jahal, pemuka Quraisy", "Firaun, raja Mesir", "Namrud, raja Babilonia"], "a": 0, "cat": "Asbabun Nuzul"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Apa yang terjadi pada Qarun dan rumahnya setelah ia sombong dengan hartanya dan menolak nasihat kaumnya?", "opts": ["Ditelan bumi beserta rumahnya", "Hartanya dirampas Firaun", "Rumahnya terbakar habis oleh petir", "Ia diusir dari negeri Mesir"], "a": 0, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Hewan, Tempat & Angka --- */
+ {"q": "Dalam Surah At-Taubah ayat 25, Allah mengingatkan kemenangan kaum muslimin di tempat apa setelah mereka sempat kocar-kacir karena bangga dengan jumlah pasukan yang banyak?", "opts": ["Khaibar", "Hunain", "Tabuk", "Badar"], "a": 1, "cat": "Hewan, Tempat & Angka"},
+ {"q": "Berapa jumlah pintu neraka Jahanam menurut Surah Al-Hijr ayat 44?", "opts": ["7 pintu", "19 pintu", "12 pintu", "8 pintu"], "a": 0, "cat": "Hewan, Tempat & Angka"},
+ /* --- Doa dalam Al-Qur'an --- */
+ {"q": "Doa Nabi Ibrahim dalam Surah Ibrahim ayat 41, 'Rabbanaghfir li wa liwalidayya', berisi permohonan ampunan untuk siapa?", "opts": ["Dirinya, kedua orang tuanya, dan orang-orang mukmin pada hari perhitungan", "Kaumnya yang menyembah berhala", "Para malaikat yang datang bertamu", "Anak cucunya yang tinggal di Makkah"], "a": 0, "cat": "Doa dalam Al-Qur'an"},
+ /* --- Asbabun Nuzul --- */
+ {"q": "Sebelum diperintahkan berubah, ke arah mana kaum muslimin menghadap dalam salat pada masa awal di Madinah?", "opts": ["Masjid Nabawi", "Gunung Uhud", "Negeri Syam bagian utara", "Baitul Maqdis di Yerusalem"], "a": 3, "cat": "Asbabun Nuzul"},
+ {"q": "Dalam Surah Al-Lahab, istri Abu Lahab digambarkan sebagai pembawa apa?", "opts": ["Harta untuk menyuap pengikut Nabi", "Kayu bakar", "Air untuk pasukan Quraisy", "Surat ancaman untuk Nabi"], "a": 1, "cat": "Asbabun Nuzul"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Siapa yang membuat anak sapi dari emas untuk disembah Bani Israil ketika Nabi Musa pergi bermunajat?", "opts": ["Qarun", "Harun", "Samiri", "Haman"], "a": 2, "cat": "Kisah Nabi & Tokoh"},
+ {"q": "Kemampuan istimewa apa yang diberikan Allah kepada Nabi Sulaiman terkait makhluk lain?", "opts": ["Memahami bahasa burung dan menguasai jin serta angin", "Membelah laut dengan tongkat", "Berbicara sejak dalam buaian", "Menghidupkan orang mati"], "a": 0, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Doa dalam Al-Qur'an --- */
+ {"q": "Doa Nabi Zakariya dalam Surah Ali Imran, 'Rabbi hab li min ladunka dzurriyyatan thayyibah', berisi permohonan apa?", "opts": ["Kekayaan untuk membangun Baitul Maqdis", "Kesembuhan dari penyakit tua", "Kemenangan atas kaumnya", "Keturunan yang baik dari sisi Allah"], "a": 3, "cat": "Doa dalam Al-Qur'an"},
+ {"q": "Doa Nabi Yusuf 'Tawaffani musliman wa alhiqni bish-shalihin' berisi permohonan apa?", "opts": ["Dipertemukan kembali dengan ayahnya", "Diwafatkan dalam keadaan Islam dan digabungkan dengan orang-orang saleh", "Dibebaskan dari penjara dengan segera", "Diberi kerajaan yang besar di Mesir"], "a": 1, "cat": "Doa dalam Al-Qur'an"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Bagaimana Nabi Musa dan Bani Israil selamat dari kejaran Firaun dan pasukannya?", "opts": ["Mereka terbang dibawa angin kencang", "Pasukan Firaun tertidur lelap semalaman", "Laut terbelah dan mereka menyeberang di jalan yang kering", "Mereka bersembunyi di gua selama sebulan"], "a": 2, "cat": "Kisah Nabi & Tokoh"},
+ {"q": "Ujian apa yang diberikan Thalut kepada pasukannya dalam perjalanan menghadapi Jalut?", "opts": ["Tidak boleh membawa bekal makanan", "Larangan minum berlebihan dari sungai, kecuali seteguk dengan tangan", "Berpuasa selama tiga hari perjalanan", "Menyeberangi gurun tanpa air"], "a": 1, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Hewan, Tempat & Angka --- */
+ {"q": "Di gua apa Nabi Muhammad dan Abu Bakar bersembunyi dalam perjalanan hijrah, yang disebut dalam Surah At-Taubah ayat 40?", "opts": ["Gua Kahfi", "Gua Hira", "Gua Tsamud", "Gua Tsur"], "a": 3, "cat": "Hewan, Tempat & Angka"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Mukjizat apa yang terjadi ketika Nabi Musa melemparkan tongkatnya di hadapan Firaun?", "opts": ["Tongkat berubah menjadi pohon besar", "Tongkat berubah menjadi ular yang nyata", "Tongkat memancarkan cahaya menyilaukan", "Tongkat berubah menjadi pedang"], "a": 1, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Hewan, Tempat & Angka --- */
+ {"q": "Ekspedisi kaum muslimin yang sangat berat karena musim panas dan jarak jauh, yang kisahnya banyak dibahas dalam Surah At-Taubah, menuju tempat apa?", "opts": ["Hunain", "Makkah", "Tabuk", "Thaif"], "a": 2, "cat": "Hewan, Tempat & Angka"},
+ {"q": "Dalam Surah Al-Ankabut, rumah hewan apa yang dijadikan perumpamaan bagi orang yang berlindung kepada selain Allah karena sangat rapuh?", "opts": ["Rayap", "Semut", "Laba-laba", "Lebah"], "a": 2, "cat": "Hewan, Tempat & Angka"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Apa yang dilakukan Nabi Ibrahim terhadap berhala-berhala kaumnya sebelum mereka kembali dari perayaan?", "opts": ["Menyembunyikan semua berhala di gua", "Menghancurkannya kecuali berhala yang paling besar", "Membakar seluruh kuil berhala", "Membuang berhala-berhala itu ke sungai"], "a": 1, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Doa dalam Al-Qur'an --- */
+ {"q": "Dalam Surah Nuh ayat 28, Nabi Nuh berdoa memohon ampunan untuk siapa saja?", "opts": ["Hanya untuk anaknya yang tenggelam", "Kaumnya yang mendustakannya", "Dirinya, kedua orang tuanya, orang yang masuk rumahnya dalam keadaan beriman, dan seluruh mukmin laki-laki serta perempuan", "Para penumpang kapalnya saja"], "a": 2, "cat": "Doa dalam Al-Qur'an"},
+ /* --- Hewan, Tempat & Angka --- */
+ {"q": "Tempat wukuf pada tanggal 9 Dzulhijjah yang disebut dalam Surah Al-Baqarah ayat 198 adalah apa?", "opts": ["Arafah", "Masy'aril Haram", "Mina", "Muzdalifah"], "a": 0, "cat": "Hewan, Tempat & Angka"},
+ /* --- Doa dalam Al-Qur'an --- */
+ {"q": "Doa sapu jagat 'Rabbana atina fid-dunya hasanah wa fil-akhirati hasanah wa qina 'adzaban-nar' terdapat dalam surah dan ayat apa?", "opts": ["Al-Kahfi ayat 10", "Ali Imran ayat 193", "Al-Baqarah ayat 201", "Ibrahim ayat 41"], "a": 2, "cat": "Doa dalam Al-Qur'an"},
+ /* --- Hewan, Tempat & Angka --- */
+ {"q": "Berapa jumlah bulan dalam setahun menurut ketetapan Allah dalam Surah At-Taubah ayat 36?", "opts": ["6 bulan", "10 bulan", "13 bulan", "12 bulan"], "a": 3, "cat": "Hewan, Tempat & Angka"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Dengan izin Allah, Nabi Isa membuat bentuk burung dari tanah liat lalu meniupnya sehingga burung itu bagaimana?", "opts": ["Terbang ke langit dan hilang", "Menjadi burung yang hidup", "Berubah menjadi merpati putih dari emas", "Berubah menjadi cahaya"], "a": 1, "cat": "Kisah Nabi & Tokoh"},
+ {"q": "Apa keistimewaan Nabi Yahya yang disebutkan Al-Qur'an sejak beliau masih anak-anak?", "opts": ["Berbicara sejak dalam buaian", "Diberi hikmah atau kenabian sejak kecil", "Diberi kitab Taurat", "Memahami bahasa burung"], "a": 1, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Doa dalam Al-Qur'an --- */
+ {"q": "Doa 'Rabbana zhalamna anfusana wa illam taghfir lana wa tarhamna lanakunanna minal khasirin' dipanjatkan oleh siapa?", "opts": ["Nabi Yunus di dalam perut ikan", "Nabi Adam dan Hawa setelah memakan buah pohon terlarang", "Bani Israil setelah menyembah anak sapi", "Nabi Nuh setelah banjir besar"], "a": 1, "cat": "Doa dalam Al-Qur'an"},
+ /* --- Hewan, Tempat & Angka --- */
+ {"q": "Lailatul Qadar lebih baik dari berapa bulan menurut Surah Al-Qadr ayat 3?", "opts": ["100 bulan", "1.000 bulan", "12 bulan", "500 bulan"], "a": 1, "cat": "Hewan, Tempat & Angka"},
+ {"q": "Surah Al-Fil mengambil namanya dari hewan apa yang dibawa pasukan Abrahah?", "opts": ["Gajah", "Unta", "Singa", "Kuda"], "a": 0, "cat": "Hewan, Tempat & Angka"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Azab apa yang menimpa kaum Nabi Luth yang melakukan perbuatan keji dan mendustakan beliau?", "opts": ["Angin dingin tujuh malam delapan hari", "Wabah penyakit yang mematikan", "Banjir besar selama setahun", "Hujan batu dari tanah yang terbakar dan negeri mereka dijungkirbalikkan"], "a": 3, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Hewan, Tempat & Angka --- */
+ {"q": "Perang besar pertama antara kaum muslimin dan Quraisy yang disebut dalam Surah Ali Imran ayat 123 terjadi di tempat apa?", "opts": ["Hunain", "Khandaq", "Uhud", "Badar"], "a": 3, "cat": "Hewan, Tempat & Angka"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Apa yang diperintahkan Allah kepada Nabi Ayyub untuk menghilangkan penyakitnya, menurut Surah Sad?", "opts": ["Meminum madu dan susu setiap pagi", "Berpuasa selama empat puluh hari", "Menghentakkan kaki ke tanah hingga keluar mata air untuk mandi dan minum", "Pergi ke gunung untuk berdoa semalaman"], "a": 2, "cat": "Kisah Nabi & Tokoh"},
+ {"q": "Apa yang dilakukan anjing Ashabul Kahfi selama para pemuda itu tertidur di dalam gua, menurut Surah Al-Kahfi?", "opts": ["Pergi mencari makanan untuk mereka", "Menjaga di luar gua sambil menggonggong", "Membentangkan kedua kaki depannya di pintu gua", "Tidur di tengah-tengah para pemuda"], "a": 2, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Hewan, Tempat & Angka --- */
+ {"q": "Hewan apa yang memperingatkan kaumnya agar masuk ke sarang karena Nabi Sulaiman dan pasukannya akan lewat, menurut Surah An-Naml?", "opts": ["Burung hud-hud", "Semut", "Kupu-kupu", "Lebah"], "a": 1, "cat": "Hewan, Tempat & Angka"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Dalam mimpi Nabi Yusuf, apa saja yang beliau lihat bersujud kepadanya?", "opts": ["Sebelas bintang, matahari, dan bulan", "Sebelas bintang dan satu pohon besar", "Tujuh bintang dan dua bulan", "Matahari, bulan, dan tujuh planet"], "a": 0, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Asbabun Nuzul --- */
+ {"q": "Surah Al-Mujadilah turun berkaitan dengan pengaduan seorang wanita bernama Khaulah tentang apa?", "opts": ["Ucapan zhihar suaminya yang menyamakannya dengan punggung ibu suaminya", "Suaminya melarangnya beribadah", "Suaminya tidak memberi nafkah", "Suaminya hendak menikah lagi"], "a": 0, "cat": "Asbabun Nuzul"},
+ /* --- Hewan, Tempat & Angka --- */
+ {"q": "Berapa jumlah malaikat penjaga neraka Saqar menurut Surah Al-Muddatstsir ayat 30?", "opts": ["8 malaikat", "19 malaikat", "40 malaikat", "7 malaikat"], "a": 1, "cat": "Hewan, Tempat & Angka"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Ke mana saudara-saudara Nabi Yusuf membuang Yusuf kecil karena iri kepadanya?", "opts": ["Ke sungai Nil", "Ke dasar sumur", "Ke tengah gurun pasir", "Ke hutan yang jauh dari rumah"], "a": 1, "cat": "Kisah Nabi & Tokoh"},
+ {"q": "Siapa Ashabul Ukhdud yang dikisahkan dalam Surah Al-Buruj?", "opts": ["Para pemuda yang tidur di dalam gua", "Kaum yang memahat gunung menjadi rumah", "Pasukan bergajah yang menyerang Ka'bah", "Orang-orang yang membuat parit berapi untuk membakar orang beriman"], "a": 3, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Asbabun Nuzul --- */
+ {"q": "Dengan apa Allah menghancurkan pasukan bergajah dalam Surah Al-Fil?", "opts": ["Angin topan yang dahsyat", "Burung-burung Ababil yang melempari mereka dengan batu dari tanah yang terbakar", "Gempa yang menelan pasukan itu", "Banjir besar dari bendungan Ma'rib"], "a": 1, "cat": "Asbabun Nuzul"},
+ /* --- Hewan, Tempat & Angka --- */
+ {"q": "Perang besar kaum muslimin melawan Quraisy pada tahun ketiga Hijriah, yang kisahnya dibahas dalam Surah Ali Imran, terjadi di kaki bukit apa?", "opts": ["Bukit Uhud", "Bukit Marwah", "Bukit Tsur", "Bukit Shafa"], "a": 0, "cat": "Hewan, Tempat & Angka"},
+ /* --- Doa dalam Al-Qur'an --- */
+ {"q": "Doa 'Rabbisyrahli sadri wa yassirli amri' yang artinya lapangkanlah dadaku dan mudahkanlah urusanku dipanjatkan oleh nabi siapa?", "opts": ["Nabi Zakariya", "Nabi Harun", "Nabi Ibrahim", "Nabi Musa"], "a": 3, "cat": "Doa dalam Al-Qur'an"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Mengapa Khidir menegakkan kembali dinding rumah yang hampir roboh di sebuah negeri, menurut penjelasannya kepada Nabi Musa?", "opts": ["Di bawah dinding itu ada harta simpanan dua anak yatim", "Agar penduduk negeri itu mau memberi makan mereka", "Di bawahnya ada sumur air untuk penduduk", "Dinding itu milik raja yang zalim"], "a": 0, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Asbabun Nuzul --- */
+ {"q": "Surah 'Abasa turun menegur Nabi Muhammad karena bermuka masam kepada siapa?", "opts": ["Utusan raja Habasyah", "Seorang pedagang yang menawar harga", "Seorang sahabat tunanetra yang datang ingin belajar Islam", "Pemuka Quraisy yang menolak dakwah"], "a": 2, "cat": "Asbabun Nuzul"},
+ /* --- Doa dalam Al-Qur'an --- */
+ {"q": "Doa Nabi Ayyub 'Anni massaniyadh-dhurru wa anta arhamur-rahimin' mengungkapkan apa kepada Allah?", "opts": ["Bahwa ia ingin segera diwafatkan", "Bahwa kaumnya meninggalkannya dan ia meminta pengikut", "Bahwa hartanya telah habis dan ia meminta kekayaan baru", "Bahwa penyakit telah menimpanya dan Allah adalah Yang Maha Penyayang di antara para penyayang"], "a": 3, "cat": "Doa dalam Al-Qur'an"},
+ /* --- Hewan, Tempat & Angka --- */
+ {"q": "Surah Al-'Adiyat dibuka dengan sumpah Allah demi hewan apa yang berlari kencang hingga terengah-engah?", "opts": ["Kuda perang", "Singa pemburu", "Unta balap", "Rusa liar"], "a": 0, "cat": "Hewan, Tempat & Angka"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Dalam perjalanan bersama Khidir, perbuatan Khidir apa yang pertama kali diprotes Nabi Musa?", "opts": ["Memotong pohon kurma penduduk desa", "Merobohkan dinding rumah yatim", "Mengambil harta karun di bawah dinding", "Membocorkan perahu milik orang-orang miskin"], "a": 3, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Asbabun Nuzul --- */
+ {"q": "Peristiwa apa yang menjadi latar turunnya Surah Al-Fil?", "opts": ["Pasukan bergajah pimpinan Abrahah yang hendak menghancurkan Ka'bah", "Perang Badar antara muslimin dan Quraisy", "Hijrah Nabi Muhammad ke Madinah", "Pembebasan kota Makkah"], "a": 0, "cat": "Asbabun Nuzul"},
+ /* --- Doa dalam Al-Qur'an --- */
+ {"q": "Dalam doa sapu jagat Surah Al-Baqarah ayat 201, apa saja yang dimohonkan seorang mukmin?", "opts": ["Kemenangan, kekuasaan, dan kemasyhuran", "Ilmu, harta, dan keturunan yang banyak", "Kekayaan, kesehatan, dan umur panjang", "Kebaikan di dunia, kebaikan di akhirat, dan perlindungan dari azab neraka"], "a": 3, "cat": "Doa dalam Al-Qur'an"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Mukjizat apa yang dilakukan Nabi Isa untuk membela ibunya dari tuduhan kaumnya saat beliau masih bayi?", "opts": ["Berbicara dari dalam buaian", "Menyembuhkan orang buta sejak lahir", "Membuat burung dari tanah liat", "Menunjuk ke langit hingga turun hujan"], "a": 0, "cat": "Kisah Nabi & Tokoh"},
+ {"q": "Kepada siapa Firaun memerintahkan membangun bangunan tinggi agar ia dapat melihat Tuhan Musa, menurut Al-Qur'an?", "opts": ["Qarun", "Haman", "Al-Aziz", "Samiri"], "a": 1, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Hewan, Tempat & Angka --- */
+ {"q": "Surah An-Nahl dinamai demikian karena di dalamnya Allah memberi wahyu atau ilham kepada hewan apa?", "opts": ["Lebah", "Belalang", "Laba-laba", "Semut"], "a": 0, "cat": "Hewan, Tempat & Angka"},
+ /* --- Doa dalam Al-Qur'an --- */
+ {"q": "Doa Nabi Ibrahim 'Rabbij'al hadza baladan aminan' berisi permohonan apa untuk Makkah?", "opts": ["Agar Makkah terbebas dari panas matahari", "Agar Makkah menjadi negeri yang aman", "Agar Makkah dilimpahi hujan sepanjang tahun", "Agar Makkah menjadi pusat perdagangan dunia"], "a": 1, "cat": "Doa dalam Al-Qur'an"},
+ /* --- Hewan, Tempat & Angka --- */
+ {"q": "Dalam Surah Al-Ahzab ayat 13, kota Madinah disebut dengan nama lamanya, yaitu apa?", "opts": ["Quba", "Bakkah", "Yatsrib", "Khaibar"], "a": 2, "cat": "Hewan, Tempat & Angka"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Berapa lama Nabi Nuh tinggal di tengah kaumnya menyeru mereka beriman, menurut Surah Al-Ankabut?", "opts": ["950 tahun", "700 tahun", "500 tahun", "1.000 tahun"], "a": 0, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Asbabun Nuzul --- */
+ {"q": "Menurut Surah Al-Mujadilah, apa yang harus dilakukan suami yang telah menzhihar istrinya sebelum boleh kembali bergaul dengannya?", "opts": ["Bersedekah kepada fakir miskin semampunya", "Memerdekakan budak, atau berpuasa dua bulan berturut-turut, atau memberi makan enam puluh orang miskin", "Berpuasa tiga hari saja", "Membayar mahar baru kepada istrinya"], "a": 1, "cat": "Asbabun Nuzul"},
+ /* --- Hewan, Tempat & Angka --- */
+ {"q": "Hewan apa yang diperintahkan Allah untuk disembelih Bani Israil dalam kisah Surah Al-Baqarah?", "opts": ["Domba jantan", "Unta betina", "Kambing jantan", "Sapi betina"], "a": 3, "cat": "Hewan, Tempat & Angka"},
+ /* --- Doa dalam Al-Qur'an --- */
+ {"q": "Dalam doanya sebelum menghadapi Firaun, Nabi Musa memohon agar Allah mengutus siapa sebagai pendampingnya?", "opts": ["Harun, saudaranya", "Khidir", "Yusya' bin Nun", "Nabi Syu'aib"], "a": 0, "cat": "Doa dalam Al-Qur'an"},
+ /* --- Asbabun Nuzul --- */
+ {"q": "Surah Al-Kautsar turun menghibur Nabi Muhammad setelah beliau dicela oleh kaum musyrikin sebagai apa?", "opts": ["Orang yang diusir dari kaumnya", "Orang yang miskin harta", "Orang yang terputus keturunannya", "Orang yang tidak punya pengikut"], "a": 2, "cat": "Asbabun Nuzul"},
+ /* --- Hewan, Tempat & Angka --- */
+ {"q": "Ketika Nabi Musa memukul batu dengan tongkatnya untuk Bani Israil, berapa mata air yang memancar darinya menurut Surah Al-Baqarah ayat 60?", "opts": ["3 mata air", "7 mata air", "12 mata air", "40 mata air"], "a": 2, "cat": "Hewan, Tempat & Angka"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Bagaimana Nabi Yunus terpilih untuk dilemparkan dari kapal yang kelebihan muatan, menurut Surah As-Saffat?", "opts": ["Beliau melompat sendiri tanpa diminta", "Melalui undian, dan beliau termasuk yang kalah", "Penumpang memilih yang paling muda", "Nakhoda menunjuk beliau karena asing"], "a": 1, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Doa dalam Al-Qur'an --- */
+ {"q": "Doa 'Rabbana taqabbal minna, innaka antas-sami'ul 'alim' dipanjatkan Nabi Ibrahim dan Nabi Ismail ketika apa?", "opts": ["Hijrah meninggalkan Makkah", "Menyembelih hewan kurban", "Meninggikan fondasi Ka'bah", "Membangun sumur Zamzam"], "a": 2, "cat": "Doa dalam Al-Qur'an"},
+ /* --- Hewan, Tempat & Angka --- */
+ {"q": "Hewan apa yang menelan Nabi Yunus setelah beliau dilemparkan dari kapal?", "opts": ["Hiu", "Gurita raksasa", "Paus biru", "Ikan besar"], "a": 3, "cat": "Hewan, Tempat & Angka"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Siapa yang membunuh Jalut, panglima musuh, dalam kisah Thalut menurut Surah Al-Baqarah?", "opts": ["Nabi Daud", "Thalut sendiri", "Nabi Sulaiman", "Nabi Musa"], "a": 0, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Asbabun Nuzul --- */
+ {"q": "Perintah apa yang menyertai nikmat Al-Kautsar dalam surah tersebut?", "opts": ["Hijrahlah dan berjihadlah", "Bacalah dan tulislah wahyu", "Berpuasalah dan bersedekahlah", "Dirikanlah salat dan berkurbanlah karena Tuhanmu"], "a": 3, "cat": "Asbabun Nuzul"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Setelah keluar dari penjara, jabatan apa yang dipercayakan raja Mesir kepada Nabi Yusuf?", "opts": ["Penjaga istana raja", "Hakim agung kerajaan", "Panglima pasukan Mesir", "Mengelola perbendaharaan dan persediaan pangan negeri"], "a": 3, "cat": "Kisah Nabi & Tokoh"},
+ {"q": "Nabi Yusuf menafsirkan mimpi raja Mesir tentang tujuh sapi gemuk dimakan tujuh sapi kurus sebagai tanda apa?", "opts": ["Kelahiran tujuh anak raja", "Tujuh kali banjir sungai Nil", "Tujuh tahun subur lalu tujuh tahun paceklik", "Tujuh tahun perang lalu tujuh tahun damai"], "a": 2, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Doa dalam Al-Qur'an --- */
+ {"q": "Dalam Surah Al-Anbiya, Nabi Zakariya berdoa 'Rabbi la tadzarni fardan' yang artinya apa?", "opts": ["Ya Tuhanku, janganlah Engkau membiarkan aku hidup sendiri tanpa keturunan", "Ya Tuhanku, jangan tinggalkan aku dalam kegelapan", "Ya Tuhanku, jangan uji aku dengan kemiskinan", "Ya Tuhanku, jangan jauhkan aku dari kaumku"], "a": 0, "cat": "Doa dalam Al-Qur'an"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Bersama siapa Nabi Ibrahim meninggikan fondasi Ka'bah, menurut Al-Qur'an?", "opts": ["Siti Hajar", "Nabi Ishaq", "Nabi Luth", "Nabi Ismail"], "a": 3, "cat": "Kisah Nabi & Tokoh"},
+ {"q": "Apa bukti yang menunjukkan Nabi Yusuf tidak bersalah ketika istri Al-Aziz menuduhnya, menurut Al-Qur'an?", "opts": ["Baju Yusuf robek di bagian belakang", "Istri Al-Aziz langsung mengaku di hadapan raja", "Saksi melihat Yusuf berlari keluar", "Yusuf bersumpah di hadapan para wanita kota"], "a": 0, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Hewan, Tempat & Angka --- */
+ {"q": "Berapa lapis langit yang diciptakan Allah menurut banyak ayat Al-Qur'an, misalnya Surah Al-Mulk ayat 3?", "opts": ["Tiga lapis", "Lima lapis", "Tujuh lapis", "Sembilan lapis"], "a": 2, "cat": "Hewan, Tempat & Angka"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Apa nazar istri Imran ketika mengandung, menurut Surah Ali Imran?", "opts": ["Memberikan seluruh hartanya untuk fakir miskin", "Membangun tempat ibadah di Baitul Maqdis", "Menjadikan anak dalam kandungannya sebagai hamba yang mengabdi kepada Allah", "Berpuasa selama setahun penuh"], "a": 2, "cat": "Kisah Nabi & Tokoh"},
+ {"q": "Apa keahlian kaum Tsamud yang disebutkan Al-Qur'an, yang membuat mereka merasa aman dari azab?", "opts": ["Membangun kapal-kapal besar", "Membuat bendungan raksasa", "Memahat gunung-gunung menjadi rumah-rumah", "Menempa besi menjadi senjata"], "a": 2, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Hewan, Tempat & Angka --- */
+ {"q": "Berapa malam Nabi Musa bermunajat di Bukit Thursina hingga menerima kitab, menurut Surah Al-A'raf ayat 142?", "opts": ["40 malam", "7 malam", "30 malam", "100 malam"], "a": 0, "cat": "Hewan, Tempat & Angka"},
+ /* --- Asbabun Nuzul --- */
+ {"q": "Perubahan arah kiblat dalam salat, dari arah Baitul Maqdis ke Ka'bah, diperintahkan dalam surah apa?", "opts": ["At-Taubah", "Al-Anfal", "Al-Baqarah", "Ali Imran"], "a": 2, "cat": "Asbabun Nuzul"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Dari bahan apa Dzulqarnain membangun dinding penghalang antara suatu kaum dan Ya'juj serta Ma'juj?", "opts": ["Batu-batu besar dari gunung", "Tanah liat yang dibakar", "Kayu-kayu pohon raksasa", "Potongan besi yang dituangi tembaga cair"], "a": 3, "cat": "Kisah Nabi & Tokoh"},
+ {"q": "Apa keajaiban yang disaksikan Nabi Zakariya setiap kali masuk mihrab Maryam?", "opts": ["Pohon kurma berbuah di dalam mihrab", "Mihrab dipenuhi cahaya tanpa lampu", "Maryam berbicara dengan malaikat setiap hari", "Ada rezeki makanan di sisi Maryam dari Allah"], "a": 3, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Hewan, Tempat & Angka --- */
+ {"q": "Berapa lama Ashabul Kahfi tertidur di dalam gua menurut Surah Al-Kahfi ayat 25?", "opts": ["100 tahun", "309 tahun", "300 tahun", "40 tahun"], "a": 1, "cat": "Hewan, Tempat & Angka"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Dengan apa Allah membinasakan kaum 'Ad yang mendustakan Nabi Hud, menurut Al-Qur'an?", "opts": ["Hujan batu dari tanah yang terbakar", "Angin yang sangat dingin dan kencang selama tujuh malam delapan hari", "Banjir besar yang menenggelamkan negeri mereka", "Gempa bumi selama empat puluh hari"], "a": 1, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Hewan, Tempat & Angka --- */
+ {"q": "Dalam Surah Ali Imran ayat 96, kota Makkah disebut dengan nama lain apa sebagai rumah ibadah pertama bagi manusia?", "opts": ["Yatsrib", "Bakkah", "Thaif", "Madyan"], "a": 1, "cat": "Hewan, Tempat & Angka"},
+ /* --- Asbabun Nuzul --- */
+ {"q": "Pelajaran utama dari sebab turunnya Surah 'Abasa adalah apa?", "opts": ["Tunanetra tidak wajib belajar agama", "Dakwah hanya untuk orang terpandang", "Utamakan selalu pemuka kaum dalam dakwah", "Jangan mengabaikan orang yang datang mencari petunjuk, meski ia tampak lemah"], "a": 3, "cat": "Asbabun Nuzul"},
+ /* --- Doa dalam Al-Qur'an --- */
+ {"q": "Doa 'La ilaha illa anta, subhanaka inni kuntu minazhzhalimin' dipanjatkan Nabi Yunus ketika beliau berada di mana?", "opts": ["Di padang pasir setelah dilempar ikan", "Di atas kapal yang hampir karam", "Di dalam kegelapan perut ikan", "Di tengah kaumnya yang mendustakannya"], "a": 2, "cat": "Doa dalam Al-Qur'an"},
+ /* --- Hewan, Tempat & Angka --- */
+ {"q": "Hewan apa yang menjadi mukjizat Nabi Saleh dan dilarang diganggu oleh kaum Tsamud?", "opts": ["Kuda perang", "Sapi betina", "Unta betina Allah", "Kambing gunung"], "a": 2, "cat": "Hewan, Tempat & Angka"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Nasihat pertama apa yang disampaikan Luqman kepada anaknya dalam Surah Luqman?", "opts": ["Jangan bergaul dengan orang miskin", "Rajinlah berdagang agar kaya", "Jangan mempersekutukan Allah karena syirik adalah kezaliman yang besar", "Berbaktilah kepada raja negeri ini"], "a": 2, "cat": "Kisah Nabi & Tokoh"},
+ {"q": "Kecurangan apa yang menjadi kebiasaan kaum Madyan sehingga Nabi Syu'aib menegur mereka?", "opts": ["Mengurangi takaran dan timbangan dalam jual beli", "Merampok kafilah dagang di jalan", "Menyembah anak sapi emas", "Menimbun gandum saat paceklik"], "a": 0, "cat": "Kisah Nabi & Tokoh"},
+ {"q": "Apa pengakuan istri Al-Aziz di hadapan raja Mesir tentang Nabi Yusuf, menurut Surah Yusuf?", "opts": ["Ia tidak pernah bertemu Yusuf", "Yusuf yang menggodanya lebih dahulu", "Para wanita kota yang memaksanya menuduh Yusuf", "Dialah yang menggoda Yusuf, dan Yusuf termasuk orang yang benar"], "a": 3, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Hewan, Tempat & Angka --- */
+ {"q": "Burung apa yang membawa berita tentang negeri Saba' dan Ratu Bilqis kepada Nabi Sulaiman?", "opts": ["Elang", "Hud-hud", "Gagak", "Merpati"], "a": 1, "cat": "Hewan, Tempat & Angka"},
+ /* --- Kisah Nabi & Tokoh --- */
+ {"q": "Dengan apa Allah menebus Nabi Ismail ketika Nabi Ibrahim hendak melaksanakan perintah menyembelihnya dalam mimpi?", "opts": ["Seratus ekor unta", "Harta karun dari surga", "Sembelihan yang besar", "Seekor kuda pilihan"], "a": 2, "cat": "Kisah Nabi & Tokoh"},
+ /* --- Tajwid --- */
+ {"q": "Idgham bilaghunnah terjadi apabila nun sukun atau tanwin bertemu huruf …", "opts": ["Lam dan ra", "Ba dan mim", "Ya dan waw", "Mim dan nun"], "a": 0, "cat": "Tajwid"},
+ {"q": "Pada kata أَنْتُمْ (antum), nun sukun bertemu huruf ta'. Hukum bacaannya adalah …", "opts": ["Idgham bighunnah", "Iqlab", "Ikhfa haqiqi", "Izhar halqi"], "a": 2, "cat": "Tajwid"},
+ {"q": "Pada frasa مِنْ عِنْدِ (min 'indi), nun sukun bertemu huruf 'ain. Hukum bacaannya adalah …", "opts": ["Ikhfa haqiqi", "Idgham bilaghunnah", "Izhar halqi", "Iqlab"], "a": 2, "cat": "Tajwid"},
+ {"q": "Cara membaca hukum iqlab adalah nun sukun atau tanwin diubah menjadi bunyi … disertai dengung.", "opts": ["Mim", "Nun", "Ng (samar)", "Ba"], "a": 0, "cat": "Tajwid"},
+ {"q": "Pada frasa مَنْ يَعْمَلْ (man ya'mal), nun sukun bertemu huruf ya'. Hukum bacaannya adalah …", "opts": ["Idgham bighunnah", "Ikhfa syafawi", "Izhar halqi", "Idgham bilaghunnah"], "a": 0, "cat": "Tajwid"},
+ {"q": "Mim sukun bertemu huruf ba', seperti pada frasa تَرْمِيهِمْ بِحِجَارَةٍ, hukumnya adalah …", "opts": ["Izhar syafawi", "Idgham mimi", "Ikhfa syafawi", "Iqlab"], "a": 2, "cat": "Tajwid"},
+ {"q": "Mim sukun bertemu huruf fa', seperti pada frasa لَهُمْ فِيهَا, hukumnya adalah …", "opts": ["Izhar syafawi", "Ikhfa haqiqi", "Ikhfa syafawi", "Idgham bighunnah"], "a": 0, "cat": "Tajwid"},
+ {"q": "Qalqalah sughra adalah pantulan bunyi huruf qalqalah yang terjadi ketika huruf tersebut sukun dan berada …", "opts": ["Bertanda tasydid", "Di awal kata", "Di tengah kata", "Di akhir kata dan diwaqafkan"], "a": 2, "cat": "Tajwid"},
+ {"q": "Qalqalah kubra terjadi apabila huruf qalqalah berada di akhir kata dan bacaan …", "opts": ["Dibaca dengan dengung", "Disambung ke kata berikutnya", "Diwaqafkan (diberhentikan)", "Dibaca sangat panjang"], "a": 2, "cat": "Tajwid"},
+ {"q": "Pada kata الْقَمَر (al-qamar), alif lam dibaca jelas karena termasuk alif lam …", "opts": ["Wasal", "Syamsiyah", "Jalalah", "Qamariyah"], "a": 3, "cat": "Tajwid"},
+ {"q": "Mad jaiz munfashil terjadi apabila mad thabi'i bertemu hamzah yang berada …", "opts": ["Di akhir ayat", "Di awal kata berikutnya", "Dalam satu kata yang sama", "Setelah huruf bertasydid"], "a": 1, "cat": "Tajwid"},
+ {"q": "Panjang bacaan mad jaiz munfashil yang masyhur adalah …", "opts": ["2 harakat saja, tidak boleh lebih", "Selalu 1 harakat", "2, 4, atau 5 harakat", "Selalu 6 harakat"], "a": 2, "cat": "Tajwid"},
+ {"q": "Mad 'arid lissukun terjadi apabila mad thabi'i berada sebelum huruf terakhir yang disukunkan karena …", "opts": ["Tasydid", "Waqaf (berhenti)", "Idgham", "Hamzah washal"], "a": 1, "cat": "Tajwid"},
+ {"q": "Pada kata الضَّالِّينَ (adh-dhaalliin), mad bertemu huruf bertasydid dalam satu kata. Hukumnya adalah …", "opts": ["Mad jaiz munfashil", "Mad 'arid lissukun", "Mad iwad", "Mad lazim mutsaqqal kilmi"], "a": 3, "cat": "Tajwid"},
+ {"q": "Panjang bacaan mad lazim adalah …", "opts": ["2 harakat", "6 harakat", "4 harakat", "5 harakat"], "a": 1, "cat": "Tajwid"},
+ {"q": "Mad iwad terjadi apabila tanwin fathah (selain pada ta' marbuthah) di akhir kata diwaqafkan, maka dibaca menjadi …", "opts": ["Hamzah", "Waw sepanjang 2 harakat", "Alif sepanjang 2 harakat", "Nun sukun"], "a": 2, "cat": "Tajwid"},
+ {"q": "Mad layyin terjadi apabila huruf waw atau ya' sukun didahului huruf berharakat fathah dan bacaan diwaqafkan, contohnya kata …", "opts": ["خَوْف (khauf)", "يَقُولُ (yaquulu)", "قَالَ (qaala)", "كِتَاب (kitaab)"], "a": 0, "cat": "Tajwid"},
+ {"q": "Huruf ra' dibaca tafkhim (tebal) apabila berharakat fathah atau dhammah, dan dibaca tarqiq (tipis) apabila …", "opts": ["Berharakat dhammah", "Berharakat kasrah", "Bertanda tasydid", "Berharakat fathah"], "a": 1, "cat": "Tajwid"},
+ {"q": "Lam pada lafaz Allah dibaca tafkhim apabila huruf sebelumnya berharakat fathah atau dhammah, dan dibaca tarqiq apabila huruf sebelumnya …", "opts": ["Berharakat fathah", "Sukun", "Berharakat kasrah", "Berharakat dhammah"], "a": 2, "cat": "Tajwid"},
+ {"q": "Kadar dengung (ghunnah) yang sempurna pada bacaan yang mengandung ghunnah adalah sekitar …", "opts": ["4 harakat", "6 harakat", "1 harakat", "2 harakat"], "a": 3, "cat": "Tajwid"},
+ {"q": "Mad wajib muttashil terjadi apabila mad thabi'i bertemu hamzah yang berada …", "opts": ["Di awal kata berikutnya", "Dalam satu kata yang sama", "Di akhir ayat sebelum waqaf", "Setelah huruf sukun"], "a": 1, "cat": "Tajwid"},
+ {"q": "Tanda waqaf lazim, yaitu tanda yang menunjukkan bacaan harus berhenti, adalah …", "opts": ["مـ (mim kecil)", "صلى", "لا", "ج"], "a": 0, "cat": "Tajwid"},
+ {"q": "Tanda waqaf ج pada mushaf menunjukkan bahwa berhenti pada tempat tersebut hukumnya …", "opts": ["Lebih utama lanjut", "Dilarang berhenti", "Wajib berhenti", "Jaiz (boleh berhenti, boleh lanjut)"], "a": 3, "cat": "Tajwid"},
+ {"q": "Tanda waqaf لا pada mushaf menunjukkan bahwa berhenti pada tempat tersebut …", "opts": ["Tidak boleh (mamnu')", "Lebih utama berhenti", "Boleh, sama saja", "Wajib"], "a": 0, "cat": "Tajwid"},
+ {"q": "Dalam ilmu tajwid, ibtida' adalah …", "opts": ["Membaca dengan cepat", "Memberhentikan bacaan", "Mengulang bacaan dari awal surah", "Memulai bacaan Al-Qur'an"], "a": 3, "cat": "Tajwid"},
+ {"q": "Huruf 'ain dan ha' (ح) keluar dari makhraj …", "opts": ["Rongga mulut", "Tengah tenggorokan", "Ujung tenggorokan", "Pangkal tenggorokan"], "a": 1, "cat": "Tajwid"},
+ {"q": "Sifat huruf hams adalah sifat huruf yang ketika diucapkan disertai …", "opts": ["Tertahannya napas sama sekali", "Keluarnya hembusan napas", "Dengung dari hidung", "Pantulan bunyi yang kuat"], "a": 1, "cat": "Tajwid"},
+ {"q": "Jumlah huruf hijaiyah adalah 28 huruf; jumlahnya menjadi 29 apabila huruf … dihitung tersendiri.", "opts": ["Ya' sukun", "Hamzah", "Ta' marbuthah", "Alif lam"], "a": 1, "cat": "Tajwid"},
+ {"q": "Hamzah washal adalah hamzah yang dibaca ketika berada di awal bacaan, tetapi …", "opts": ["Dibaca dengan dengung", "Selalu dibaca di mana pun posisinya", "Tidak dibaca apabila berada di tengah bacaan", "Diubah menjadi alif panjang"], "a": 2, "cat": "Tajwid"},
+ {"q": "Berbeda dengan hamzah washal, hamzah qatha' adalah hamzah yang …", "opts": ["Hanya dibaca di awal bacaan", "Dibaca samar seperti ikhfa", "Selalu dibaca, baik di awal maupun di tengah bacaan", "Tidak pernah dibaca"], "a": 2, "cat": "Tajwid"},
+ /* --- Asmaul Husna --- */
+ {"q": "Al-Malik artinya Allah Maha …", "opts": ["Merajai (Maha Raja)", "Perkasa", "Suci", "Mengetahui"], "a": 0, "cat": "Asmaul Husna"},
+ {"q": "Al-Quddus artinya Allah Maha …", "opts": ["Sejahtera", "Besar", "Suci", "Lembut"], "a": 2, "cat": "Asmaul Husna"},
+ {"q": "As-Salam artinya Allah Maha …", "opts": ["Mencipta", "Memaksa", "Adil", "Sejahtera (Pemberi keselamatan)"], "a": 3, "cat": "Asmaul Husna"},
+ {"q": "Al-Mu'min artinya Allah Maha …", "opts": ["Memberi keamanan dan keimanan", "Menyempitkan rezeki", "Meninggikan", "Memelihara"], "a": 0, "cat": "Asmaul Husna"},
+ {"q": "Al-Muhaimin artinya Allah Maha …", "opts": ["Memelihara dan mengawasi", "Pembuka rahmat", "Penyantun", "Membentuk rupa"], "a": 0, "cat": "Asmaul Husna"},
+ {"q": "Al-'Aziz artinya Allah Maha …", "opts": ["Lembut", "Perkasa", "Tinggi", "Agung"], "a": 1, "cat": "Asmaul Husna"},
+ {"q": "Al-Jabbar artinya Allah Maha …", "opts": ["Berkehendak mutlak (Maha Memaksa)", "Memberi karunia", "Mengetahui", "Adil"], "a": 0, "cat": "Asmaul Husna"},
+ {"q": "Al-Mutakabbir artinya Allah Maha …", "opts": ["Suci", "Memiliki segala kebesaran", "Sejahtera", "Melapangkan rezeki"], "a": 1, "cat": "Asmaul Husna"},
+ {"q": "Al-Khaliq artinya Allah Maha …", "opts": ["Pembalas budi", "Pembuka", "Menetapkan hukum", "Pencipta"], "a": 3, "cat": "Asmaul Husna"},
+ {"q": "Al-Bari' artinya Allah Maha …", "opts": ["Merendahkan", "Membentuk rupa", "Melepaskan (mengadakan makhluk dari ketiadaan)", "Memuliakan"], "a": 2, "cat": "Asmaul Husna"},
+ {"q": "Al-Mushawwir artinya Allah Maha …", "opts": ["Menghinakan", "Pencipta", "Membentuk rupa makhluk-Nya", "Menaklukkan"], "a": 2, "cat": "Asmaul Husna"},
+ {"q": "Al-Qahhar artinya Allah Maha …", "opts": ["Lembut", "Memberi karunia", "Menaklukkan (Maha Perkasa di atas segala sesuatu)", "Penyantun"], "a": 2, "cat": "Asmaul Husna"},
+ {"q": "Al-Wahhab artinya Allah Maha …", "opts": ["Pemberi karunia", "Mengetahui", "Pembuka rahmat", "Besar"], "a": 0, "cat": "Asmaul Husna"},
+ {"q": "Al-Fattah artinya Allah Maha …", "opts": ["Pemberi karunia", "Agung", "Memelihara", "Pembuka (rahmat dan keputusan)"], "a": 3, "cat": "Asmaul Husna"},
+ {"q": "Al-'Alim artinya Allah Maha …", "opts": ["Tinggi", "Mendengar", "Penyantun", "Mengetahui"], "a": 3, "cat": "Asmaul Husna"},
+ {"q": "Al-Qabidh artinya Allah Maha …", "opts": ["Meninggikan", "Melapangkan (rezeki)", "Menyempitkan (rezeki)", "Memuliakan"], "a": 2, "cat": "Asmaul Husna"},
+ {"q": "Al-Basith artinya Allah Maha …", "opts": ["Melapangkan (rezeki)", "Menghinakan", "Merendahkan", "Menyempitkan (rezeki)"], "a": 0, "cat": "Asmaul Husna"},
+ {"q": "Al-Khafidh artinya Allah Maha …", "opts": ["Memuliakan", "Merendahkan", "Membesarkan", "Meninggikan"], "a": 1, "cat": "Asmaul Husna"},
+ {"q": "Ar-Rafi' artinya Allah Maha …", "opts": ["Meninggikan", "Menyempitkan", "Menghinakan", "Merendahkan"], "a": 0, "cat": "Asmaul Husna"},
+ {"q": "Al-Mu'izz artinya Allah Maha …", "opts": ["Memuliakan", "Merendahkan", "Memaksa", "Menghinakan"], "a": 0, "cat": "Asmaul Husna"},
+ {"q": "Al-Mudzill artinya Allah Maha …", "opts": ["Memuliakan", "Meninggikan", "Melapangkan", "Menghinakan"], "a": 3, "cat": "Asmaul Husna"},
+ {"q": "Al-Hakam artinya Allah Maha …", "opts": ["Lembut", "Adil", "Mengetahui", "Menetapkan hukum"], "a": 3, "cat": "Asmaul Husna"},
+ {"q": "Al-'Adl artinya Allah Maha …", "opts": ["Penyantun", "Adil", "Menetapkan hukum", "Agung"], "a": 1, "cat": "Asmaul Husna"},
+ {"q": "Al-Lathif artinya Allah Maha …", "opts": ["Besar", "Perkasa", "Lembut", "Penyantun"], "a": 2, "cat": "Asmaul Husna"},
+ {"q": "Al-Khabir artinya Allah Maha …", "opts": ["Pembuka", "Mahateliti (mengetahui secara mendalam)", "Mendengar", "Pemberi karunia"], "a": 1, "cat": "Asmaul Husna"},
+ {"q": "Al-Halim artinya Allah Maha …", "opts": ["Penyantun", "Lembut", "Tinggi", "Agung"], "a": 0, "cat": "Asmaul Husna"},
+ {"q": "Al-'Azhim artinya Allah Maha …", "opts": ["Tinggi", "Perkasa", "Besar", "Agung"], "a": 3, "cat": "Asmaul Husna"},
+ {"q": "Asy-Syakur artinya Allah Maha …", "opts": ["Pemberi karunia", "Penyantun", "Adil", "Pembalas budi"], "a": 3, "cat": "Asmaul Husna"},
+ {"q": "Al-'Ali artinya Allah Maha …", "opts": ["Agung", "Suci", "Besar", "Tinggi"], "a": 3, "cat": "Asmaul Husna"},
+ {"q": "Al-Kabir artinya Allah Maha …", "opts": ["Besar", "Agung", "Tinggi", "Perkasa"], "a": 0, "cat": "Asmaul Husna"},
+ /* --- Adab Membaca Al-Qur'an --- */
+ {"q": "Sebelum menyentuh mushaf Al-Qur'an, adab yang dianjurkan adalah …", "opts": ["Membuka surah Al-Fatihah", "Membaca basmalah tiga kali", "Mencium mushaf", "Berwudu terlebih dahulu"], "a": 3, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Lafaz isti'adzah yang dibaca sebelum memulai membaca Al-Qur'an adalah …", "opts": ["Hasbunallah wa ni'mal-wakil", "Bismillahir-rahmanir-rahim", "A'udzu billahi minasy-syaithanir-rajim", "Alhamdulillahi rabbil-'alamin"], "a": 2, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Membaca Al-Qur'an secara tartil artinya membaca …", "opts": ["Sambil berjalan", "Perlahan-lahan dengan jelas makhraj dan tajwidnya", "Secepat mungkin agar segera khatam", "Dengan suara yang sangat keras"], "a": 1, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Perintah membaca Al-Qur'an dengan tartil terdapat dalam surah …", "opts": ["Yasin ayat 1", "Al-Baqarah ayat 2", "Al-Fatihah ayat 1", "Al-Muzzammil ayat 4"], "a": 3, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Tadabbur Al-Qur'an artinya …", "opts": ["Menulis ulang ayat di kertas", "Membaca ayat berulang-ulang dengan cepat", "Menghafal ayat tanpa memahami artinya", "Merenungkan dan memahami makna ayat yang dibaca"], "a": 3, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Surah yang dianjurkan dibaca sebelum tidur dan akan memberi syafaat bagi pembacanya adalah surah …", "opts": ["Al-Kahfi", "Al-Mulk", "Al-Waqi'ah", "Ar-Rahman"], "a": 1, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Dua ayat terakhir surah Al-Baqarah yang dibaca pada malam hari keutamaannya adalah …", "opts": ["Dicukupkan (dijaga) bagi pembacanya pada malam itu", "Menghapus dosa setahun", "Setara membaca seluruh Al-Qur'an", "Membuka pintu rezeki"], "a": 0, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Surah Al-Ikhlas keutamaannya setara dengan … Al-Qur'an.", "opts": ["Sepertiga", "Seperempat", "Setengah", "Sepersepuluh"], "a": 0, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Membaca surah Al-Kahfi pada hari Jumat keutamaannya adalah diberi … di antara dua Jumat.", "opts": ["Kesehatan", "Kekayaan", "Cahaya", "Keturunan yang saleh"], "a": 2, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Apabila Al-Qur'an dibacakan, adab yang diperintahkan dalam QS Al-A'raf ayat 204 adalah …", "opts": ["Meninggalkan tempat tersebut", "Ikut membaca dengan suara keras", "Mendengarkan dengan saksama dan diam", "Berbicara pelan-pelan"], "a": 2, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Sujud tilawah dilakukan ketika membaca atau mendengar ayat …", "opts": ["Kursi", "Sajdah", "Terakhir surah Al-Baqarah", "Pertama surah Al-Fatihah"], "a": 1, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Adab terhadap mushaf Al-Qur'an adalah meletakkannya …", "opts": ["Di bawah bantal", "Di lantai agar mudah diambil", "Di tempat yang tinggi dan bersih", "Bersama buku-buku lain di lantai"], "a": 2, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Khatam Al-Qur'an artinya …", "opts": ["Membaca surah Al-Ikhlas tiga kali", "Menyelesaikan bacaan Al-Qur'an dari awal sampai akhir", "Menamatkan tafsir Al-Qur'an", "Menghafal satu juz"], "a": 1, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Sebelum membaca Al-Qur'an dianjurkan membersihkan mulut, salah satunya dengan …", "opts": ["Minum air hangat", "Makan permen", "Bersiwak atau menyikat gigi", "Berkumur dengan air garam"], "a": 2, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Adab batin yang paling utama sebelum membaca Al-Qur'an adalah …", "opts": ["Memilih tempat yang ramai", "Niat yang ikhlas karena Allah", "Menyiapkan minuman", "Berpakaian paling bagus"], "a": 1, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Di antara adab lahir membaca Al-Qur'an adalah duduk dengan sopan dan …", "opts": ["Sambil makan", "Membelakangi kiblat", "Sambil berbaring", "Menghadap kiblat"], "a": 3, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Rasulullah ﷺ bersabda, siapa membaca satu huruf dari Al-Qur'an mendapat satu kebaikan yang dilipatgandakan menjadi …", "opts": ["Seratus kebaikan", "Tujuh kebaikan", "Dua kebaikan", "Sepuluh kebaikan"], "a": 3, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Menurut hadis, sebaik-baik orang di antara kaum muslimin adalah yang …", "opts": ["Paling cepat khatamnya", "Mempelajari Al-Qur'an dan mengajarkannya", "Paling merdu suaranya", "Paling banyak hartanya"], "a": 1, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Orang yang mahir membaca Al-Qur'an kelak akan bersama …", "opts": ["Para nabi dan rasul", "Orang-orang kaya yang dermawan", "Para syuhada", "Para malaikat yang mulia lagi taat"], "a": 3, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Orang yang membaca Al-Qur'an terbata-bata dan merasa berat, menurut hadis mendapat …", "opts": ["Dua pahala", "Setengah pahala", "Tidak mendapat pahala", "Satu pahala saja"], "a": 0, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Pada hari kiamat, Al-Qur'an akan datang memberi … bagi orang yang rajin membacanya.", "opts": ["Jabatan", "Syafaat", "Umur panjang", "Harta"], "a": 1, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Membaca Ayat Kursi sebelum tidur keutamaannya adalah dijaga oleh … hingga pagi.", "opts": ["Dirinya sendiri", "Keluarga", "Tetangga", "Malaikat dari Allah"], "a": 3, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Rumah yang di dalamnya dibacakan surah Al-Baqarah, menurut hadis, akan …", "opts": ["Ditinggalkan setan (setan lari darinya)", "Menjadi paling luas", "Terhindar dari hujan", "Didatangi banyak tamu"], "a": 0, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Tiga surah yang biasa dibaca Rasulullah ﷺ sebelum tidur lalu ditiupkan ke telapak tangan dan diusapkan ke badan adalah …", "opts": ["Al-Baqarah, Ali 'Imran, dan An-Nisa'", "Al-Ikhlas, Al-Falaq, dan An-Nas", "Al-Kahfi, Ar-Rahman, dan Al-Waqi'ah", "Al-Fatihah, Yasin, dan Al-Mulk"], "a": 1, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Bacaan Al-Qur'an pada waktu subuh (fajar) menurut QS Al-Isra' ayat 78 adalah …", "opts": ["Hanya untuk imam masjid", "Dicatat dua kali lipat", "Tidak didengar siapa pun", "Disaksikan oleh para malaikat"], "a": 3, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Kaum yang berkumpul di rumah Allah membaca dan mempelajari Al-Qur'an akan diturunkan kepada mereka …", "opts": ["Ketenangan (sakinah) dan rahmat, serta dikelilingi malaikat", "Hujan yang lebat", "Harta yang melimpah", "Kemenangan dalam perang"], "a": 0, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Ketika membaca ayat yang berisi rahmat, adab yang dicontohkan Rasulullah ﷺ dalam bacaan malamnya adalah …", "opts": ["Mengulanginya sepuluh kali", "Memohon rahmat tersebut kepada Allah", "Melewati ayat itu", "Membacanya lebih cepat"], "a": 1, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Agar hafalan Al-Qur'an tidak hilang, Rasulullah ﷺ memerintahkan untuk selalu …", "opts": ["Mengulang-ulangnya (murajaah)", "Membacanya sekali sebulan", "Menghafal surah baru terus-menerus", "Menulisnya di dinding"], "a": 0, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Setelah selesai membaca, mushaf Al-Qur'an sebaiknya …", "opts": ["Ditumpuk di bawah buku lain", "Diletakkan di dekat tempat sampah", "Ditutup dan disimpan di tempat yang bersih dan terhormat", "Dibiarkan terbuka di lantai"], "a": 2, "cat": "Adab Membaca Al-Qur'an"},
+ {"q": "Rasulullah ﷺ melarang mengkhatamkan Al-Qur'an kurang dari tiga hari karena orang yang melakukannya …", "opts": ["Suaranya akan habis", "Tidak akan memahami bacaannya", "Akan cepat lelah", "Mushafnya akan rusak"], "a": 1, "cat": "Adab Membaca Al-Qur'an"},
+ /* --- Arti Nama Surah --- */
+ {"q": "Surah Al-'Asr artinya…", "opts": ["Kerajaan", "Pembukaan", "Besi", "Masa"], "a": 3, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Hujurat artinya…", "opts": ["Talak", "Pengampunan", "Kamar-Kamar", "Berita Besar"], "a": 2, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Mutaffifin artinya…", "opts": ["Romawi", "Kerajaan", "Sapi", "Orang-Orang Curang"], "a": 3, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Kausar artinya…", "opts": ["Malaikat Yang Diutus", "Maha Tinggi", "Pemberian Yang Banyak", "Penggulungan"], "a": 2, "cat": "Arti Nama Surah"},
+ {"q": "Surah An-Nur artinya…", "opts": ["Nuh", "Haji", "Cahaya", "Orang-Orang Mukmin"], "a": 2, "cat": "Arti Nama Surah"},
+ {"q": "Surah Az-Zariyat artinya…", "opts": ["Pengusiran", "Angin yang Menerbangkan", "Pertolongan", "Ikhlas"], "a": 1, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Ma'arij artinya…", "opts": ["Yasin", "Tempat Naik", "Subuh", "Malam"], "a": 1, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Hijr artinya…", "opts": ["Yang Datang Di Malam Hari", "Rombongan", "Hijr", "Wanita"], "a": 2, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Mursalat artinya…", "opts": ["Orang-Orang kafir", "Kuda Yang Berlari Kencang", "Binatang Ternak", "Malaikat Yang Diutus"], "a": 3, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Munafiqun artinya…", "opts": ["Orang-Orang Munafik", "Bintang", "Malam", "Hidangan"], "a": 0, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Qasas artinya…", "opts": ["Jin", "Manusia", "Kisah-Kisah", "Guruh"], "a": 2, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Mujadilah artinya…", "opts": ["Gugatan", "Orang-Orang Mukmin", "Romawi", "Matahari"], "a": 0, "cat": "Arti Nama Surah"},
+ {"q": "Surah Yusuf artinya…", "opts": ["Kabut", "Malaikat Yang Mencabut", "Yusuf", "Malaikat Yang Diutus"], "a": 2, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Buruj artinya…", "opts": ["Taha", "Kuda Yang Berlari Kencang", "Gugusan Bintang", "Kamar-Kamar"], "a": 2, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Hadid artinya…", "opts": ["Besi", "Goa", "Duha", "Saba'"], "a": 0, "cat": "Arti Nama Surah"},
+ {"q": "Surah Qaf artinya…", "opts": ["Barisan", "Qaf", "Maha Pengasih", "Goa"], "a": 1, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Hasyr artinya…", "opts": ["Yusuf", "Pengusiran", "Sajdah", "Hud"], "a": 1, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Mumtahanah artinya…", "opts": ["Wanita Yang Diuji", "Jin", "Maha Pengampun", "Angin yang Menerbangkan"], "a": 0, "cat": "Arti Nama Surah"},
+ {"q": "Surah Muhammad artinya…", "opts": ["Sajdah", "Jin", "Muhammad", "Kemenangan"], "a": 2, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-A'la artinya…", "opts": ["Yusuf", "Matahari", "Hidangan", "Maha Tinggi"], "a": 3, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Kahf artinya…", "opts": ["Saba'", "Goa", "Berlutut", "Penggulungan"], "a": 1, "cat": "Arti Nama Surah"},
+ {"q": "Surah Hud artinya…", "opts": ["Quraisy", "Yang Datang Di Malam Hari", "Hud", "Gugatan"], "a": 2, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Jumu'ah artinya…", "opts": ["Jumat", "Orang-Orang kafir", "Yunus", "Perhiasan"], "a": 0, "cat": "Arti Nama Surah"},
+ {"q": "Surah Az-Zalzalah artinya…", "opts": ["Yunus", "Malaikat Yang Mencabut", "Guncangan", "Gajah"], "a": 2, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Anbiya' artinya…", "opts": ["Kuda Yang Berlari Kencang", "Maha Pengampun", "Para Nabi", "Malaikat Yang Mencabut"], "a": 2, "cat": "Arti Nama Surah"},
+ {"q": "Surah Fatir artinya…", "opts": ["Sad", "Maha Pencipta", "Pembukaan", "Kerajaan"], "a": 1, "cat": "Arti Nama Surah"},
+ {"q": "Surah As-Sajdah artinya…", "opts": ["Pengampunan", "Sajdah", "Maha Pencipta", "Yusuf"], "a": 1, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Ahqaf artinya…", "opts": ["Hari Kiamat", "Kemenangan", "Bukit Pasir", "Manusia"], "a": 2, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Ma'un artinya…", "opts": ["Barang Yang Berguna", "Wanita Yang Diuji", "Para Nabi", "Kisah-Kisah"], "a": 0, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Jinn artinya…", "opts": ["Maha Pencipta", "Gugatan", "Jin", "Guruh"], "a": 2, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Jasiyah artinya…", "opts": ["Berlutut", "Goa", "Sapi", "Para Nabi"], "a": 0, "cat": "Arti Nama Surah"},
+ {"q": "Surah An-Najm artinya…", "opts": ["Rombongan", "Romawi", "Bintang", "Manusia"], "a": 2, "cat": "Arti Nama Surah"},
+ {"q": "Surah 'Abasa artinya…", "opts": ["Bukit Pasir", "Bermuka Masam", "Yang Dijelaskan", "Para Nabi"], "a": 1, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Furqan artinya…", "opts": ["Yang Dijelaskan", "Pembeda", "Guruh", "Ikhlas"], "a": 1, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Humazah artinya…", "opts": ["Pengumpat", "Rombongan", "Saba'", "Yunus"], "a": 0, "cat": "Arti Nama Surah"},
+ {"q": "Surah Luqman artinya…", "opts": ["Rombongan", "Luqman", "Matahari", "Kuda Yang Berlari Kencang"], "a": 1, "cat": "Arti Nama Surah"},
+ {"q": "Surah Asy-Syu'ara' artinya…", "opts": ["Rampasan Perang", "Pembukaan", "Talak", "Para Penyair"], "a": 3, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-'Ankabut artinya…", "opts": ["Gajah", "Hidangan", "Laba-Laba", "Romawi"], "a": 2, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Kafirun artinya…", "opts": ["Taha", "Hari Kiamat", "Gugatan", "Orang-Orang kafir"], "a": 3, "cat": "Arti Nama Surah"},
+ {"q": "Surah An-Nasr artinya…", "opts": ["Segumpal Darah", "Goa", "Ikhlas", "Pertolongan"], "a": 3, "cat": "Arti Nama Surah"},
+ {"q": "Surah Az-Zukhruf artinya…", "opts": ["Para Nabi", "Perhiasan", "Yunus", "Saba'"], "a": 1, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Anfal artinya…", "opts": ["Jumat", "Rampasan Perang", "Negeri", "Subuh"], "a": 1, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Lahab artinya…", "opts": ["Manusia", "Api Yang Bergejolak", "Para Nabi", "Pengharaman"], "a": 1, "cat": "Arti Nama Surah"},
+ {"q": "Surah Saba' artinya…", "opts": ["Luqman", "Bermegah-Megahan", "Saba'", "Orang Yang Berkemul"], "a": 2, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-'Adiyat artinya…", "opts": ["Luqman", "Guncangan", "Kuda Yang Berlari Kencang", "Kemuliaan"], "a": 2, "cat": "Arti Nama Surah"},
+ {"q": "Surah Taha artinya…", "opts": ["Maryam", "Api Yang Bergejolak", "Taha", "Perhiasan"], "a": 2, "cat": "Arti Nama Surah"},
+ {"q": "Surah At-Takwir artinya…", "opts": ["Masa", "Gajah", "Terbelah", "Penggulungan"], "a": 3, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Fajr artinya…", "opts": ["Jumat", "Saba'", "Fajar", "Wanita"], "a": 2, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Qadr artinya…", "opts": ["Kemuliaan", "Quraisy", "Bermegah-Megahan", "Besi"], "a": 0, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Qamar artinya…", "opts": ["Kabut", "Bulan", "Lebah", "Muhammad"], "a": 1, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-A'raf artinya…", "opts": ["Ikhlas", "Keluarga Imran", "Tempat Tertinggi", "Jin"], "a": 2, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Isra' artinya…", "opts": ["Hijr", "Negeri", "Memperjalankan Malam Hari", "Pena"], "a": 2, "cat": "Arti Nama Surah"},
+ {"q": "Surah Fussilat artinya…", "opts": ["Sajdah", "Ikhlas", "Yang Dijelaskan", "Bukti Nyata"], "a": 2, "cat": "Arti Nama Surah"},
+ {"q": "Surah Al-Fath artinya…", "opts": ["Segumpal Darah", "Para Nabi", "Kemenangan", "Angin yang Menerbangkan"], "a": 2, "cat": "Arti Nama Surah"},
+ {"q": "Surah Maryam artinya…", "opts": ["Berlutut", "Maryam", "Pengusiran", "Sapi"], "a": 1, "cat": "Arti Nama Surah"},
+ {"q": "Surah At-Tur artinya…", "opts": ["Orang-Orang Curang", "Hari Kiamat", "Pengumpat", "Bukit Tursina"], "a": 3, "cat": "Arti Nama Surah"},
+ {"q": "Surah An-Naml artinya…", "opts": ["Para Nabi", "Tempat Naik", "Ikhlas", "Semut-semut"], "a": 3, "cat": "Arti Nama Surah"},
+ {"q": "Surah Asy-Syura artinya…", "opts": ["Semut-semut", "Pembeda", "Orang-Orang Mukmin", "Musyawarah"], "a": 3, "cat": "Arti Nama Surah"},
+ {"q": "Surah An-Naba' artinya…", "opts": ["Berita Besar", "Malaikat Yang Mencabut", "Manusia", "Gugusan Bintang"], "a": 0, "cat": "Arti Nama Surah"},
+ {"q": "Surah As-Saffat artinya…", "opts": ["Manusia", "Barisan-Barisan", "Yang Dijelaskan", "Tempat Naik"], "a": 1, "cat": "Arti Nama Surah"},
+ /* --- Jumlah Ayat Surah --- */
+ {"q": "Surah Al-Qasas terdiri atas…", "opts": ["88 ayat", "87 ayat", "89 ayat", "90 ayat"], "a": 0, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-Balad terdiri atas…", "opts": ["21 ayat", "20 ayat", "19 ayat", "22 ayat"], "a": 1, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-Mumtahanah terdiri atas…", "opts": ["15 ayat", "13 ayat", "14 ayat", "12 ayat"], "a": 1, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-Ma'un terdiri atas…", "opts": ["6 ayat", "8 ayat", "7 ayat", "9 ayat"], "a": 2, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Az-Zariyat terdiri atas…", "opts": ["59 ayat", "60 ayat", "62 ayat", "61 ayat"], "a": 1, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-Haqqah terdiri atas…", "opts": ["51 ayat", "54 ayat", "52 ayat", "53 ayat"], "a": 2, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-'Adiyat terdiri atas…", "opts": ["12 ayat", "10 ayat", "13 ayat", "11 ayat"], "a": 3, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-Gasyiyah terdiri atas…", "opts": ["28 ayat", "27 ayat", "26 ayat", "25 ayat"], "a": 2, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-Mujadilah terdiri atas…", "opts": ["21 ayat", "22 ayat", "24 ayat", "23 ayat"], "a": 1, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-Hujurat terdiri atas…", "opts": ["17 ayat", "18 ayat", "20 ayat", "19 ayat"], "a": 1, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah An-Naba' terdiri atas…", "opts": ["42 ayat", "39 ayat", "41 ayat", "40 ayat"], "a": 3, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-Ahqaf terdiri atas…", "opts": ["Hari Kiamat", "Kemenangan", "Bukit Pasir", "Manusia"], "a": 0, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-Insan terdiri atas…", "opts": ["31 ayat", "33 ayat", "32 ayat", "30 ayat"], "a": 0, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-Ahzab terdiri atas…", "opts": ["72 ayat", "73 ayat", "74 ayat", "75 ayat"], "a": 1, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-Bayyinah terdiri atas…", "opts": ["8 ayat", "10 ayat", "9 ayat", "7 ayat"], "a": 0, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Qaf terdiri atas…", "opts": ["46 ayat", "44 ayat", "47 ayat", "45 ayat"], "a": 3, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-'Asr terdiri atas…", "opts": ["3 ayat", "4 ayat", "5 ayat", "2 ayat"], "a": 0, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah An-Nahl terdiri atas…", "opts": ["129 ayat", "130 ayat", "127 ayat", "128 ayat"], "a": 3, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Muhammad terdiri atas…", "opts": ["40 ayat", "37 ayat", "39 ayat", "38 ayat"], "a": 3, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-Hasyr terdiri atas…", "opts": ["24 ayat", "25 ayat", "23 ayat", "26 ayat"], "a": 0, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Fussilat terdiri atas…", "opts": ["55 ayat", "54 ayat", "56 ayat", "53 ayat"], "a": 1, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Quraisy terdiri atas…", "opts": ["5 ayat", "3 ayat", "4 ayat", "6 ayat"], "a": 2, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-Anfal terdiri atas…", "opts": ["77 ayat", "76 ayat", "75 ayat", "74 ayat"], "a": 2, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Luqman terdiri atas…", "opts": ["36 ayat", "34 ayat", "33 ayat", "35 ayat"], "a": 1, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Maryam terdiri atas…", "opts": ["98 ayat", "99 ayat", "100 ayat", "97 ayat"], "a": 0, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Sad terdiri atas…", "opts": ["88 ayat", "90 ayat", "87 ayat", "89 ayat"], "a": 0, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-'Alaq terdiri atas…", "opts": ["20 ayat", "19 ayat", "21 ayat", "18 ayat"], "a": 1, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Az-Zukhruf terdiri atas…", "opts": ["88 ayat", "89 ayat", "91 ayat", "90 ayat"], "a": 1, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah At-Takwir terdiri atas…", "opts": ["29 ayat", "28 ayat", "30 ayat", "31 ayat"], "a": 0, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Asy-Syu'ara' terdiri atas…", "opts": ["228 ayat", "226 ayat", "229 ayat", "227 ayat"], "a": 3, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah An-Najm terdiri atas…", "opts": ["61 ayat", "63 ayat", "62 ayat", "64 ayat"], "a": 2, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-Furqan terdiri atas…", "opts": ["78 ayat", "77 ayat", "79 ayat", "76 ayat"], "a": 1, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-Ma'idah terdiri atas…", "opts": ["122 ayat", "120 ayat", "121 ayat", "119 ayat"], "a": 1, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-Qari'ah terdiri atas…", "opts": ["12 ayat", "13 ayat", "10 ayat", "11 ayat"], "a": 3, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah An-Naml terdiri atas…", "opts": ["94 ayat", "95 ayat", "93 ayat", "92 ayat"], "a": 2, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah At-Talaq terdiri atas…", "opts": ["14 ayat", "11 ayat", "12 ayat", "13 ayat"], "a": 2, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-Qiyamah terdiri atas…", "opts": ["39 ayat", "42 ayat", "41 ayat", "40 ayat"], "a": 3, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah At-Tur terdiri atas…", "opts": ["49 ayat", "48 ayat", "50 ayat", "51 ayat"], "a": 0, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-Jumu'ah terdiri atas…", "opts": ["13 ayat", "12 ayat", "10 ayat", "11 ayat"], "a": 3, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-Jinn terdiri atas…", "opts": ["30 ayat", "27 ayat", "28 ayat", "29 ayat"], "a": 2, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Nuh terdiri atas…", "opts": ["29 ayat", "27 ayat", "28 ayat", "30 ayat"], "a": 2, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-Kahf terdiri atas…", "opts": ["109 ayat", "112 ayat", "110 ayat", "111 ayat"], "a": 2, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-Kafirun terdiri atas…", "opts": ["6 ayat", "7 ayat", "5 ayat", "8 ayat"], "a": 0, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah An-Nas terdiri atas…", "opts": ["5 ayat", "6 ayat", "8 ayat", "7 ayat"], "a": 1, "cat": "Jumlah Ayat Surah"},
+ {"q": "Surah Al-Infitar terdiri atas…", "opts": ["19 ayat", "18 ayat", "20 ayat", "21 ayat"], "a": 0, "cat": "Jumlah Ayat Surah"},
+ /* --- Urutan Surah --- */
+ {"q": "Surah Al-Kafirun adalah surah ke-… dalam mushaf", "opts": ["Surah ke-44", "Surah ke-29", "Surah ke-106", "Surah ke-109"], "a": 3, "cat": "Urutan Surah"},
+ {"q": "Surah Al-Hijr adalah surah ke-… dalam mushaf", "opts": ["Surah ke-37", "Surah ke-102", "Surah ke-15", "Surah ke-30"], "a": 2, "cat": "Urutan Surah"},
+ {"q": "Surah Ar-Rum adalah surah ke-… dalam mushaf", "opts": ["Surah ke-105", "Surah ke-27", "Surah ke-80", "Surah ke-30"], "a": 3, "cat": "Urutan Surah"},
+ {"q": "Surah Al-Ma'idah adalah surah ke-… dalam mushaf", "opts": ["Surah ke-58", "Surah ke-62", "Surah ke-90", "Surah ke-5"], "a": 3, "cat": "Urutan Surah"},
+ {"q": "Surah Al-Qalam adalah surah ke-… dalam mushaf", "opts": ["Surah ke-68", "Surah ke-32", "Surah ke-13", "Surah ke-45"], "a": 0, "cat": "Urutan Surah"},
+ {"q": "Surah Ad-Dukhan adalah surah ke-… dalam mushaf", "opts": ["Surah ke-95", "Surah ke-44", "Surah ke-32", "Surah ke-84"], "a": 1, "cat": "Urutan Surah"},
+ {"q": "Surah Al-Ma'arij adalah surah ke-… dalam mushaf", "opts": ["Surah ke-19", "Surah ke-27", "Surah ke-70", "Surah ke-87"], "a": 2, "cat": "Urutan Surah"},
+ {"q": "Surah Yunus adalah surah ke-… dalam mushaf", "opts": ["Surah ke-10", "Surah ke-92", "Surah ke-57", "Surah ke-78"], "a": 0, "cat": "Urutan Surah"},
+ {"q": "Surah Al-Fajr adalah surah ke-… dalam mushaf", "opts": ["Surah ke-89", "Surah ke-26", "Surah ke-4", "Surah ke-85"], "a": 0, "cat": "Urutan Surah"},
+ {"q": "Surah An-Nisa' adalah surah ke-… dalam mushaf", "opts": ["Surah ke-85", "Surah ke-43", "Surah ke-4", "Surah ke-58"], "a": 2, "cat": "Urutan Surah"},
+ {"q": "Surah Al-An'am adalah surah ke-… dalam mushaf", "opts": ["Surah ke-95", "Surah ke-85", "Surah ke-6", "Surah ke-92"], "a": 2, "cat": "Urutan Surah"},
+ {"q": "Surah An-Nahl adalah surah ke-… dalam mushaf", "opts": ["Surah ke-8", "Surah ke-46", "Surah ke-16", "Surah ke-45"], "a": 2, "cat": "Urutan Surah"},
+ {"q": "Surah Al-Mujadilah adalah surah ke-… dalam mushaf", "opts": ["Surah ke-26", "Surah ke-58", "Surah ke-104", "Surah ke-78"], "a": 1, "cat": "Urutan Surah"},
+ {"q": "Surah Al-Bayyinah adalah surah ke-… dalam mushaf", "opts": ["Surah ke-98", "Surah ke-3", "Surah ke-56", "Surah ke-57"], "a": 0, "cat": "Urutan Surah"},
+ {"q": "Surah 'Abasa adalah surah ke-… dalam mushaf", "opts": ["Surah ke-80", "Surah ke-8", "Surah ke-49", "Surah ke-75"], "a": 0, "cat": "Urutan Surah"},
+ {"q": "Surah Asy-Syura adalah surah ke-… dalam mushaf", "opts": ["Surah ke-42", "Surah ke-114", "Surah ke-13", "Surah ke-59"], "a": 0, "cat": "Urutan Surah"},
+ {"q": "Surah Al-Buruj adalah surah ke-… dalam mushaf", "opts": ["Surah ke-25", "Surah ke-60", "Surah ke-85", "Surah ke-99"], "a": 2, "cat": "Urutan Surah"},
+ {"q": "Surah Al-Muddassir adalah surah ke-… dalam mushaf", "opts": ["Surah ke-32", "Surah ke-74", "Surah ke-37", "Surah ke-101"], "a": 1, "cat": "Urutan Surah"},
+ {"q": "Surah Qaf adalah surah ke-… dalam mushaf", "opts": ["Surah ke-91", "Surah ke-97", "Surah ke-50", "Surah ke-57"], "a": 2, "cat": "Urutan Surah"},
+ {"q": "Surah At-Tagabun adalah surah ke-… dalam mushaf", "opts": ["Surah ke-64", "Surah ke-11", "Surah ke-22", "Surah ke-9"], "a": 0, "cat": "Urutan Surah"},
+ {"q": "Surah Al-Falaq adalah surah ke-… dalam mushaf", "opts": ["Surah ke-89", "Surah ke-113", "Surah ke-7", "Surah ke-82"], "a": 1, "cat": "Urutan Surah"},
+ {"q": "Surah Asy-Syams adalah surah ke-… dalam mushaf", "opts": ["Surah ke-10", "Surah ke-34", "Surah ke-61", "Surah ke-91"], "a": 3, "cat": "Urutan Surah"},
+ {"q": "Surah An-Najm adalah surah ke-… dalam mushaf", "opts": ["Surah ke-96", "Surah ke-36", "Surah ke-53", "Surah ke-97"], "a": 2, "cat": "Urutan Surah"},
+ {"q": "Surah Nuh adalah surah ke-… dalam mushaf", "opts": ["Surah ke-43", "Surah ke-46", "Surah ke-71", "Surah ke-59"], "a": 2, "cat": "Urutan Surah"},
+ {"q": "Surah Al-Hajj adalah surah ke-… dalam mushaf", "opts": ["Surah ke-54", "Surah ke-17", "Surah ke-22", "Surah ke-112"], "a": 2, "cat": "Urutan Surah"},
+ {"q": "Surah Al-Qamar adalah surah ke-… dalam mushaf", "opts": ["Surah ke-54", "Surah ke-87", "Surah ke-92", "Surah ke-98"], "a": 0, "cat": "Urutan Surah"},
+ {"q": "Surah At-Tin adalah surah ke-… dalam mushaf", "opts": ["Surah ke-95", "Surah ke-35", "Surah ke-107", "Surah ke-79"], "a": 0, "cat": "Urutan Surah"},
+ {"q": "Surah Al-Qadr adalah surah ke-… dalam mushaf", "opts": ["Surah ke-57", "Surah ke-97", "Surah ke-82", "Surah ke-7"], "a": 1, "cat": "Urutan Surah"},
+ {"q": "Surah Al-Lail adalah surah ke-… dalam mushaf", "opts": ["Surah ke-96", "Surah ke-92", "Surah ke-3", "Surah ke-27"], "a": 1, "cat": "Urutan Surah"},
+ {"q": "Surah Al-Mursalat adalah surah ke-… dalam mushaf", "opts": ["Surah ke-1", "Surah ke-77", "Surah ke-44", "Surah ke-11"], "a": 1, "cat": "Urutan Surah"},
+ {"q": "Surah ke-2 dalam Al-Qur'an adalah…", "opts": ["At-Tariq", "Asy-Syams", "Ghafir", "Al-Baqarah"], "a": 3, "cat": "Urutan Surah"},
+ {"q": "Surah ke-45 dalam Al-Qur'an adalah…", "opts": ["Al-Anfal", "Al-Jumu'ah", "Al-Jasiyah", "Luqman"], "a": 2, "cat": "Urutan Surah"},
+ {"q": "Surah ke-4 dalam Al-Qur'an adalah…", "opts": ["An-Nisa'", "Yasin", "Az-Zukhruf", "Al-Humazah"], "a": 0, "cat": "Urutan Surah"},
+ {"q": "Surah ke-7 dalam Al-Qur'an adalah…", "opts": ["Al-Jinn", "Al-Gasyiyah", "Al-Muzzammil", "Al-A'raf"], "a": 3, "cat": "Urutan Surah"},
+ {"q": "Surah ke-76 dalam Al-Qur'an adalah…", "opts": ["Maryam", "Al-Insan", "Al-Kafirun", "Al-Fath"], "a": 1, "cat": "Urutan Surah"},
+ {"q": "Surah ke-35 dalam Al-Qur'an adalah…", "opts": ["Fatir", "At-Tur", "Maryam", "Al-Mursalat"], "a": 0, "cat": "Urutan Surah"},
+ {"q": "Surah ke-100 dalam Al-Qur'an adalah…", "opts": ["Al-'Adiyat", "Yasin", "Al-Lahab", "Az-Zalzalah"], "a": 0, "cat": "Urutan Surah"},
+ {"q": "Surah ke-31 dalam Al-Qur'an adalah…", "opts": ["At-Tin", "Al-Ma'idah", "Al-Fajr", "Luqman"], "a": 3, "cat": "Urutan Surah"},
+ {"q": "Surah ke-84 dalam Al-Qur'an adalah…", "opts": ["Al-Insyiqaq", "Al-Fil", "Al-Humazah", "Ad-Duha"], "a": 0, "cat": "Urutan Surah"},
+ {"q": "Surah ke-114 dalam Al-Qur'an adalah…", "opts": ["Al-Ahzab", "An-Nas", "As-Saff", "At-Takasur"], "a": 1, "cat": "Urutan Surah"},
+ {"q": "Surah ke-29 dalam Al-Qur'an adalah…", "opts": ["Al-'Ankabut", "Al-Ma'idah", "'Abasa", "At-Tin"], "a": 0, "cat": "Urutan Surah"},
+ {"q": "Surah ke-101 dalam Al-Qur'an adalah…", "opts": ["Al-Fajr", "Al-Jumu'ah", "Al-Qari'ah", "Nuh"], "a": 2, "cat": "Urutan Surah"},
+ {"q": "Surah ke-94 dalam Al-Qur'an adalah…", "opts": ["Al-Munafiqun", "An-Najm", "Al-Insyirah", "Taha"], "a": 2, "cat": "Urutan Surah"},
+ {"q": "Surah ke-65 dalam Al-Qur'an adalah…", "opts": ["Al-Hijr", "An-Nahl", "At-Talaq", "Sad"], "a": 2, "cat": "Urutan Surah"},
+ {"q": "Surah ke-104 dalam Al-Qur'an adalah…", "opts": ["At-Tin", "Al-Humazah", "Al-Infitar", "Quraisy"], "a": 1, "cat": "Urutan Surah"},
+ {"q": "Surah ke-66 dalam Al-Qur'an adalah…", "opts": ["An-Nasr", "Al-Buruj", "Al-Qari'ah", "At-Tahrim"], "a": 3, "cat": "Urutan Surah"},
+ {"q": "Surah ke-36 dalam Al-Qur'an adalah…", "opts": ["Yasin", "Al-Hajj", "An-Nazi'at", "Al-Ma'idah"], "a": 0, "cat": "Urutan Surah"},
+ {"q": "Surah ke-44 dalam Al-Qur'an adalah…", "opts": ["Ad-Dukhan", "Hud", "An-Nas", "Asy-Syura"], "a": 0, "cat": "Urutan Surah"},
+ {"q": "Surah ke-58 dalam Al-Qur'an adalah…", "opts": ["Al-A'la", "Al-Mujadilah", "Al-Ma'un", "Asy-Syu'ara'"], "a": 1, "cat": "Urutan Surah"},
+ {"q": "Surah ke-13 dalam Al-Qur'an adalah…", "opts": ["Ar-Ra'd", "Fatir", "Taha", "Ali 'Imran"], "a": 0, "cat": "Urutan Surah"},
+ {"q": "Surah ke-46 dalam Al-Qur'an adalah…", "opts": ["Al-Isra'", "Az-Zukhruf", "'Abasa", "Al-Ahqaf"], "a": 3, "cat": "Urutan Surah"},
+ {"q": "Surah ke-27 dalam Al-Qur'an adalah…", "opts": ["An-Naml", "Asy-Syu'ara'", "At-Tur", "As-Sajdah"], "a": 0, "cat": "Urutan Surah"},
+ {"q": "Surah ke-97 dalam Al-Qur'an adalah…", "opts": ["Taha", "Al-Munafiqun", "Al-Qadr", "Al-Bayyinah"], "a": 2, "cat": "Urutan Surah"},
+ {"q": "Surah ke-25 dalam Al-Qur'an adalah…", "opts": ["An-Nasr", "Al-Baqarah", "Al-Furqan", "Al-Jumu'ah"], "a": 2, "cat": "Urutan Surah"},
+ {"q": "Surah ke-28 dalam Al-Qur'an adalah…", "opts": ["Al-Qadr", "Al-Qasas", "An-Naml", "Al-Mu'minun"], "a": 1, "cat": "Urutan Surah"}
 ];
 
 /* ================= KUIS ================= */
@@ -2091,26 +2606,32 @@ function newQuizQuestion(){
  renderQuiz();
 }
 function viewKuis(){
- if(!S.quiz)S.quiz={mode:'bank',score:0,total:0,streak:0};
+ if(!S.quiz)S.quiz={mode:'bank',score:0,total:0,streak:0,bankLen:15};
+ if(!S.quiz.bankLen)S.quiz.bankLen=15;
  $('view').innerHTML=
  '<h1 style="font-size:1.4rem">Kuis Al-Quran</h1>'+
- '<p class="muted" style="margin:6px 0 16px;line-height:1.65">Tiga mode kuis. Mode <b>Soal Pengetahuan</b> punya bank <b>'+QUIZ_BANK.length+' soal</b> — setiap sesi diambil 15 soal secara acak dan urutan pilihan jawabannya ikut diacak, jadi setiap orang yang membuka kuis ini mendapat urutan soal yang berbeda-beda. Mode Tebak Surah dan Sambung Ayat mengambil ayat acak dari seluruh Al-Quran.</p>'+
+ '<p class="muted" style="margin:6px 0 16px;line-height:1.65">Tiga mode kuis. Mode <b>Soal Pengetahuan</b> punya bank <b>'+QUIZ_BANK.length+' soal</b> — setiap sesi soal diambil secara acak dari seluruh kategori (arti nama surah, kisah nabi, tajwid, Asmaul Husna, sejarah Al-Qur\'an, dan lainnya) dan urutan pilihan jawabannya ikut diacak, jadi setiap orang yang membuka kuis ini mendapat urutan soal yang berbeda-beda. Mode Tebak Surah dan Sambung Ayat mengambil ayat acak dari seluruh Al-Quran.</p>'+
  '<div class="chips" style="margin-bottom:16px">'+
  '<button class="chip'+(S.quiz.mode==='bank'?' on':'')+'" data-qmode="bank" aria-pressed="'+(S.quiz.mode==='bank')+'">Soal Pengetahuan ('+QUIZ_BANK.length+' Soal)</button>'+
  '<button class="chip'+(S.quiz.mode==='surah'?' on':'')+'" data-qmode="surah" aria-pressed="'+(S.quiz.mode==='surah')+'">Tebak Nama Surah</button>'+
  '<button class="chip'+(S.quiz.mode==='sambung'?' on':'')+'" data-qmode="sambung" aria-pressed="'+(S.quiz.mode==='sambung')+'">Sambung Ayat</button></div>'+
+ (S.quiz.mode==='bank'?'<div class="chips" style="margin-bottom:16px" aria-label="Jumlah soal per sesi">'+
+ [10,15,25].map(function(n){return '<button class="chip'+(S.quiz.bankLen===n?' on':'')+'" data-qlen="'+n+'" aria-pressed="'+(S.quiz.bankLen===n)+'">'+n+' Soal / Sesi</button>';}).join('')+'</div>':'')+
  '<div id="quizBody"></div>'+footerHtml();
  document.querySelectorAll('[data-qmode]').forEach(function(b){
    b.addEventListener('click',function(){S.quiz.mode=b.dataset.qmode;viewKuis();});
  });
+ document.querySelectorAll('[data-qlen]').forEach(function(b){
+   b.addEventListener('click',function(){S.quiz.bankLen=+b.dataset.qlen;viewKuis();});
+ });
  if(S.quiz.mode==='bank'){startBank();renderBank();}
  else newQuizQuestion();
 }
-/* ----- mode bank soal: 15 soal acak dari QUIZ_BANK, opsi ikut diacak ----- */
+/* ----- mode bank soal: soal acak dari QUIZ_BANK (10/15/25 per sesi), opsi ikut diacak ----- */
 function startBank(){
  const q=S.quiz;
  q.score=0;q.total=0;q.streak=0;
- q.bankList=shuffle(QUIZ_BANK.map(function(_,i){return i;})).slice(0,15);
+ q.bankList=shuffle(QUIZ_BANK.map(function(_,i){return i;})).slice(0,q.bankLen||15);
  q.bankIdx=0;
  prepBank();
 }
@@ -2127,7 +2648,7 @@ function renderBank(){
  '<div class="stat"><b>'+(q.bankIdx+1)+' / '+q.bankList.length+'</b><span>SOAL</span></div>'+
  '<div class="stat"><b>'+q.streak+'</b><span>STREAK</span></div></div>'+
  '<section class="card" style="padding:20px">'+
- '<p class="small muted" style="font-weight:700">SOAL PENGETAHUAN · DIACAK DARI BANK '+QUIZ_BANK.length+' SOAL</p>'+
+ '<p class="small muted" style="font-weight:700">SOAL PENGETAHUAN'+(item.cat?' · '+esc(item.cat.toUpperCase()):'')+' · DIACAK DARI BANK '+QUIZ_BANK.length+' SOAL</p>'+
  '<p style="line-height:1.75;font-size:1.05rem;margin:12px 0 18px;font-weight:600">'+esc(item.q)+'</p>'+
  q.bankOpts.map(function(o,i){
    return '<button class="opt" data-bopt="'+i+'">'+esc(o.t)+'</button>';

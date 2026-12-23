@@ -1,6 +1,6 @@
 // TahsinKu service worker — PWA installable, tetap bisa dibaca offline.
 //
-// Strategi (v6):
+// Strategi (v7):
 // - Navigasi (index.html): network-first. Pengguna online selalu mendapat
 //   versi terbaru; salinan cache hanya dipakai saat offline. Ini mencegah
 //   pengguna PWA terjebak versi lama seperti pada cache-first murni (v5).
@@ -10,7 +10,7 @@
 // - Audio murottal (cdn.equran.id) tidak di-cache: streaming langsung.
 // Hanya SATU salinan index.html yang disimpan (kunci "index.html"), bukan
 // "./" dan "index.html" sekaligus seperti v5.
-const CACHE = "tahsinku-v6";
+const CACHE = "tahsinku-v7";
 const FONT_CACHE = "tahsinku-fonts-v1";
 const ASSETS = ["index.html", "manifest.json", "icon-192.png", "icon-512.png"];
 
