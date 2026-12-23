@@ -12,17 +12,17 @@ A free, installable web app (PWA) for **reading, listening to, and practicing Qu
 ## Features
 
 - 📖 **Read the full Qur'an** — 114 surahs, 6,236 verses with Kemenag Indonesian translation and transliteration, readable offline after the first load
-- 🎧 **Murottal audio** — per-verse and full-surah recitation from 6 reciters, including **Mishary Rashid Alafasy** and **Abdurrahman as-Sudais**; playback continues automatically to the next surah without a gap (audio streaming needs an internet connection)
+- 🎧 **Murottal audio** — per-verse and full-surah recitation from 6 reciters, including **Misyari Rasyid Al-Afasi** and **Abdurrahman as-Sudais**; the next surah is preloaded in the background so playback continues smoothly to it (smoothness depends on your connection; audio streaming needs internet). Includes a seek bar, playback speed (0.75×–1.5×), and repeat mode for memorization
 - 🌅 **Ayat harian** — verse of the day
 - 🕌 **Jadwal sholat** — prayer times for 76 Indonesian cities (including all 23 regencies/cities in Aceh) plus GPS location, calculated locally in the browser with the Kemenag method (Fajr 20°, Isha 18°) and a next-prayer countdown
 - 🎤 **Latihan bacaan (tahsin)** — listen to the reciter, read aloud, and get automatic word-by-word assessment from the browser's speech recognition (best in Chrome)
-- 🔍 **Jelajah ayat** — keyword search, verses by theme, and meaning-based search ("aku lagi gelisah")
-- 🤲 **63 doa & dzikir** in 5 categories, including a complete ordered 14-step dhikr sequence after prayer with repetition counts (istighfar 3x, tasbih/tahmid/takbir 33x, Ayat Kursi, Al-Ikhlas/Al-Falaq/An-Nas), each with its hadith/Qur'an source reference
+- 🔍 **Jelajah ayat** — search across the Kemenag translation, Latin transliteration, and Arabic text (with total result count and load-more), verses by theme, and meaning-based search ("aku lagi gelisah"); any verse can be copied/shared with a deep link (e.g. `#/baca/36/5`)
+- 🤲 **62 doa & dzikir** in 5 categories, including a complete ordered 14-step dhikr sequence after prayer with repetition counts (istighfar 3x, tasbih/tahmid/takbir 33x, Ayat Kursi, Al-Ikhlas/Al-Falaq/An-Nas), each with its hadith/Qur'an source reference
 - ✨ **99 Asmaul Husna** — tap any name for its meaning, story, and supporting verse (Kisah & Dalil)
 - 🎓 **Tajwid** — 7 major rule groups (nun sukun/tanwin, mim sukun, ghunnah, qalqalah, alif lam, hukum ra, mad) and a **Qur'an quiz** with a 40-question bank, 15 drawn at random each session
-- 📈 **Khatam & hafalan tracker** — reading and memorization progress, bookmarks, reciter and city preferences, and theme choice are saved on your device (localStorage), no account needed
+- 📈 **Khatam & hafalan tracker** — reading and memorization progress, bookmarks, reciter and city preferences, and theme choice are saved on your device (localStorage), no account needed; murojaah suggestions rotate as you mark reviews done, and progress can be exported/imported as a JSON backup
 - 🌗 **Light/dark theme** — follows your system by default, with a manual toggle
-- 📲 **Installable PWA** — add to home screen on Android/iPhone, free, no app store, no ads, no analytics
+- 📲 **Installable PWA** — add to home screen on Android/iPhone, free, no app store, no ads, no analytics; updates arrive via a "new version available" prompt instead of getting stuck on an old cached copy
 
 ## How to Install (like an APK)
 
@@ -42,12 +42,14 @@ python -m http.server 8000
 # then visit http://localhost:8000
 ```
 
-Note: the first load downloads the full Qur'an text embedded in `index.html` (≈4.8 MB, ≈1.6 MB compressed). After that, the service worker caches the app so reading works offline; murottal audio still streams online.
+Note: the first load downloads the full Qur'an text embedded in `index.html` (≈4.6 MB, ≈1.5 MB compressed). After that, the service worker caches the app so reading works offline (page loads are network-first, so updates are picked up automatically when online); murottal audio still streams online.
 
 ## Data Sources
 
 - [equran.id](https://equran.id) — Qur'an text, Kemenag translation, murottal audio
-- Prayer times are calculated locally in the browser using the Kemenag method (Fajr 20°, Isha 18°) — no external prayer-times API
+- Doa & dzikir compilation follows **Hisnul Muslim**, with the hadith/Qur'an source cited on each item
+- Fonts: **Plus Jakarta Sans** and **Amiri Quran** via [Google Fonts](https://fonts.google.com)
+- Prayer times are calculated locally in the browser using the Kemenag method (Fajr 20°, Isha 18°) — no external prayer-times API. The Hijri date follows the device calendar and may differ by one day from the official Kemenag determination
 
 ## Related
 
